@@ -18,6 +18,7 @@ Models compared:
 - Classical XGBoost (CV-tuned hyperparameters)
 """
 
+import argparse
 import json
 import sys
 import time
@@ -29,6 +30,10 @@ from scipy import stats
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from shared.stats_utils import (  # noqa: E402
     wilcoxon_signed_rank, holm_bonferroni, corrected_resampled_ttest,
+)
+from shared.seed_utils import (  # noqa: E402
+    SEED, seed_everything, fold_init_seed, holdout_init_seed, curve_init_seed,
+    describe_seeding,
 )
 
 from preprocess_gse76809 import preprocess, apply_smote_to_fold, build_fold_features
@@ -116,10 +121,12 @@ def run_cv(data, n_folds=5):
         print(f"{'#'*70}\n")
 
         fold = folds[fold_idx]
+        # Same seed for the two neural models of this fold; see shared/seed_utils.py.
+        init_seed = fold_init_seed(fold_idx)
 
         # 1. Quantum VQC (data reuploading, per-fold SMOTE)
         print(f"\n--- Fold {fold_idx+1}: Quantum VQC (Data Reuploading) ---")
-        vqc_res = train_quantum_vqc(fold_data=fold)
+        vqc_res = train_quantum_vqc(fold_data=fold, init_seed=init_seed)
         results["quantum_vqc"]["aucs"].append(vqc_res["auc_roc"])
         results["quantum_vqc"]["accs"].append(vqc_res["accuracy"])
         results["quantum_vqc"]["f1s"].append(vqc_res["f1_score"])
@@ -133,7 +140,7 @@ def run_cv(data, n_folds=5):
 
         # 3. Classical MLP (parameter-matched, per-fold SMOTE)
         print(f"\n--- Fold {fold_idx+1}: Classical MLP (Parameter-Matched) ---")
-        mlp_res = train_classical_mlp(fold_data=fold)
+        mlp_res = train_classical_mlp(fold_data=fold, init_seed=init_seed)
         results["classical_mlp"]["aucs"].append(mlp_res["auc_roc"])
         results["classical_mlp"]["accs"].append(mlp_res["accuracy"])
         results["classical_mlp"]["f1s"].append(mlp_res["f1_score"])
@@ -181,11 +188,13 @@ def run_holdout(data):
 
     results = {}
     timings = {}
+    init_seed = holdout_init_seed()
 
     # Quantum VQC (holdout — no SMOTE, matches metadata claim)
     print("\n--- Holdout: Quantum VQC ---")
     t0 = time.time()
-    vqc_res = train_quantum_vqc(fold_data=holdout_fold, use_smote=False)
+    vqc_res = train_quantum_vqc(fold_data=holdout_fold, use_smote=False,
+                                init_seed=init_seed)
     timings["quantum_vqc"] = time.time() - t0
     results["quantum_vqc"] = vqc_res
 
@@ -199,7 +208,8 @@ def run_holdout(data):
     # Classical MLP (holdout — no SMOTE, matches metadata claim)
     print("\n--- Holdout: Classical MLP ---")
     t0 = time.time()
-    mlp_res = train_classical_mlp(fold_data=holdout_fold, use_smote=False)
+    mlp_res = train_classical_mlp(fold_data=holdout_fold, use_smote=False,
+                                  init_seed=init_seed)
     timings["classical_mlp"] = time.time() - t0
     results["classical_mlp"] = mlp_res
 
@@ -258,11 +268,13 @@ def run_learning_curves(data, fractions=None, n_repeats=3):
 
     rng = np.random.RandomState(random_state)
 
-    for frac in fractions:
+    for frac_idx, frac in enumerate(fractions):
         n_samples = int(len(X_train_raw) * frac)
         print(f"\n--- Data fraction: {frac*100:.0f}% ({n_samples} samples) ---")
 
         for rep in range(n_repeats):
+            # One seed per (fraction, repetition) for the two neural models.
+            init_seed = curve_init_seed(frac_idx, rep)
             if frac < 1.0:
                 idx = rng.choice(len(X_train_raw), n_samples, replace=False)
             else:
@@ -290,12 +302,14 @@ def run_learning_curves(data, fractions=None, n_repeats=3):
 
             # Quantum VQC (SMOTE'd subsample)
             print(f"    [VQC]", end=" ")
-            vqc_r = train_quantum_vqc(fold_data=fold_smote, epochs=60, patience=12, use_smote=False)
+            vqc_r = train_quantum_vqc(fold_data=fold_smote, epochs=60, patience=12,
+                                      use_smote=False, init_seed=init_seed)
             results["quantum_vqc"][str(frac)].append(vqc_r["auc_roc"])
 
             # Classical MLP (SMOTE'd subsample)
             print(f"    [MLP]", end=" ")
-            mlp_r = train_classical_mlp(fold_data=fold_smote, epochs=60, patience=12, use_smote=False)
+            mlp_r = train_classical_mlp(fold_data=fold_smote, epochs=60, patience=12,
+                                        use_smote=False, init_seed=init_seed)
             results["classical_mlp"][str(frac)].append(mlp_r["auc_roc"])
 
             # Classical XGBoost (raw subsample — handles imbalance natively)
@@ -454,36 +468,62 @@ def run_mcnemar_tests(holdout_results):
     return mcnemar_results
 
 
-def main():
-    """Run the full v06 comparison pipeline."""
+STAGES = ("holdout", "cv", "curves")
+
+
+def main(argv=None):
+    """Run the v06 comparison pipeline: all stages, or those given by --stages."""
+    ap = argparse.ArgumentParser(
+        description="GSE76809 v06 — quantum vs classical comparison")
+    ap.add_argument("--out-dir", default=None,
+                    help="folder for the results JSON "
+                         "(default: results/ next to this script)")
+    ap.add_argument("--stages", nargs="+", choices=STAGES, default=list(STAGES),
+                    help="stages to run (default: all three). Every training is "
+                         "seeded on its own (shared/seed_utils.py), so stages run "
+                         "in separate processes give the same numbers as one "
+                         "full run.")
+    args = ap.parse_args(argv)
+    stages = [s for s in STAGES if s in args.stages]
+
     start_time = time.time()
+    seed_everything(SEED)
 
     print("=" * 70)
     print("GSE76809 v06 — Fair Quantum vs Classical Comparison")
     print("   16 ANOVA features | seed=2026 | Per-fold SMOTE | Data Reuploading VQC")
-    print("   5 models: VQC, Q-Kernel, Matched-MLP, RBF-SVM, Tuned-XGBoost")
+    print("   6 models: VQC, Q-Kernel, Matched-MLP, RBF-SVM, Tuned-XGBoost, LR-L1")
+    print(f"   stages: {', '.join(stages)} | PyTorch seeded per training")
     print("=" * 70)
 
     # 1. Preprocess
     print("\n[1/5] PREPROCESSING")
     data = preprocess()
 
+    holdout_results = timings = cv_results = lc_results = None
+    stat_results = mcnemar_results = None
+
     # 2. Holdout evaluation
-    print("\n[2/5] HOLDOUT EVALUATION")
-    holdout_results, timings = run_holdout(data)
+    if "holdout" in stages:
+        print("\n[2/5] HOLDOUT EVALUATION")
+        holdout_results, timings = run_holdout(data)
 
     # 3. Cross-validation
-    print("\n[3/5] 5-FOLD CROSS-VALIDATION")
-    cv_results = run_cv(data)
+    if "cv" in stages:
+        print("\n[3/5] 5-FOLD CROSS-VALIDATION")
+        cv_results = run_cv(data)
 
     # 4. Learning curves
-    print("\n[4/5] LEARNING CURVES")
-    lc_results = run_learning_curves(data)
+    if "curves" in stages:
+        print("\n[4/5] LEARNING CURVES")
+        lc_results = run_learning_curves(data)
 
     # 5. Statistical tests
     print("\n[5/5] STATISTICAL ANALYSIS")
-    stat_results = run_statistical_tests(cv_results)
-    mcnemar_results = run_mcnemar_tests(holdout_results)
+    if cv_results is not None:
+        stat_results = run_statistical_tests(cv_results)
+    if holdout_results is not None:
+        mcnemar_results = run_mcnemar_tests(holdout_results)
 
     # Summary
     total_time = time.time() - start_time
@@ -491,47 +531,51 @@ def main():
     print("FINAL SUMMARY")
     print(f"{'='*70}\n")
 
-    print("5-Fold Cross-Validation AUC:")
-    print(f"{'Model':<25} {'Mean AUC':<12} {'Std':<10} {'Min':<8} {'Max':<8}")
-    print("-" * 63)
-    for model, res in sorted(cv_results.items(),
-                             key=lambda x: np.mean(x[1]["aucs"]), reverse=True):
-        aucs = res["aucs"]
-        name = model.replace("_", " ").title()
-        print(f"{name:<25} {np.mean(aucs):.4f}      ±{np.std(aucs):.4f}    "
-              f"{min(aucs):.4f}  {max(aucs):.4f}")
+    if cv_results is not None:
+        print("5-Fold Cross-Validation AUC:")
+        print(f"{'Model':<25} {'Mean AUC':<12} {'Std':<10} {'Min':<8} {'Max':<8}")
+        print("-" * 63)
+        for model, res in sorted(cv_results.items(),
+                                 key=lambda x: np.mean(x[1]["aucs"]), reverse=True):
+            aucs = res["aucs"]
+            name = model.replace("_", " ").title()
+            print(f"{name:<25} {np.mean(aucs):.4f}      ±{np.std(aucs):.4f}    "
+                  f"{min(aucs):.4f}  {max(aucs):.4f}")
 
-    print(f"\nHoldout Results:")
-    print(f"{'Model':<25} {'AUC':<10} {'Acc':<10} {'F1':<10} {'Time (s)':<10}")
-    print("-" * 65)
-    for model, res in sorted(holdout_results.items(),
-                             key=lambda x: x[1]["auc_roc"], reverse=True):
-        name = model.replace("_", " ").title()
-        print(f"{name:<25} {res['auc_roc']:.4f}    {res['accuracy']:.4f}    "
-              f"{res['f1_score']:.4f}    {timings[model]:.1f}")
+    if holdout_results is not None:
+        print(f"\nHoldout Results:")
+        print(f"{'Model':<25} {'AUC':<10} {'Acc':<10} {'F1':<10} {'Time (s)':<10}")
+        print("-" * 65)
+        for model, res in sorted(holdout_results.items(),
+                                 key=lambda x: x[1]["auc_roc"], reverse=True):
+            name = model.replace("_", " ").title()
+            print(f"{name:<25} {res['auc_roc']:.4f}    {res['accuracy']:.4f}    "
+                  f"{res['f1_score']:.4f}    {timings[model]:.1f}")
 
-    print(f"\nLearning Curves (mean AUC per fraction):")
-    fracs = sorted(lc_results["quantum_vqc"].keys(), key=float)
-    header = f"{'Model':<20}" + "".join(f"{float(f)*100:>8.0f}%" for f in fracs)
-    print(header)
-    print("-" * len(header))
-    for model in ["quantum_vqc", "classical_mlp", "classical_xgb",
-                  "classical_svm", "quantum_kernel", "classical_logreg"]:
-        name = model.replace("_", " ").title()[:18]
-        row = f"{name:<20}"
-        for f in fracs:
-            vals = [v for v in lc_results[model][f] if not np.isnan(v)]
-            if vals:
-                row += f"{np.mean(vals):>9.4f}"
-            else:
-                row += f"{'N/A':>9}"
-        print(row)
+    if lc_results is not None:
+        print(f"\nLearning Curves (mean AUC per fraction):")
+        fracs = sorted(lc_results["quantum_vqc"].keys(), key=float)
+        header = f"{'Model':<20}" + "".join(f"{float(f)*100:>8.0f}%" for f in fracs)
+        print(header)
+        print("-" * len(header))
+        for model in ["quantum_vqc", "classical_mlp", "classical_xgb",
+                      "classical_svm", "quantum_kernel", "classical_logreg"]:
+            name = model.replace("_", " ").title()[:18]
+            row = f"{name:<20}"
+            for f in fracs:
+                vals = [v for v in lc_results[model][f] if not np.isnan(v)]
+                if vals:
+                    row += f"{np.mean(vals):>9.4f}"
+                else:
+                    row += f"{'N/A':>9}"
+            print(row)
 
     print(f"\nTotal runtime: {total_time/60:.1f} minutes")
 
     # Save results
-    results_dir = Path(__file__).parent / "results"
-    results_dir.mkdir(exist_ok=True)
+    results_dir = (Path(args.out_dir) if args.out_dir
+                   else Path(__file__).parent / "results")
+    results_dir.mkdir(parents=True, exist_ok=True)
 
     all_results = {
         "metadata": {
@@ -540,10 +584,14 @@ def main():
             "n_features": 16,
             "feature_selection": "ANOVA F-test",
             "seed": 2026,
+            "seeding": describe_seeding(),
+            "stages": stages,
             "smote": "per-fold (correct methodology)",
             "total_runtime_minutes": total_time / 60,
         },
-        "cross_validation": {
+    }
+    if cv_results is not None:
+        all_results["cross_validation"] = {
             model: {
                 "aucs": res["aucs"],
                 "mean_auc": float(np.mean(res["aucs"])),
@@ -552,8 +600,9 @@ def main():
                 "f1s": res["f1s"],
             }
             for model, res in cv_results.items()
-        },
-        "holdout": {
+        }
+    if holdout_results is not None:
+        all_results["holdout"] = {
             model: {
                 "auc": res["auc_roc"],
                 "accuracy": res["accuracy"],
@@ -561,18 +610,23 @@ def main():
                 "time_seconds": timings[model],
             }
             for model, res in holdout_results.items()
-        },
-        "learning_curves": {
+        }
+    if lc_results is not None:
+        all_results["learning_curves"] = {
             model: {f: vals for f, vals in frac_results.items()}
             for model, frac_results in lc_results.items()
-        },
-        "statistical_tests": {
-            "paired_t_tests": stat_results,
-            "mcnemar_tests": mcnemar_results,
-        },
-    }
+        }
+    all_results["statistical_tests"] = {}
+    if stat_results is not None:
+        all_results["statistical_tests"]["paired_t_tests"] = stat_results
+    if mcnemar_results is not None:
+        all_results["statistical_tests"]["mcnemar_tests"] = mcnemar_results
 
-    results_path = results_dir / "v06_comparison_results.json"
+    # A partial run gets its own file name, so that two stage runs can share a folder.
+    if stages == list(STAGES):
+        results_path = results_dir / "v06_comparison_results.json"
+    else:
+        results_path = results_dir / f"v06_comparison_results__{'-'.join(stages)}.json"
     with open(results_path, "w") as f:
         json.dump(all_results, f, indent=2, cls=NumpyEncoder)
 

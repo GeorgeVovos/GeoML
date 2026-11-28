@@ -93,10 +93,38 @@ def data_reuploading(inputs, layer_idx, weights_enc):
 		angle = torch.dot(weights_enc[layer_idx, q], inputs)
 		qml.RY(angle, wires=q)
 
+def projection_once(inputs, layer_idx, weights_enc):
+	"""The projection of data_reuploading, loaded at layer 0 only.
+
+	Each qubit gets one linear combination of ALL features, once. Added for
+	the 2x2 design of v10 (projection learned or frozen x loaded once or at
+	every layer). Only weights_enc[0] is used.
+	"""
+	if layer_idx != 0:
+		return
+	for q in range(N_QUBITS):
+		qml.RY(torch.dot(weights_enc[0, q], inputs), wires=q)
+
 ENCODINGS = {
 	"angle": (angle_encoding, False),               # (fn, needs_enc_weights)
 	"dense_angle": (dense_angle_encoding, False),   # 2 features / qubit
 	"amplitude": (amplitude_encoding, False),
 	"iqp": (iqp_encoding, False),
 	"data_reuploading": (data_reuploading, True),
+	# v10's 2x2 design. With data_reuploading (learned, every layer) they
+	# separate "the projection is trained" from "the data are loaded at every
+	# layer". The frozen variants keep the projection at its random initial
+	# value, drawn exactly as for the learned ones.
+	"reuploading_frozen": (data_reuploading, True),    # frozen, every layer
+	"projection_once": (projection_once, True),        # learned, once
+	"projection_once_frozen": (projection_once, True), # frozen, once
 }
+
+# Encodings whose projection is not trained.
+FROZEN_ENCODINGS = {"reuploading_frozen", "projection_once_frozen"}
+
+# Encodings that use only weights_enc[0] (for the parameter count).
+ONCE_PROJECTIONS = {"projection_once", "projection_once_frozen"}
+
+# The five encodings of the original v09 ablation (its driver's default).
+ORIGINAL_ENCODINGS = ["angle", "dense_angle", "amplitude", "iqp", "data_reuploading"]

@@ -1,0 +1,4 @@
+notanh_angle: python -u compare_encodings.py --no-tanh --encodings angle --out-dir "c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\control_no_tanh_20261117\part_angle"   (started 21:57:44, PID 45368)
+notanh_dense_angle: python -u compare_encodings.py --no-tanh --encodings dense_angle --out-dir "c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\control_no_tanh_20261117\part_dense_angle"   (started 21:57:44, PID 47744)
+notanh_iqp: python -u compare_encodings.py --no-tanh --encodings iqp --out-dir "c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\control_no_tanh_20261117\part_iqp"   (started 21:57:44, PID 51280)
+check_tanh_angle: python -u compare_encodings.py --encodings angle --out-dir "c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\control_no_tanh_20261117\check_with_tanh_angle"   (started 21:57:44, PID 18176)

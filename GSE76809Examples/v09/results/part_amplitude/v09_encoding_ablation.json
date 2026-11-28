@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "version": "v09",
+    "purpose": "encoding ablation on frozen v06 pipeline",
+    "encodings": [
+      "amplitude"
+    ],
+    "seed": 2026,
+    "seeding": {
+      "base_seed": 2026,
+      "torch_seeded": true,
+      "cv_fold_init_seed": "SEED + 1000*fold_idx + arm",
+      "arms": {
+        "amplitude": 3
+      }
+    },
+    "runtime_minutes": 93.67887146472931
+  },
+  "cv": {
+    "amplitude": {
+      "aucs": [
+        0.46846846846846846,
+        0.6666666666666667,
+        0.5138888888888888,
+        0.4722222222222222,
+        0.44907407407407407
+      ],
+      "mean_auc": 0.514064064064064,
+      "std_auc": 0.07917194183896677
+    }
+  },
+  "paired_stats_vs_data_reuploading": []
+}

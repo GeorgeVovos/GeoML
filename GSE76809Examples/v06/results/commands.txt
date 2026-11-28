@@ -1,0 +1,2 @@
+v06_holdout_cv: python -u compare_models.py --stages holdout cv --out-dir c:\dev\UTH\GeoMLMaster\GSE76809Examples\v06\results\seeded_20261117   (started 02:22:53)
+v06_curves: python -u compare_models.py --stages curves --out-dir c:\dev\UTH\GeoMLMaster\GSE76809Examples\v06\results\seeded_20261117   (started 02:22:53)

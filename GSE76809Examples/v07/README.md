@@ -1,5 +1,11 @@
 # v07 — Cross-Dataset Replication of v06's Findings
 
+> **Status (28 November 2026).** Only GSE76809 was run, so the replication
+> question is open. The run is on the original protocol and shares its
+> defects, which [v11](../v11/README.md) corrects. Three statements of this
+> file were corrected on this date: the role of GSE9285, the hold-out and
+> the runtime. The [main README](../../README.md) describes every version.
+
 ## Goal
 
 v06 found one possibly-interesting effect on a *single* dataset (GSE76809):
@@ -16,13 +22,18 @@ without changing any model hyperparameters.
 | GSE       | n total | platform / tissue                 | role in v07         | status in current run |
 |-----------|---------|-----------------------------------|---------------------|-----------------------|
 | GSE76809  | 266     | GPL6480, multi-tissue SSc         | reference (= v06)   | ✅ completed          |
-| GSE9285   |  75     | Agilent, skin biopsies            | independent #1      | ⬜ not yet run        |
+| GSE9285   |  75     | Agilent, skin biopsies            | sub-series of GSE76809 | ⬜ not yet run     |
 | GSE58095  | 102     | Illumina HT-12 V4, skin           | independent #2      | ⬜ not yet run        |
 | GSE45536  | 123     | Affymetrix HG-U133+2, blood       | independent #3      | ⬜ not yet run        |
 
 The three "independent" datasets are deliberately *smaller and from
 different platforms* — exactly the regime where a small-data QML advantage
 should be most visible.
+
+> **Correction (28 November 2026).** GSE9285 is not independent. It is a
+> sub-series of the GSE76809 SuperSeries: its 75 arrays, on platform
+> GPL5981, are among the 577 samples of GSE76809, though not among the 266
+> used here. GSE58095 and GSE45536 are separate series.
 
 > ⚠️ **Current status:** `results/v07_cross_dataset_results.json` contains
 > **only GSE76809** so far. The three independent datasets have not been run
@@ -35,7 +46,9 @@ should be most visible.
 
 - For each dataset: ANOVA top-16 features, 5-fold stratified CV, per-fold
   SMOTE for VQC/MLP, per-fold scaler/PCA, identical v06 model code.
-- No holdout split (each dataset's full labelled set goes into 5-fold CV).
+- A fifth of the labelled samples is set aside, as in v06, and the 5-fold CV
+  runs on the rest (212 of the 266 samples of GSE76809). The part set aside
+  is not evaluated in v07.
 - No learning-curve sweep (kept for v08).
 - Adds **Logistic-Regression-L1** to the comparison set so every dataset
   has the missing canonical baseline.
@@ -46,7 +59,7 @@ should be most visible.
 
 ```powershell
 # Download the datasets first (one-time)
-cd C:\dev\GeoML
+cd C:\path\to\GeoMLMaster     # the repository root
 python download_geo.py --gse GSE76809 GSE9285 GSE58095 GSE45536
 
 # Run cross-dataset evaluation
@@ -54,10 +67,10 @@ cd GSE76809Examples\v07
 python compare_models.py
 ```
 
-Estimated runtime: the actual GSE76809 run took **~117 min** on CPU
-(see `total_runtime_minutes` in the results JSON), so budget closer to
-**~2 hours per dataset** (≈8 hours for all 4), not the earlier ~30 min
-guess. The VQC's 5-fold CV dominates this cost.
+Estimated runtime: the earlier GSE76809 run took **~117 min** on CPU and
+the seeded run of 17 November 2026 **~229 min** (`total_runtime_minutes` in
+the results JSON of each), so budget **2 to 4 hours per dataset**, not the
+earlier ~30 min guess. The VQC's 5-fold CV dominates this cost.
 
 ## Files
 
@@ -88,7 +101,15 @@ supported. If no, the effect is at best dataset-specific to GSE76809.
 
 ## Results so far (GSE76809 only)
 
-5-fold stratified CV, ANOVA top-16 features, n=266. Mean ± std AUC:
+> **Updated 17 November 2026.** The table in this section is that of the
+> earlier, unseeded run, now in `results/old/`. `results/` holds the seeded
+> run of 17 November 2026, whose per-fold values equal the cross-validation
+> of v06 exactly (same folds, same seeds). See [results/README.md](results/README.md).
+> Seeded values: XGBoost 0.892, LR-L1 0.832, SVM 0.812, VQC 0.803, MLP 0.798,
+> quantum kernel 0.570; the smallest Holm p against LR-L1 are 0.189 (quantum
+> kernel) and 0.309 (XGBoost).
+
+5-fold stratified CV, ANOVA top-16 features, on 212 of the 266 samples (a fifth is set aside). Mean ± std AUC:
 
 | Model              | Mean AUC | Std    | vs LR-L1 (Cohen's d) | Holm p | Significant? |
 |--------------------|----------|--------|----------------------|--------|--------------|

@@ -1,0 +1,7 @@
+15:47:33 START check:stages
+15:47:42 DONE check:stages (0.1 min)
+15:47:42 START cost:kernel
+15:48:07 DONE cost:kernel (0.4 min)
+15:48:07 START cost:vqc
+15:48:36 DONE cost:vqc (0.5 min)
+15:48:36 ALL FINISHED: 86 tasks, 3 run, 0 failed []

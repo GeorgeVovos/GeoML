@@ -3,117 +3,135 @@
     "version": "v09",
     "purpose": "encoding ablation on frozen v06 pipeline",
     "encodings": [
-      "data_reuploading",
-      "iqp",
-      "amplitude",
       "angle",
-      "dense_angle"
+      "dense_angle",
+      "amplitude",
+      "iqp",
+      "data_reuploading"
     ],
     "seed": 2026,
-    "runtime_minutes": 385.80561401049295,
-    "encodings_updated": "2026-05-31 01:11",
-    "dense_angle_runtime_minutes": 16.793546986579894
+    "seeding": {
+      "base_seed": 2026,
+      "torch_seeded": true,
+      "cv_fold_init_seed": "SEED + 1000*fold_idx + arm",
+      "arms": {
+        "angle": 1,
+        "dense_angle": 2,
+        "amplitude": 3,
+        "iqp": 4,
+        "data_reuploading": 0
+      }
+    },
+    "runtime_minutes": 499.88922697703043,
+    "part_runtime_minutes": {
+      "angle": 89.29543131987253,
+      "dense_angle": 95.89044624964396,
+      "amplitude": 93.67887146472931,
+      "iqp": 109.00788015921911,
+      "data_reuploading": 112.01659778356552
+    },
+    "note": "Merged from five runs started together on 17 November 2026, one per encoding (--encodings X). The seed of a training depends on the fold and the encoding only, so the numbers equal those of one run over all encodings."
   },
   "cv": {
     "angle": {
       "aucs": [
-        0.5360360360360361,
-        0.6396396396396395,
-        0.5509259259259258,
-        0.3912037037037037,
-        0.6203703703703703
+        0.7297297297297298,
+        0.9189189189189189,
+        0.6712962962962962,
+        0.7268518518518519,
+        0.7314814814814815
       ],
-      "mean_auc": 0.5476351351351351,
-      "std_auc": 0.08760297305168413
-    },
-    "amplitude": {
-      "aucs": [
-        0.5045045045045046,
-        0.7072072072072072,
-        0.5972222222222222,
-        0.6458333333333334,
-        0.4814814814814815
-      ],
-      "mean_auc": 0.5872497497497497,
-      "std_auc": 0.0847997408669753
-    },
-    "iqp": {
-      "aucs": [
-        0.6216216216216217,
-        0.6171171171171171,
-        0.46759259259259256,
-        0.7222222222222222,
-        0.8101851851851852
-      ],
-      "mean_auc": 0.6477477477477478,
-      "std_auc": 0.11489913694859241
-    },
-    "data_reuploading": {
-      "aucs": [
-        0.7432432432432433,
-        0.8153153153153154,
-        0.7453703703703703,
-        0.9166666666666667,
-        0.7175925925925926
-      ],
-      "mean_auc": 0.7876376376376376,
-      "std_auc": 0.07221943871985366
+      "mean_auc": 0.7556556556556557,
+      "std_auc": 0.08468482519150532
     },
     "dense_angle": {
       "aucs": [
-        0.33333333333333337,
-        0.7612612612612613,
-        0.36111111111111105,
-        0.2962962962962963,
-        0.6805555555555556
+        0.5855855855855856,
+        0.963963963963964,
+        0.9027777777777778,
+        0.75,
+        0.5949074074074074
       ],
-      "mean_auc": 0.4865115115115115,
-      "std_auc": 0.19417062538213864
+      "mean_auc": 0.7594469469469469,
+      "std_auc": 0.15476512214909602
+    },
+    "amplitude": {
+      "aucs": [
+        0.46846846846846846,
+        0.6666666666666667,
+        0.5138888888888888,
+        0.4722222222222222,
+        0.44907407407407407
+      ],
+      "mean_auc": 0.514064064064064,
+      "std_auc": 0.07917194183896677
+    },
+    "iqp": {
+      "aucs": [
+        0.7027027027027027,
+        0.9504504504504505,
+        0.7222222222222222,
+        0.7453703703703703,
+        0.8148148148148149
+      ],
+      "mean_auc": 0.7871121121121122,
+      "std_auc": 0.09002763100133807
+    },
+    "data_reuploading": {
+      "aucs": [
+        0.7882882882882882,
+        0.8153153153153153,
+        0.7662037037037037,
+        0.875,
+        0.7685185185185186
+      ],
+      "mean_auc": 0.8026651651651651,
+      "std_auc": 0.0402355088628282
     }
   },
   "paired_stats_vs_data_reuploading": [
     {
       "encoding": "angle",
       "vs": "data_reuploading",
-      "mean_diff": -0.24000250250250255,
-      "wilcoxon_p": 0.0625,
-      "nb_corrected_p": 0.09588661547221267,
-      "cohens_d": -2.673932944488629,
-      "effect_size": "large",
-      "holm_adjusted_p": 0.287659846416638,
-      "holm_significant": false
-    },
-    {
-      "encoding": "amplitude",
-      "vs": "data_reuploading",
-      "mean_diff": -0.20038788788788786,
-      "wilcoxon_p": 0.0625,
-      "nb_corrected_p": 0.012188656028857325,
-      "cohens_d": -2.275643933470625,
-      "effect_size": "large",
-      "holm_adjusted_p": 0.0487546241154293,
-      "holm_significant": true
-    },
-    {
-      "encoding": "iqp",
-      "vs": "data_reuploading",
-      "mean_diff": -0.13988988988988982,
-      "wilcoxon_p": 0.125,
-      "nb_corrected_p": 0.21319685444890224,
-      "cohens_d": -1.3038615059512695,
-      "effect_size": "large",
-      "holm_adjusted_p": 0.2937504969105591,
+      "mean_diff": -0.04700950950950933,
+      "wilcoxon_p": 0.4375,
+      "nb_corrected_p": 0.49727412395944137,
+      "cohens_d": -0.6342215609972311,
+      "effect_size": "medium",
+      "holm_adjusted_p": 1.0,
       "holm_significant": false
     },
     {
       "encoding": "dense_angle",
       "vs": "data_reuploading",
-      "mean_diff": -0.3011261261261261,
+      "mean_diff": -0.04321821821821814,
+      "wilcoxon_p": 0.625,
+      "nb_corrected_p": 0.7264898423444592,
+      "cohens_d": -0.34186277302563867,
+      "effect_size": "small",
+      "holm_adjusted_p": 1.0,
+      "holm_significant": false
+    },
+    {
+      "encoding": "amplitude",
+      "vs": "data_reuploading",
+      "mean_diff": -0.28860110110110104,
       "wilcoxon_p": 0.0625,
-      "nb_corrected_p": 0.14687524845527955,
-      "cohens_d": -1.8386086649374385,
+      "nb_corrected_p": 0.010410467185467898,
+      "cohens_d": -4.110545942807738,
       "effect_size": "large",
-      "holm_adjusted_p": 0.2937504969105591,
+      "holm_adjusted_p": 0.04164186874187159,
+      "holm_significant": true
+    },
+    {
+      "encoding": "iqp",
+      "vs": "data_reuploading",
+      "mean_diff": -0.015553053053052879,
+      "wilcoxon_p": 1.0,
+      "nb_corrected_p": 0.8378618311237596,
+      "cohens_d": -0.19950604587360374,
+      "effect_size": "negligible",
+      "holm_adjusted_p": 1.0,
       "holm_significant": false
     }
   ]

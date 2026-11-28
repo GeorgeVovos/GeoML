@@ -1,0 +1,917 @@
+Models: ['quantum_vqc', 'classical_mlp', 'classical_svm', 'classical_xgb', 'classical_logreg']
+N_per_class grid: [10]
+Subsample seeds: 20, VQC init seeds: 3
+Loading GSE76809...
+  usable: 266 samples, 9043 genes after NaN drop
+  after variance filter: 4521 genes
+
+========================================================================
+[N_per_class=10  total=20]
+========================================================================
+
+  -- subsample seed 461057 (1/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3168, Val AUC: 0.6304 (best: 0.6304)
+    Epoch 30/80 — Loss: 0.0617, Val AUC: 0.6386 (best: 0.6576)
+    Epoch 45/80 — Loss: 0.0144, Val AUC: 0.6522 (best: 0.6576)
+    Epoch 60/80 — Loss: 0.0100, Val AUC: 0.6549 (best: 0.6576)
+    Early stopping at epoch 66
+    [training log] best val AUC 0.6576 at epoch 21; last epoch run 66; init_seed=0
+    → AUC: 0.6549, Acc: 0.5185, F1: 0.6286
+    [quantum_vqc       ] init=0   AUC=0.6549  (169.9s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3856, Val AUC: 0.6413 (best: 0.6413)
+    Epoch 30/80 — Loss: 0.0887, Val AUC: 0.6821 (best: 0.6821)
+    Epoch 45/80 — Loss: 0.0145, Val AUC: 0.6793 (best: 0.6875)
+    Epoch 60/80 — Loss: 0.0089, Val AUC: 0.6712 (best: 0.6875)
+    Epoch 75/80 — Loss: 0.0073, Val AUC: 0.6685 (best: 0.6875)
+    Early stopping at epoch 80
+    [training log] best val AUC 0.6875 at epoch 36; last epoch run 80; init_seed=1
+    → AUC: 0.6685, Acc: 0.5741, F1: 0.6933
+    [quantum_vqc       ] init=1   AUC=0.6685  (210.0s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3587, Val AUC: 0.6386 (best: 0.6386)
+    Epoch 30/80 — Loss: 0.0620, Val AUC: 0.6821 (best: 0.6984)
+    Epoch 45/80 — Loss: 0.0164, Val AUC: 0.6793 (best: 0.6984)
+    Epoch 60/80 — Loss: 0.0063, Val AUC: 0.6712 (best: 0.6984)
+    Early stopping at epoch 69
+    [training log] best val AUC 0.6984 at epoch 24; last epoch run 69; init_seed=2
+    → AUC: 0.6712, Acc: 0.5741, F1: 0.6849
+    [quantum_vqc       ] init=2   AUC=0.6712  (180.5s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.2851, Val AUC: 0.6739 (best: 0.6739)
+    Epoch 30/80 — Loss: 0.1982, Val AUC: 0.6821 (best: 0.6821)
+    Epoch 45/80 — Loss: 0.1660, Val AUC: 0.6929 (best: 0.6957)
+    Epoch 60/80 — Loss: 0.1420, Val AUC: 0.6929 (best: 0.6957)
+    Epoch 75/80 — Loss: 0.1340, Val AUC: 0.6929 (best: 0.6957)
+    [training log] best val AUC 0.6957 at epoch 39; last epoch run 80; init_seed=0
+    → AUC: 0.6929, Acc: 0.5741, F1: 0.6849
+    [classical_mlp     ] -        AUC=0.6929  (0.3s)
+    RBF SVM best params: C=10.0, gamma=scale
+    → AUC: 0.6196, Acc: 0.4630, F1: 0.5538
+    [classical_svm     ] -        AUC=0.6196  (25.2s)
+    XGBoost best: depth=2, n_est=50, lr=0.1, mcw=1
+    → AUC: 0.7283, Acc: 0.7037, F1: 0.8000
+    [classical_xgb     ] -        AUC=0.7283  (0.7s)
+    LR-L1 best C=1.0 → AUC: 0.6821, Acc: 0.6111, F1: 0.7200
+    [classical_logreg  ] -        AUC=0.6821  (0.0s)
+
+  -- subsample seed 32134 (2/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3357, Val AUC: 0.5788 (best: 0.6957)
+    Epoch 30/80 — Loss: 0.0355, Val AUC: 0.6576 (best: 0.6957)
+    Epoch 45/80 — Loss: 0.0063, Val AUC: 0.6549 (best: 0.6957)
+    Early stopping at epoch 48
+    [training log] best val AUC 0.6957 at epoch 3; last epoch run 48; init_seed=0
+    → AUC: 0.6549, Acc: 0.4630, F1: 0.5538
+    [quantum_vqc       ] init=0   AUC=0.6549  (133.0s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3518, Val AUC: 0.5870 (best: 0.6005)
+    Epoch 30/80 — Loss: 0.0412, Val AUC: 0.5707 (best: 0.6168)
+    Epoch 45/80 — Loss: 0.0085, Val AUC: 0.5408 (best: 0.6168)
+    Epoch 60/80 — Loss: 0.0060, Val AUC: 0.5380 (best: 0.6168)
+    Early stopping at epoch 63
+    [training log] best val AUC 0.6168 at epoch 18; last epoch run 63; init_seed=1
+    → AUC: 0.5380, Acc: 0.3519, F1: 0.4262
+    [quantum_vqc       ] init=1   AUC=0.5380  (173.8s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3631, Val AUC: 0.6250 (best: 0.6359)
+    Epoch 30/80 — Loss: 0.0363, Val AUC: 0.6141 (best: 0.6359)
+    Epoch 45/80 — Loss: 0.0055, Val AUC: 0.5951 (best: 0.6359)
+    Early stopping at epoch 57
+    [training log] best val AUC 0.6359 at epoch 12; last epoch run 57; init_seed=2
+    → AUC: 0.5924, Acc: 0.4815, F1: 0.5758
+    [quantum_vqc       ] init=2   AUC=0.5924  (150.1s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.4137, Val AUC: 0.7636 (best: 0.7745)
+    Epoch 30/80 — Loss: 0.1877, Val AUC: 0.7663 (best: 0.7745)
+    Epoch 45/80 — Loss: 0.0816, Val AUC: 0.7582 (best: 0.7745)
+    Early stopping at epoch 48
+    [training log] best val AUC 0.7745 at epoch 3; last epoch run 48; init_seed=0
+    → AUC: 0.7582, Acc: 0.5185, F1: 0.6176
+    [classical_mlp     ] -        AUC=0.7582  (0.1s)
+    RBF SVM best params: C=100.0, gamma=0.1
+    → AUC: 0.5788, Acc: 0.4630, F1: 0.5672
+    [classical_svm     ] -        AUC=0.5788  (23.2s)
+    XGBoost best: depth=2, n_est=100, lr=0.1, mcw=1
+    → AUC: 0.7283, Acc: 0.5741, F1: 0.6761
+    [classical_xgb     ] -        AUC=0.7283  (0.7s)
+    LR-L1 best C=10.0 → AUC: 0.7391, Acc: 0.5741, F1: 0.6761
+    [classical_logreg  ] -        AUC=0.7391  (0.1s)
+
+  -- subsample seed 729882 (3/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3417, Val AUC: 0.9049 (best: 0.9049)
+    Epoch 30/80 — Loss: 0.0387, Val AUC: 0.9293 (best: 0.9293)
+    Epoch 45/80 — Loss: 0.0074, Val AUC: 0.9402 (best: 0.9402)
+    Epoch 60/80 — Loss: 0.0049, Val AUC: 0.9293 (best: 0.9402)
+    Epoch 75/80 — Loss: 0.0048, Val AUC: 0.9293 (best: 0.9402)
+    [training log] best val AUC 0.9402 at epoch 42; last epoch run 80; init_seed=0
+    → AUC: 0.9293, Acc: 0.7593, F1: 0.8354
+    [quantum_vqc       ] init=0   AUC=0.9293  (211.1s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3486, Val AUC: 0.7935 (best: 0.7935)
+    Epoch 30/80 — Loss: 0.0366, Val AUC: 0.8234 (best: 0.8234)
+    Epoch 45/80 — Loss: 0.0063, Val AUC: 0.7989 (best: 0.8234)
+    Epoch 60/80 — Loss: 0.0047, Val AUC: 0.7935 (best: 0.8234)
+    Epoch 75/80 — Loss: 0.0043, Val AUC: 0.7935 (best: 0.8234)
+    Early stopping at epoch 80
+    [training log] best val AUC 0.8234 at epoch 36; last epoch run 80; init_seed=1
+    → AUC: 0.7935, Acc: 0.7037, F1: 0.8000
+    [quantum_vqc       ] init=1   AUC=0.7935  (222.4s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3944, Val AUC: 0.8641 (best: 0.8641)
+    Epoch 30/80 — Loss: 0.0549, Val AUC: 0.8750 (best: 0.8750)
+    Epoch 45/80 — Loss: 0.0089, Val AUC: 0.8777 (best: 0.8804)
+    Epoch 60/80 — Loss: 0.0044, Val AUC: 0.8723 (best: 0.8804)
+    Epoch 75/80 — Loss: 0.0042, Val AUC: 0.8723 (best: 0.8804)
+    Early stopping at epoch 80
+    [training log] best val AUC 0.8804 at epoch 36; last epoch run 80; init_seed=2
+    → AUC: 0.8723, Acc: 0.7222, F1: 0.8101
+    [quantum_vqc       ] init=2   AUC=0.8723  (212.2s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.3992, Val AUC: 0.8424 (best: 0.8424)
+    Epoch 30/80 — Loss: 0.1620, Val AUC: 0.8614 (best: 0.8668)
+    Epoch 45/80 — Loss: 0.0851, Val AUC: 0.8560 (best: 0.8668)
+    Epoch 60/80 — Loss: 0.0655, Val AUC: 0.8587 (best: 0.8668)
+    Early stopping at epoch 72
+    [training log] best val AUC 0.8668 at epoch 27; last epoch run 72; init_seed=0
+    → AUC: 0.8587, Acc: 0.7037, F1: 0.7895
+    [classical_mlp     ] -        AUC=0.8587  (0.2s)
+    RBF SVM best params: C=0.1, gamma=1.0
+    → AUC: 0.1522, Acc: 0.3704, F1: 0.4138
+    [classical_svm     ] -        AUC=0.1522  (23.1s)
+    XGBoost best: depth=2, n_est=50, lr=0.05, mcw=1
+    → AUC: 0.8940, Acc: 0.7593, F1: 0.8354
+    [classical_xgb     ] -        AUC=0.8940  (0.7s)
+    LR-L1 best C=10.0 → AUC: 0.9185, Acc: 0.8148, F1: 0.8810
+    [classical_logreg  ] -        AUC=0.9185  (0.1s)
+
+  -- subsample seed 29624 (4/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3403, Val AUC: 0.6549 (best: 0.6549)
+    Epoch 30/80 — Loss: 0.0301, Val AUC: 0.7065 (best: 0.7120)
+    Epoch 45/80 — Loss: 0.0057, Val AUC: 0.7038 (best: 0.7120)
+    Epoch 60/80 — Loss: 0.0036, Val AUC: 0.7065 (best: 0.7120)
+    Early stopping at epoch 66
+    [training log] best val AUC 0.7120 at epoch 21; last epoch run 66; init_seed=0
+    → AUC: 0.7065, Acc: 0.4815, F1: 0.5758
+    [quantum_vqc       ] init=0   AUC=0.7065  (180.2s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3342, Val AUC: 0.6386 (best: 0.6386)
+    Epoch 30/80 — Loss: 0.0409, Val AUC: 0.5598 (best: 0.6386)
+    Epoch 45/80 — Loss: 0.0078, Val AUC: 0.5761 (best: 0.6386)
+    Epoch 60/80 — Loss: 0.0049, Val AUC: 0.5897 (best: 0.6386)
+    Early stopping at epoch 60
+    [training log] best val AUC 0.6386 at epoch 15; last epoch run 60; init_seed=1
+    → AUC: 0.5897, Acc: 0.5185, F1: 0.6389
+    [quantum_vqc       ] init=1   AUC=0.5897  (167.4s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3147, Val AUC: 0.8668 (best: 0.8668)
+    Epoch 30/80 — Loss: 0.0322, Val AUC: 0.8125 (best: 0.8668)
+    Epoch 45/80 — Loss: 0.0068, Val AUC: 0.8071 (best: 0.8668)
+    Epoch 60/80 — Loss: 0.0036, Val AUC: 0.8043 (best: 0.8668)
+    Early stopping at epoch 60
+    [training log] best val AUC 0.8668 at epoch 15; last epoch run 60; init_seed=2
+    → AUC: 0.8043, Acc: 0.5741, F1: 0.6761
+    [quantum_vqc       ] init=2   AUC=0.8043  (155.5s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.2509, Val AUC: 0.8451 (best: 0.8451)
+    Epoch 30/80 — Loss: 0.0377, Val AUC: 0.8560 (best: 0.8560)
+    Epoch 45/80 — Loss: 0.0210, Val AUC: 0.8370 (best: 0.8560)
+    Epoch 60/80 — Loss: 0.0071, Val AUC: 0.8370 (best: 0.8560)
+    Epoch 75/80 — Loss: 0.0056, Val AUC: 0.8342 (best: 0.8560)
+    Early stopping at epoch 75
+    [training log] best val AUC 0.8560 at epoch 30; last epoch run 75; init_seed=0
+    → AUC: 0.8342, Acc: 0.6296, F1: 0.7297
+    [classical_mlp     ] -        AUC=0.8342  (0.3s)
+    RBF SVM best params: C=0.1, gamma=scale
+    → AUC: 0.2038, Acc: 0.7037, F1: 0.7949
+    [classical_svm     ] -        AUC=0.2038  (23.4s)
+    XGBoost best: depth=2, n_est=100, lr=0.05, mcw=1
+    → AUC: 0.7853, Acc: 0.6296, F1: 0.7297
+    [classical_xgb     ] -        AUC=0.7853  (0.7s)
+    LR-L1 best C=10.0 → AUC: 0.8016, Acc: 0.5741, F1: 0.6667
+    [classical_logreg  ] -        AUC=0.8016  (0.0s)
+
+  -- subsample seed 313421 (5/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3084, Val AUC: 0.5707 (best: 0.6304)
+    Epoch 30/80 — Loss: 0.0365, Val AUC: 0.5462 (best: 0.6304)
+    Epoch 45/80 — Loss: 0.0078, Val AUC: 0.5353 (best: 0.6304)
+    Early stopping at epoch 51
+    [training log] best val AUC 0.6304 at epoch 6; last epoch run 51; init_seed=0
+    → AUC: 0.5380, Acc: 0.6852, F1: 0.7901
+    [quantum_vqc       ] init=0   AUC=0.5380  (128.1s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3149, Val AUC: 0.5625 (best: 0.5734)
+    Epoch 30/80 — Loss: 0.0441, Val AUC: 0.5761 (best: 0.5761)
+    Epoch 45/80 — Loss: 0.0097, Val AUC: 0.6033 (best: 0.6033)
+    Epoch 60/80 — Loss: 0.0057, Val AUC: 0.6033 (best: 0.6033)
+    Epoch 75/80 — Loss: 0.0055, Val AUC: 0.6033 (best: 0.6033)
+    [training log] best val AUC 0.6033 at epoch 45; last epoch run 80; init_seed=1
+    → AUC: 0.6033, Acc: 0.6852, F1: 0.7901
+    [quantum_vqc       ] init=1   AUC=0.6033  (209.6s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3491, Val AUC: 0.5217 (best: 0.5217)
+    Epoch 30/80 — Loss: 0.0412, Val AUC: 0.5625 (best: 0.5625)
+    Epoch 45/80 — Loss: 0.0077, Val AUC: 0.5516 (best: 0.5625)
+    Epoch 60/80 — Loss: 0.0037, Val AUC: 0.5516 (best: 0.5625)
+    Epoch 75/80 — Loss: 0.0038, Val AUC: 0.5516 (best: 0.5625)
+    Early stopping at epoch 75
+    [training log] best val AUC 0.5625 at epoch 30; last epoch run 75; init_seed=2
+    → AUC: 0.5516, Acc: 0.6667, F1: 0.7750
+    [quantum_vqc       ] init=2   AUC=0.5516  (209.5s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.2630, Val AUC: 0.7228 (best: 0.7228)
+    Epoch 30/80 — Loss: 0.1073, Val AUC: 0.7337 (best: 0.7337)
+    Epoch 45/80 — Loss: 0.0715, Val AUC: 0.7310 (best: 0.7364)
+    Epoch 60/80 — Loss: 0.0379, Val AUC: 0.7255 (best: 0.7364)
+    Epoch 75/80 — Loss: 0.0291, Val AUC: 0.7255 (best: 0.7364)
+    Early stopping at epoch 78
+    [training log] best val AUC 0.7364 at epoch 33; last epoch run 78; init_seed=0
+    → AUC: 0.7255, Acc: 0.6667, F1: 0.7750
+    [classical_mlp     ] -        AUC=0.7255  (0.2s)
+    RBF SVM best params: C=10.0, gamma=scale
+    → AUC: 0.5924, Acc: 0.6852, F1: 0.7952
+    [classical_svm     ] -        AUC=0.5924  (23.7s)
+    XGBoost best: depth=2, n_est=50, lr=0.05, mcw=1
+    → AUC: 0.6563, Acc: 0.6481, F1: 0.7595
+    [classical_xgb     ] -        AUC=0.6563  (0.6s)
+    LR-L1 best C=1.0 → AUC: 0.6223, Acc: 0.7037, F1: 0.8049
+    [classical_logreg  ] -        AUC=0.6223  (0.0s)
+
+  -- subsample seed 956749 (6/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3608, Val AUC: 0.6005 (best: 0.6168)
+    Epoch 30/80 — Loss: 0.0529, Val AUC: 0.6304 (best: 0.6304)
+    Epoch 45/80 — Loss: 0.0110, Val AUC: 0.6413 (best: 0.6440)
+    Epoch 60/80 — Loss: 0.0064, Val AUC: 0.6467 (best: 0.6467)
+    Epoch 75/80 — Loss: 0.0060, Val AUC: 0.6440 (best: 0.6467)
+    [training log] best val AUC 0.6467 at epoch 54; last epoch run 80; init_seed=0
+    → AUC: 0.6440, Acc: 0.6296, F1: 0.7436
+    [quantum_vqc       ] init=0   AUC=0.6440  (200.4s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3218, Val AUC: 0.5380 (best: 0.5435)
+    Epoch 30/80 — Loss: 0.0375, Val AUC: 0.5326 (best: 0.5598)
+    Epoch 45/80 — Loss: 0.0086, Val AUC: 0.5109 (best: 0.5598)
+    Epoch 60/80 — Loss: 0.0052, Val AUC: 0.5163 (best: 0.5598)
+    Early stopping at epoch 63
+    [training log] best val AUC 0.5598 at epoch 18; last epoch run 63; init_seed=1
+    → AUC: 0.5163, Acc: 0.6111, F1: 0.7342
+    [quantum_vqc       ] init=1   AUC=0.5163  (164.0s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3656, Val AUC: 0.5272 (best: 0.5408)
+    Epoch 30/80 — Loss: 0.0598, Val AUC: 0.5571 (best: 0.5598)
+    Epoch 45/80 — Loss: 0.0117, Val AUC: 0.5462 (best: 0.5598)
+    Epoch 60/80 — Loss: 0.0060, Val AUC: 0.5435 (best: 0.5598)
+    Early stopping at epoch 69
+    [training log] best val AUC 0.5598 at epoch 24; last epoch run 69; init_seed=2
+    → AUC: 0.5435, Acc: 0.5741, F1: 0.7089
+    [quantum_vqc       ] init=2   AUC=0.5435  (179.4s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.3072, Val AUC: 0.6440 (best: 0.6440)
+    Epoch 30/80 — Loss: 0.1734, Val AUC: 0.6413 (best: 0.6467)
+    Epoch 45/80 — Loss: 0.1002, Val AUC: 0.6168 (best: 0.6467)
+    Epoch 60/80 — Loss: 0.0663, Val AUC: 0.6141 (best: 0.6467)
+    Early stopping at epoch 69
+    [training log] best val AUC 0.6467 at epoch 24; last epoch run 69; init_seed=0
+    → AUC: 0.6087, Acc: 0.5926, F1: 0.7179
+    [classical_mlp     ] -        AUC=0.6087  (0.3s)
+    RBF SVM best params: C=10.0, gamma=scale
+    → AUC: 0.4484, Acc: 0.4630, F1: 0.6027
+    [classical_svm     ] -        AUC=0.4484  (0.8s)
+    XGBoost best: depth=2, n_est=50, lr=0.05, mcw=1
+    → AUC: 0.6318, Acc: 0.5926, F1: 0.7105
+    [classical_xgb     ] -        AUC=0.6318  (42.7s)
+    LR-L1 best C=1.0 → AUC: 0.6196, Acc: 0.5926, F1: 0.7179
+    [classical_logreg  ] -        AUC=0.6196  (0.3s)
+
+  -- subsample seed 136733 (7/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3502, Val AUC: 0.7174 (best: 0.7174)
+    Epoch 30/80 — Loss: 0.0491, Val AUC: 0.6739 (best: 0.7201)
+    Epoch 45/80 — Loss: 0.0094, Val AUC: 0.6957 (best: 0.7201)
+    Epoch 60/80 — Loss: 0.0062, Val AUC: 0.6902 (best: 0.7201)
+    Early stopping at epoch 63
+    [training log] best val AUC 0.7201 at epoch 18; last epoch run 63; init_seed=0
+    → AUC: 0.6929, Acc: 0.5000, F1: 0.5846
+    [quantum_vqc       ] init=0   AUC=0.6929  (166.7s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3284, Val AUC: 0.7337 (best: 0.7337)
+    Epoch 30/80 — Loss: 0.0329, Val AUC: 0.6685 (best: 0.7337)
+    Epoch 45/80 — Loss: 0.0064, Val AUC: 0.6250 (best: 0.7337)
+    Epoch 60/80 — Loss: 0.0042, Val AUC: 0.6223 (best: 0.7337)
+    Early stopping at epoch 60
+    [training log] best val AUC 0.7337 at epoch 15; last epoch run 60; init_seed=1
+    → AUC: 0.6223, Acc: 0.4074, F1: 0.4839
+    [quantum_vqc       ] init=1   AUC=0.6223  (152.0s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3451, Val AUC: 0.7147 (best: 0.7391)
+    Epoch 30/80 — Loss: 0.0421, Val AUC: 0.7772 (best: 0.7853)
+    Epoch 45/80 — Loss: 0.0085, Val AUC: 0.7880 (best: 0.7880)
+    Epoch 60/80 — Loss: 0.0036, Val AUC: 0.7908 (best: 0.7908)
+    Epoch 75/80 — Loss: 0.0039, Val AUC: 0.7908 (best: 0.7935)
+    [training log] best val AUC 0.7935 at epoch 63; last epoch run 80; init_seed=2
+    → AUC: 0.7908, Acc: 0.4259, F1: 0.4918
+    [quantum_vqc       ] init=2   AUC=0.7908  (205.7s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.3865, Val AUC: 0.7228 (best: 0.7255)
+    Epoch 30/80 — Loss: 0.1012, Val AUC: 0.7255 (best: 0.7283)
+    Epoch 45/80 — Loss: 0.0495, Val AUC: 0.7201 (best: 0.7283)
+    Epoch 60/80 — Loss: 0.0370, Val AUC: 0.7147 (best: 0.7283)
+    Early stopping at epoch 66
+    [training log] best val AUC 0.7283 at epoch 21; last epoch run 66; init_seed=0
+    → AUC: 0.7147, Acc: 0.3519, F1: 0.3860
+    [classical_mlp     ] -        AUC=0.7147  (0.2s)
+    RBF SVM best params: C=10.0, gamma=auto
+    → AUC: 0.7799, Acc: 0.4259, F1: 0.4918
+    [classical_svm     ] -        AUC=0.7799  (23.8s)
+    XGBoost best: depth=2, n_est=50, lr=0.05, mcw=1
+    → AUC: 0.8261, Acc: 0.4259, F1: 0.4918
+    [classical_xgb     ] -        AUC=0.8261  (1.0s)
+    LR-L1 best C=1.0 → AUC: 0.6685, Acc: 0.4259, F1: 0.4918
+    [classical_logreg  ] -        AUC=0.6685  (0.1s)
+
+  -- subsample seed 14964 (8/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3720, Val AUC: 0.6304 (best: 0.6304)
+    Epoch 30/80 — Loss: 0.0638, Val AUC: 0.5924 (best: 0.6495)
+    Epoch 45/80 — Loss: 0.0119, Val AUC: 0.5761 (best: 0.6495)
+    Epoch 60/80 — Loss: 0.0068, Val AUC: 0.5761 (best: 0.6495)
+    Early stopping at epoch 63
+    [training log] best val AUC 0.6495 at epoch 18; last epoch run 63; init_seed=0
+    → AUC: 0.5761, Acc: 0.6111, F1: 0.7342
+    [quantum_vqc       ] init=0   AUC=0.5761  (157.1s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3606, Val AUC: 0.6277 (best: 0.6386)
+    Epoch 30/80 — Loss: 0.0632, Val AUC: 0.6114 (best: 0.6386)
+    Epoch 45/80 — Loss: 0.0126, Val AUC: 0.5951 (best: 0.6386)
+    Early stopping at epoch 57
+    [training log] best val AUC 0.6386 at epoch 12; last epoch run 57; init_seed=1
+    → AUC: 0.6005, Acc: 0.6667, F1: 0.7857
+    [quantum_vqc       ] init=1   AUC=0.6005  (142.6s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3672, Val AUC: 0.5516 (best: 0.5625)
+    Epoch 30/80 — Loss: 0.0793, Val AUC: 0.5516 (best: 0.5815)
+    Epoch 45/80 — Loss: 0.0157, Val AUC: 0.5245 (best: 0.5815)
+    Epoch 60/80 — Loss: 0.0078, Val AUC: 0.5272 (best: 0.5815)
+    Early stopping at epoch 66
+    [training log] best val AUC 0.5815 at epoch 21; last epoch run 66; init_seed=2
+    → AUC: 0.5245, Acc: 0.6667, F1: 0.7805
+    [quantum_vqc       ] init=2   AUC=0.5245  (190.7s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.3105, Val AUC: 0.6957 (best: 0.7038)
+    Epoch 30/80 — Loss: 0.2250, Val AUC: 0.7038 (best: 0.7038)
+    Epoch 45/80 — Loss: 0.1594, Val AUC: 0.6902 (best: 0.7038)
+    Early stopping at epoch 54
+    [training log] best val AUC 0.7038 at epoch 9; last epoch run 54; init_seed=0
+    → AUC: 0.6902, Acc: 0.6296, F1: 0.7500
+    [classical_mlp     ] -        AUC=0.6902  (0.2s)
+    RBF SVM best params: C=0.1, gamma=auto
+    → AUC: 0.3723, Acc: 0.7407, F1: 0.8372
+    [classical_svm     ] -        AUC=0.3723  (0.5s)
+    XGBoost best: depth=2, n_est=50, lr=0.05, mcw=1
+    → AUC: 0.6155, Acc: 0.7222, F1: 0.8235
+    [classical_xgb     ] -        AUC=0.6155  (26.9s)
+    LR-L1 best C=1.0 → AUC: 0.6739, Acc: 0.6667, F1: 0.7805
+    [classical_logreg  ] -        AUC=0.6739  (0.5s)
+
+  -- subsample seed 179612 (9/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.2980, Val AUC: 0.5380 (best: 0.5380)
+    Epoch 30/80 — Loss: 0.0342, Val AUC: 0.5326 (best: 0.5543)
+    Epoch 45/80 — Loss: 0.0075, Val AUC: 0.5082 (best: 0.5543)
+    Epoch 60/80 — Loss: 0.0048, Val AUC: 0.5109 (best: 0.5543)
+    Early stopping at epoch 69
+    [training log] best val AUC 0.5543 at epoch 24; last epoch run 69; init_seed=0
+    → AUC: 0.5136, Acc: 0.7778, F1: 0.8667
+    [quantum_vqc       ] init=0   AUC=0.5136  (188.5s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3093, Val AUC: 0.5136 (best: 0.5734)
+    Epoch 30/80 — Loss: 0.0305, Val AUC: 0.5788 (best: 0.5870)
+    Epoch 45/80 — Loss: 0.0064, Val AUC: 0.5652 (best: 0.5870)
+    Epoch 60/80 — Loss: 0.0041, Val AUC: 0.5435 (best: 0.5870)
+    Early stopping at epoch 72
+    [training log] best val AUC 0.5870 at epoch 27; last epoch run 72; init_seed=1
+    → AUC: 0.5408, Acc: 0.7963, F1: 0.8791
+    [quantum_vqc       ] init=1   AUC=0.5408  (178.0s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3228, Val AUC: 0.6250 (best: 0.6576)
+    Epoch 30/80 — Loss: 0.0386, Val AUC: 0.5217 (best: 0.6576)
+    Epoch 45/80 — Loss: 0.0086, Val AUC: 0.5245 (best: 0.6576)
+    Early stopping at epoch 57
+    [training log] best val AUC 0.6576 at epoch 12; last epoch run 57; init_seed=2
+    → AUC: 0.5245, Acc: 0.7963, F1: 0.8791
+    [quantum_vqc       ] init=2   AUC=0.5245  (149.7s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.2799, Val AUC: 0.7473 (best: 0.7663)
+    Epoch 30/80 — Loss: 0.0422, Val AUC: 0.7446 (best: 0.7663)
+    Epoch 45/80 — Loss: 0.0177, Val AUC: 0.7446 (best: 0.7663)
+    Early stopping at epoch 51
+    [training log] best val AUC 0.7663 at epoch 6; last epoch run 51; init_seed=0
+    → AUC: 0.7446, Acc: 0.7963, F1: 0.8791
+    [classical_mlp     ] -        AUC=0.7446  (0.2s)
+    RBF SVM best params: C=0.1, gamma=auto
+    → AUC: 0.3777, Acc: 0.6852, F1: 0.8000
+    [classical_svm     ] -        AUC=0.3777  (23.7s)
+    XGBoost best: depth=2, n_est=50, lr=0.05, mcw=1
+    → AUC: 0.7622, Acc: 0.7963, F1: 0.8764
+    [classical_xgb     ] -        AUC=0.7622  (0.7s)
+    LR-L1 best C=1.0 → AUC: 0.7473, Acc: 0.7778, F1: 0.8667
+    [classical_logreg  ] -        AUC=0.7473  (0.0s)
+
+  -- subsample seed 779699 (10/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3469, Val AUC: 0.6766 (best: 0.6766)
+    Epoch 30/80 — Loss: 0.0504, Val AUC: 0.6712 (best: 0.6766)
+    Epoch 45/80 — Loss: 0.0107, Val AUC: 0.6739 (best: 0.6793)
+    Epoch 60/80 — Loss: 0.0064, Val AUC: 0.6793 (best: 0.6793)
+    Epoch 75/80 — Loss: 0.0065, Val AUC: 0.6793 (best: 0.6793)
+    [training log] best val AUC 0.6793 at epoch 42; last epoch run 80; init_seed=0
+    → AUC: 0.6793, Acc: 0.5926, F1: 0.7250
+    [quantum_vqc       ] init=0   AUC=0.6793  (204.5s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3984, Val AUC: 0.6766 (best: 0.6766)
+    Epoch 30/80 — Loss: 0.0808, Val AUC: 0.6957 (best: 0.7092)
+    Epoch 45/80 — Loss: 0.0152, Val AUC: 0.6250 (best: 0.7092)
+    Epoch 60/80 — Loss: 0.0082, Val AUC: 0.5978 (best: 0.7092)
+    Early stopping at epoch 69
+    [training log] best val AUC 0.7092 at epoch 24; last epoch run 69; init_seed=1
+    → AUC: 0.5978, Acc: 0.5926, F1: 0.7250
+    [quantum_vqc       ] init=1   AUC=0.5978  (180.2s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3408, Val AUC: 0.6766 (best: 0.6766)
+    Epoch 30/80 — Loss: 0.0466, Val AUC: 0.7228 (best: 0.7255)
+    Epoch 45/80 — Loss: 0.0089, Val AUC: 0.7120 (best: 0.7255)
+    Epoch 60/80 — Loss: 0.0049, Val AUC: 0.7120 (best: 0.7255)
+    Early stopping at epoch 69
+    [training log] best val AUC 0.7255 at epoch 24; last epoch run 69; init_seed=2
+    → AUC: 0.7120, Acc: 0.5370, F1: 0.6479
+    [quantum_vqc       ] init=2   AUC=0.7120  (159.8s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.3024, Val AUC: 0.7364 (best: 0.7418)
+    Epoch 30/80 — Loss: 0.1605, Val AUC: 0.7364 (best: 0.7418)
+    Epoch 45/80 — Loss: 0.0913, Val AUC: 0.7283 (best: 0.7418)
+    Early stopping at epoch 51
+    [training log] best val AUC 0.7418 at epoch 6; last epoch run 51; init_seed=0
+    → AUC: 0.7201, Acc: 0.6852, F1: 0.7901
+    [classical_mlp     ] -        AUC=0.7201  (0.1s)
+    RBF SVM best params: C=0.1, gamma=0.1
+    → AUC: 0.2745, Acc: 0.6296, F1: 0.7436
+    [classical_svm     ] -        AUC=0.2745  (22.0s)
+    XGBoost best: depth=2, n_est=150, lr=0.05, mcw=1
+    → AUC: 0.6957, Acc: 0.6111, F1: 0.7273
+    [classical_xgb     ] -        AUC=0.6957  (0.6s)
+    LR-L1 best C=1.0 → AUC: 0.6658, Acc: 0.5556, F1: 0.6757
+    [classical_logreg  ] -        AUC=0.6658  (0.0s)
+
+  -- subsample seed 7167 (11/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3849, Val AUC: 0.4810 (best: 0.5190)
+    Epoch 30/80 — Loss: 0.0725, Val AUC: 0.5652 (best: 0.5652)
+    Epoch 45/80 — Loss: 0.0138, Val AUC: 0.5924 (best: 0.5924)
+    Epoch 60/80 — Loss: 0.0070, Val AUC: 0.5897 (best: 0.5924)
+    Epoch 75/80 — Loss: 0.0062, Val AUC: 0.5924 (best: 0.5924)
+    [training log] best val AUC 0.5924 at epoch 42; last epoch run 80; init_seed=0
+    → AUC: 0.5924, Acc: 0.4815, F1: 0.5882
+    [quantum_vqc       ] init=0   AUC=0.5924  (195.0s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3619, Val AUC: 0.5245 (best: 0.6902)
+    Epoch 30/80 — Loss: 0.0503, Val AUC: 0.5299 (best: 0.6902)
+    Epoch 45/80 — Loss: 0.0089, Val AUC: 0.5435 (best: 0.6902)
+    Early stopping at epoch 48
+    [training log] best val AUC 0.6902 at epoch 3; last epoch run 48; init_seed=1
+    → AUC: 0.5462, Acc: 0.4259, F1: 0.5373
+    [quantum_vqc       ] init=1   AUC=0.5462  (107.0s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3292, Val AUC: 0.4457 (best: 0.4538)
+    Epoch 30/80 — Loss: 0.0402, Val AUC: 0.5109 (best: 0.5217)
+    Epoch 45/80 — Loss: 0.0085, Val AUC: 0.5190 (best: 0.5217)
+    Epoch 60/80 — Loss: 0.0041, Val AUC: 0.5353 (best: 0.5353)
+    Epoch 75/80 — Loss: 0.0046, Val AUC: 0.5380 (best: 0.5380)
+    [training log] best val AUC 0.5380 at epoch 63; last epoch run 80; init_seed=2
+    → AUC: 0.5380, Acc: 0.3889, F1: 0.4762
+    [quantum_vqc       ] init=2   AUC=0.5380  (185.7s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.2724, Val AUC: 0.6304 (best: 0.6386)
+    Epoch 30/80 — Loss: 0.1145, Val AUC: 0.6386 (best: 0.6386)
+    Epoch 45/80 — Loss: 0.0708, Val AUC: 0.6304 (best: 0.6386)
+    Early stopping at epoch 48
+    [training log] best val AUC 0.6386 at epoch 3; last epoch run 48; init_seed=0
+    → AUC: 0.6304, Acc: 0.3889, F1: 0.4923
+    [classical_mlp     ] -        AUC=0.6304  (0.1s)
+    RBF SVM best params: C=0.1, gamma=0.1
+    → AUC: 0.4647, Acc: 0.3148, F1: 0.3729
+    [classical_svm     ] -        AUC=0.4647  (0.7s)
+    XGBoost best: depth=2, n_est=50, lr=0.05, mcw=1
+    → AUC: 0.6033, Acc: 0.4444, F1: 0.5588
+    [classical_xgb     ] -        AUC=0.6033  (19.6s)
+    LR-L1 best C=10.0 → AUC: 0.6114, Acc: 0.5370, F1: 0.6479
+    [classical_logreg  ] -        AUC=0.6114  (0.2s)
+
+  -- subsample seed 133061 (12/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3915, Val AUC: 0.6576 (best: 0.6576)
+    Epoch 30/80 — Loss: 0.0747, Val AUC: 0.6685 (best: 0.6793)
+    Epoch 45/80 — Loss: 0.0163, Val AUC: 0.6549 (best: 0.6793)
+    Epoch 60/80 — Loss: 0.0077, Val AUC: 0.6522 (best: 0.6793)
+    Early stopping at epoch 69
+    [training log] best val AUC 0.6793 at epoch 24; last epoch run 69; init_seed=0
+    → AUC: 0.6495, Acc: 0.6111, F1: 0.7342
+    [quantum_vqc       ] init=0   AUC=0.6495  (147.6s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3701, Val AUC: 0.5380 (best: 0.5652)
+    Epoch 30/80 — Loss: 0.0570, Val AUC: 0.5978 (best: 0.5978)
+    Epoch 45/80 — Loss: 0.0098, Val AUC: 0.6277 (best: 0.6277)
+    Epoch 60/80 — Loss: 0.0064, Val AUC: 0.6359 (best: 0.6359)
+    Epoch 75/80 — Loss: 0.0057, Val AUC: 0.6332 (best: 0.6359)
+    [training log] best val AUC 0.6359 at epoch 57; last epoch run 80; init_seed=1
+    → AUC: 0.6332, Acc: 0.6852, F1: 0.7901
+    [quantum_vqc       ] init=1   AUC=0.6332  (173.3s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3498, Val AUC: 0.6658 (best: 0.6658)
+    Epoch 30/80 — Loss: 0.0504, Val AUC: 0.6984 (best: 0.6984)
+    Epoch 45/80 — Loss: 0.0104, Val AUC: 0.6848 (best: 0.6984)
+    Epoch 60/80 — Loss: 0.0050, Val AUC: 0.6902 (best: 0.6984)
+    Early stopping at epoch 72
+    [training log] best val AUC 0.6984 at epoch 27; last epoch run 72; init_seed=2
+    → AUC: 0.6902, Acc: 0.6667, F1: 0.7750
+    [quantum_vqc       ] init=2   AUC=0.6902  (143.5s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.3780, Val AUC: 0.7092 (best: 0.7092)
+    Epoch 30/80 — Loss: 0.1518, Val AUC: 0.7147 (best: 0.7147)
+    Epoch 45/80 — Loss: 0.0779, Val AUC: 0.7120 (best: 0.7174)
+    Epoch 60/80 — Loss: 0.0527, Val AUC: 0.7120 (best: 0.7174)
+    Epoch 75/80 — Loss: 0.0447, Val AUC: 0.7147 (best: 0.7174)
+    Early stopping at epoch 80
+    [training log] best val AUC 0.7174 at epoch 36; last epoch run 80; init_seed=0
+    → AUC: 0.7147, Acc: 0.6667, F1: 0.7750
+    [classical_mlp     ] -        AUC=0.7147  (0.2s)
+    RBF SVM best params: C=0.1, gamma=scale
+    → AUC: 0.3043, Acc: 0.4815, F1: 0.5882
+    [classical_svm     ] -        AUC=0.3043  (20.7s)
+    XGBoost best: depth=2, n_est=50, lr=0.1, mcw=1
+    → AUC: 0.7011, Acc: 0.6667, F1: 0.7692
+    [classical_xgb     ] -        AUC=0.7011  (0.5s)
+    LR-L1 best C=1.0 → AUC: 0.7473, Acc: 0.6296, F1: 0.7436
+    [classical_logreg  ] -        AUC=0.7473  (0.0s)
+
+  -- subsample seed 614348 (13/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3137, Val AUC: 0.5815 (best: 0.5897)
+    Epoch 30/80 — Loss: 0.0912, Val AUC: 0.5571 (best: 0.5897)
+    Epoch 45/80 — Loss: 0.0262, Val AUC: 0.5652 (best: 0.5897)
+    Early stopping at epoch 51
+    [training log] best val AUC 0.5897 at epoch 6; last epoch run 51; init_seed=0
+    → AUC: 0.5571, Acc: 0.5926, F1: 0.7179
+    [quantum_vqc       ] init=0   AUC=0.5571  (93.7s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3089, Val AUC: 0.5679 (best: 0.5679)
+    Epoch 30/80 — Loss: 0.0522, Val AUC: 0.5788 (best: 0.5815)
+    Epoch 45/80 — Loss: 0.0120, Val AUC: 0.5625 (best: 0.5815)
+    Epoch 60/80 — Loss: 0.0075, Val AUC: 0.5652 (best: 0.5815)
+    Early stopping at epoch 69
+    [training log] best val AUC 0.5815 at epoch 24; last epoch run 69; init_seed=1
+    → AUC: 0.5625, Acc: 0.5185, F1: 0.6486
+    [quantum_vqc       ] init=1   AUC=0.5625  (116.9s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.2570, Val AUC: 0.6196 (best: 0.6196)
+    Epoch 30/80 — Loss: 0.0627, Val AUC: 0.6033 (best: 0.6196)
+    Epoch 45/80 — Loss: 0.0159, Val AUC: 0.5897 (best: 0.6196)
+    Epoch 60/80 — Loss: 0.0084, Val AUC: 0.5924 (best: 0.6196)
+    Early stopping at epoch 60
+    [training log] best val AUC 0.6196 at epoch 15; last epoch run 60; init_seed=2
+    → AUC: 0.5924, Acc: 0.6296, F1: 0.7500
+    [quantum_vqc       ] init=2   AUC=0.5924  (114.4s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.2264, Val AUC: 0.7092 (best: 0.7174)
+    Epoch 30/80 — Loss: 0.1267, Val AUC: 0.7092 (best: 0.7174)
+    Epoch 45/80 — Loss: 0.1089, Val AUC: 0.7038 (best: 0.7174)
+    Early stopping at epoch 48
+    [training log] best val AUC 0.7174 at epoch 3; last epoch run 48; init_seed=0
+    → AUC: 0.7038, Acc: 0.6852, F1: 0.7952
+    [classical_mlp     ] -        AUC=0.7038  (0.1s)
+    RBF SVM best params: C=0.1, gamma=1.0
+    → AUC: 0.5516, Acc: 0.5370, F1: 0.6575
+    [classical_svm     ] -        AUC=0.5516  (0.7s)
+    XGBoost best: depth=2, n_est=150, lr=0.1, mcw=1
+    → AUC: 0.6046, Acc: 0.7407, F1: 0.8372
+    [classical_xgb     ] -        AUC=0.6046  (18.8s)
+    LR-L1 best C=1.0 → AUC: 0.6223, Acc: 0.6481, F1: 0.7654
+    [classical_logreg  ] -        AUC=0.6223  (0.2s)
+
+  -- subsample seed 262172 (14/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3249, Val AUC: 0.5924 (best: 0.7310)
+    Epoch 30/80 — Loss: 0.0401, Val AUC: 0.7201 (best: 0.7310)
+    Epoch 45/80 — Loss: 0.0080, Val AUC: 0.7065 (best: 0.7310)
+    Early stopping at epoch 48
+    [training log] best val AUC 0.7310 at epoch 3; last epoch run 48; init_seed=0
+    → AUC: 0.7011, Acc: 0.5926, F1: 0.7027
+    [quantum_vqc       ] init=0   AUC=0.7011  (98.1s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3669, Val AUC: 0.5598 (best: 0.6223)
+    Epoch 30/80 — Loss: 0.0513, Val AUC: 0.6196 (best: 0.6223)
+    Epoch 45/80 — Loss: 0.0105, Val AUC: 0.6630 (best: 0.6630)
+    Epoch 60/80 — Loss: 0.0053, Val AUC: 0.6712 (best: 0.6712)
+    Epoch 75/80 — Loss: 0.0055, Val AUC: 0.6712 (best: 0.6712)
+    [training log] best val AUC 0.6712 at epoch 60; last epoch run 80; init_seed=1
+    → AUC: 0.6712, Acc: 0.5000, F1: 0.5970
+    [quantum_vqc       ] init=1   AUC=0.6712  (142.8s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.2812, Val AUC: 0.6658 (best: 0.6658)
+    Epoch 30/80 — Loss: 0.0411, Val AUC: 0.6821 (best: 0.6821)
+    Epoch 45/80 — Loss: 0.0109, Val AUC: 0.7147 (best: 0.7147)
+    Epoch 60/80 — Loss: 0.0057, Val AUC: 0.7120 (best: 0.7201)
+    Epoch 75/80 — Loss: 0.0055, Val AUC: 0.7147 (best: 0.7201)
+    [training log] best val AUC 0.7201 at epoch 48; last epoch run 80; init_seed=2
+    → AUC: 0.7147, Acc: 0.5556, F1: 0.6667
+    [quantum_vqc       ] init=2   AUC=0.7147  (141.4s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.2754, Val AUC: 0.7201 (best: 0.7310)
+    Epoch 30/80 — Loss: 0.1213, Val AUC: 0.7310 (best: 0.7310)
+    Epoch 45/80 — Loss: 0.0711, Val AUC: 0.7473 (best: 0.7473)
+    Epoch 60/80 — Loss: 0.0442, Val AUC: 0.7554 (best: 0.7554)
+    Epoch 75/80 — Loss: 0.0468, Val AUC: 0.7554 (best: 0.7554)
+    [training log] best val AUC 0.7554 at epoch 54; last epoch run 80; init_seed=0
+    → AUC: 0.7554, Acc: 0.6111, F1: 0.7123
+    [classical_mlp     ] -        AUC=0.7554  (0.2s)
+    RBF SVM best params: C=0.1, gamma=0.1
+    → AUC: 0.3166, Acc: 0.5926, F1: 0.6944
+    [classical_svm     ] -        AUC=0.3166  (19.5s)
+    XGBoost best: depth=2, n_est=50, lr=0.1, mcw=1
+    → AUC: 0.6101, Acc: 0.4444, F1: 0.5714
+    [classical_xgb     ] -        AUC=0.6101  (0.6s)
+    LR-L1 best C=10.0 → AUC: 0.7473, Acc: 0.6111, F1: 0.7123
+    [classical_logreg  ] -        AUC=0.7473  (0.0s)
+
+  -- subsample seed 404098 (15/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3307, Val AUC: 0.6603 (best: 0.6685)
+    Epoch 30/80 — Loss: 0.0865, Val AUC: 0.7174 (best: 0.7228)
+    Epoch 45/80 — Loss: 0.0191, Val AUC: 0.7174 (best: 0.7228)
+    Epoch 60/80 — Loss: 0.0100, Val AUC: 0.7228 (best: 0.7255)
+    Epoch 75/80 — Loss: 0.0097, Val AUC: 0.7255 (best: 0.7255)
+    [training log] best val AUC 0.7255 at epoch 54; last epoch run 80; init_seed=0
+    → AUC: 0.7255, Acc: 0.5741, F1: 0.6761
+    [quantum_vqc       ] init=0   AUC=0.7255  (146.7s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3269, Val AUC: 0.6495 (best: 0.6495)
+    Epoch 30/80 — Loss: 0.0953, Val AUC: 0.6440 (best: 0.6658)
+    Epoch 45/80 — Loss: 0.0216, Val AUC: 0.6413 (best: 0.6658)
+    Epoch 60/80 — Loss: 0.0100, Val AUC: 0.6440 (best: 0.6658)
+    Early stopping at epoch 66
+    [training log] best val AUC 0.6658 at epoch 21; last epoch run 66; init_seed=1
+    → AUC: 0.6386, Acc: 0.6111, F1: 0.7200
+    [quantum_vqc       ] init=1   AUC=0.6386  (127.1s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3641, Val AUC: 0.7283 (best: 0.7283)
+    Epoch 30/80 — Loss: 0.0895, Val AUC: 0.7011 (best: 0.7283)
+    Epoch 45/80 — Loss: 0.0243, Val AUC: 0.6766 (best: 0.7283)
+    Epoch 60/80 — Loss: 0.0115, Val AUC: 0.6685 (best: 0.7283)
+    Early stopping at epoch 60
+    [training log] best val AUC 0.7283 at epoch 15; last epoch run 60; init_seed=2
+    → AUC: 0.6685, Acc: 0.5741, F1: 0.6849
+    [quantum_vqc       ] init=2   AUC=0.6685  (108.9s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.2590, Val AUC: 0.7473 (best: 0.7663)
+    Epoch 30/80 — Loss: 0.1745, Val AUC: 0.7554 (best: 0.7663)
+    Epoch 45/80 — Loss: 0.1436, Val AUC: 0.7717 (best: 0.7717)
+    Epoch 60/80 — Loss: 0.1225, Val AUC: 0.7826 (best: 0.7826)
+    Epoch 75/80 — Loss: 0.1121, Val AUC: 0.7826 (best: 0.7826)
+    [training log] best val AUC 0.7826 at epoch 60; last epoch run 80; init_seed=0
+    → AUC: 0.7826, Acc: 0.7222, F1: 0.8101
+    [classical_mlp     ] -        AUC=0.7826  (0.2s)
+    RBF SVM best params: C=0.1, gamma=scale
+    → AUC: 0.3179, Acc: 0.5185, F1: 0.6176
+    [classical_svm     ] -        AUC=0.3179  (0.5s)
+    XGBoost best: depth=2, n_est=50, lr=0.05, mcw=1
+    → AUC: 0.7092, Acc: 0.6667, F1: 0.7632
+    [classical_xgb     ] -        AUC=0.7092  (18.3s)
+    LR-L1 best C=1.0 → AUC: 0.8098, Acc: 0.7037, F1: 0.7949
+    [classical_logreg  ] -        AUC=0.8098  (0.2s)
+
+  -- subsample seed 414134 (16/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3218, Val AUC: 0.8315 (best: 0.8505)
+    Epoch 30/80 — Loss: 0.0370, Val AUC: 0.7554 (best: 0.8505)
+    Epoch 45/80 — Loss: 0.0076, Val AUC: 0.7500 (best: 0.8505)
+    Early stopping at epoch 51
+    [training log] best val AUC 0.8505 at epoch 6; last epoch run 51; init_seed=0
+    → AUC: 0.7500, Acc: 0.6111, F1: 0.7200
+    [quantum_vqc       ] init=0   AUC=0.7500  (87.6s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3311, Val AUC: 0.8152 (best: 0.8179)
+    Epoch 30/80 — Loss: 0.0329, Val AUC: 0.8016 (best: 0.8179)
+    Epoch 45/80 — Loss: 0.0065, Val AUC: 0.7880 (best: 0.8179)
+    Early stopping at epoch 57
+    [training log] best val AUC 0.8179 at epoch 12; last epoch run 57; init_seed=1
+    → AUC: 0.7880, Acc: 0.5370, F1: 0.6377
+    [quantum_vqc       ] init=1   AUC=0.7880  (107.3s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.2788, Val AUC: 0.6440 (best: 0.6576)
+    Epoch 30/80 — Loss: 0.0233, Val AUC: 0.6141 (best: 0.6576)
+    Epoch 45/80 — Loss: 0.0051, Val AUC: 0.6223 (best: 0.6576)
+    Early stopping at epoch 51
+    [training log] best val AUC 0.6576 at epoch 6; last epoch run 51; init_seed=2
+    → AUC: 0.6250, Acc: 0.5741, F1: 0.6933
+    [quantum_vqc       ] init=2   AUC=0.6250  (85.0s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.2765, Val AUC: 0.7853 (best: 0.7853)
+    Epoch 30/80 — Loss: 0.0295, Val AUC: 0.7826 (best: 0.7853)
+    Epoch 45/80 — Loss: 0.0076, Val AUC: 0.7826 (best: 0.7853)
+    Epoch 60/80 — Loss: 0.0130, Val AUC: 0.7826 (best: 0.7853)
+    Early stopping at epoch 60
+    [training log] best val AUC 0.7853 at epoch 15; last epoch run 60; init_seed=0
+    → AUC: 0.7826, Acc: 0.5000, F1: 0.5846
+    [classical_mlp     ] -        AUC=0.7826  (0.1s)
+    RBF SVM best params: C=0.1, gamma=auto
+    → AUC: 0.2908, Acc: 0.5185, F1: 0.6176
+    [classical_svm     ] -        AUC=0.2908  (0.2s)
+    XGBoost best: depth=2, n_est=50, lr=0.2, mcw=1
+    → AUC: 0.8030, Acc: 0.5556, F1: 0.6571
+    [classical_xgb     ] -        AUC=0.8030  (0.5s)
+    LR-L1 best C=1.0 → AUC: 0.8125, Acc: 0.6296, F1: 0.7222
+    [classical_logreg  ] -        AUC=0.8125  (0.0s)
+
+  -- subsample seed 621261 (17/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3847, Val AUC: 0.7989 (best: 0.8207)
+    Epoch 30/80 — Loss: 0.0442, Val AUC: 0.7554 (best: 0.8207)
+    Epoch 45/80 — Loss: 0.0089, Val AUC: 0.7527 (best: 0.8207)
+    Early stopping at epoch 57
+    [training log] best val AUC 0.8207 at epoch 12; last epoch run 57; init_seed=0
+    → AUC: 0.7527, Acc: 0.6852, F1: 0.7901
+    [quantum_vqc       ] init=0   AUC=0.7527  (97.0s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.2910, Val AUC: 0.6332 (best: 0.6685)
+    Epoch 30/80 — Loss: 0.0277, Val AUC: 0.6522 (best: 0.6685)
+    Epoch 45/80 — Loss: 0.0061, Val AUC: 0.6250 (best: 0.6685)
+    Early stopping at epoch 48
+    [training log] best val AUC 0.6685 at epoch 3; last epoch run 48; init_seed=1
+    → AUC: 0.6250, Acc: 0.6111, F1: 0.7342
+    [quantum_vqc       ] init=1   AUC=0.6250  (108.4s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3198, Val AUC: 0.6848 (best: 0.7092)
+    Epoch 30/80 — Loss: 0.0303, Val AUC: 0.6467 (best: 0.7092)
+    Epoch 45/80 — Loss: 0.0065, Val AUC: 0.6549 (best: 0.7092)
+    Early stopping at epoch 54
+    [training log] best val AUC 0.7092 at epoch 9; last epoch run 54; init_seed=2
+    → AUC: 0.6576, Acc: 0.5926, F1: 0.7179
+    [quantum_vqc       ] init=2   AUC=0.6576  (94.5s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.3325, Val AUC: 0.7147 (best: 0.7310)
+    Epoch 30/80 — Loss: 0.0543, Val AUC: 0.7092 (best: 0.7310)
+    Epoch 45/80 — Loss: 0.0220, Val AUC: 0.7038 (best: 0.7310)
+    Early stopping at epoch 51
+    [training log] best val AUC 0.7310 at epoch 6; last epoch run 51; init_seed=0
+    → AUC: 0.7038, Acc: 0.6852, F1: 0.7952
+    [classical_mlp     ] -        AUC=0.7038  (0.1s)
+    RBF SVM best params: C=0.1, gamma=scale
+    → AUC: 0.2500, Acc: 0.6481, F1: 0.7595
+    [classical_svm     ] -        AUC=0.2500  (17.2s)
+    XGBoost best: depth=2, n_est=50, lr=0.05, mcw=1
+    → AUC: 0.6332, Acc: 0.6111, F1: 0.7342
+    [classical_xgb     ] -        AUC=0.6332  (11.3s)
+    LR-L1 best C=1.0 → AUC: 0.7120, Acc: 0.5926, F1: 0.7105
+    [classical_logreg  ] -        AUC=0.7120  (0.0s)
+
+  -- subsample seed 156699 (18/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3283, Val AUC: 0.6576 (best: 0.6793)
+    Epoch 30/80 — Loss: 0.1044, Val AUC: 0.7120 (best: 0.7120)
+    Epoch 45/80 — Loss: 0.0299, Val AUC: 0.7337 (best: 0.7337)
+    Epoch 60/80 — Loss: 0.0146, Val AUC: 0.7391 (best: 0.7391)
+    Epoch 75/80 — Loss: 0.0131, Val AUC: 0.7364 (best: 0.7418)
+    [training log] best val AUC 0.7418 at epoch 66; last epoch run 80; init_seed=0
+    → AUC: 0.7364, Acc: 0.5926, F1: 0.7027
+    [quantum_vqc       ] init=0   AUC=0.7364  (145.6s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3609, Val AUC: 0.6739 (best: 0.6739)
+    Epoch 30/80 — Loss: 0.1000, Val AUC: 0.7011 (best: 0.7011)
+    Epoch 45/80 — Loss: 0.0242, Val AUC: 0.7391 (best: 0.7418)
+    Epoch 60/80 — Loss: 0.0138, Val AUC: 0.7446 (best: 0.7446)
+    Epoch 75/80 — Loss: 0.0119, Val AUC: 0.7446 (best: 0.7446)
+    [training log] best val AUC 0.7446 at epoch 57; last epoch run 80; init_seed=1
+    → AUC: 0.7446, Acc: 0.6667, F1: 0.7692
+    [quantum_vqc       ] init=1   AUC=0.7446  (136.1s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3291, Val AUC: 0.6576 (best: 0.6576)
+    Epoch 30/80 — Loss: 0.0974, Val AUC: 0.7011 (best: 0.7011)
+    Epoch 45/80 — Loss: 0.0287, Val AUC: 0.7337 (best: 0.7337)
+    Epoch 60/80 — Loss: 0.0169, Val AUC: 0.7337 (best: 0.7364)
+    Epoch 75/80 — Loss: 0.0130, Val AUC: 0.7364 (best: 0.7364)
+    [training log] best val AUC 0.7364 at epoch 57; last epoch run 80; init_seed=2
+    → AUC: 0.7364, Acc: 0.5556, F1: 0.6667
+    [quantum_vqc       ] init=2   AUC=0.7364  (145.6s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.3260, Val AUC: 0.7065 (best: 0.7120)
+    Epoch 30/80 — Loss: 0.2132, Val AUC: 0.7011 (best: 0.7120)
+    Epoch 45/80 — Loss: 0.1556, Val AUC: 0.6984 (best: 0.7120)
+    Early stopping at epoch 54
+    [training log] best val AUC 0.7120 at epoch 9; last epoch run 54; init_seed=0
+    → AUC: 0.6929, Acc: 0.5926, F1: 0.7179
+    [classical_mlp     ] -        AUC=0.6929  (0.1s)
+    RBF SVM best params: C=0.1, gamma=0.1
+    → AUC: 0.3261, Acc: 0.6667, F1: 0.7805
+    [classical_svm     ] -        AUC=0.3261  (20.1s)
+    XGBoost best: depth=2, n_est=150, lr=0.05, mcw=1
+    → AUC: 0.5272, Acc: 0.6111, F1: 0.7342
+    [classical_xgb     ] -        AUC=0.5272  (0.7s)
+    LR-L1 best C=1.0 → AUC: 0.6902, Acc: 0.5741, F1: 0.6849
+    [classical_logreg  ] -        AUC=0.6902  (0.0s)
+
+  -- subsample seed 113120 (19/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3947, Val AUC: 0.4321 (best: 0.4321)
+    Epoch 30/80 — Loss: 0.0584, Val AUC: 0.4810 (best: 0.4973)
+    Epoch 45/80 — Loss: 0.0114, Val AUC: 0.4620 (best: 0.4973)
+    Epoch 60/80 — Loss: 0.0062, Val AUC: 0.4620 (best: 0.4973)
+    Early stopping at epoch 63
+    [training log] best val AUC 0.4973 at epoch 18; last epoch run 63; init_seed=0
+    → AUC: 0.4620, Acc: 0.5000, F1: 0.6400
+    [quantum_vqc       ] init=0   AUC=0.4620  (131.0s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.4115, Val AUC: 0.4565 (best: 0.5054)
+    Epoch 30/80 — Loss: 0.0639, Val AUC: 0.5082 (best: 0.5082)
+    Epoch 45/80 — Loss: 0.0113, Val AUC: 0.4864 (best: 0.5082)
+    Epoch 60/80 — Loss: 0.0067, Val AUC: 0.4728 (best: 0.5082)
+    Epoch 75/80 — Loss: 0.0058, Val AUC: 0.4728 (best: 0.5082)
+    Early stopping at epoch 75
+    [training log] best val AUC 0.5082 at epoch 30; last epoch run 75; init_seed=1
+    → AUC: 0.4728, Acc: 0.5185, F1: 0.6486
+    [quantum_vqc       ] init=1   AUC=0.4728  (132.2s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3091, Val AUC: 0.5054 (best: 0.5951)
+    Epoch 30/80 — Loss: 0.0370, Val AUC: 0.4810 (best: 0.5951)
+    Epoch 45/80 — Loss: 0.0087, Val AUC: 0.5272 (best: 0.5951)
+    Early stopping at epoch 48
+    [training log] best val AUC 0.5951 at epoch 3; last epoch run 48; init_seed=2
+    → AUC: 0.5299, Acc: 0.4259, F1: 0.5507
+    [quantum_vqc       ] init=2   AUC=0.5299  (84.2s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.3818, Val AUC: 0.6576 (best: 0.6576)
+    Epoch 30/80 — Loss: 0.1953, Val AUC: 0.6440 (best: 0.6603)
+    Epoch 45/80 — Loss: 0.1181, Val AUC: 0.6277 (best: 0.6603)
+    Epoch 60/80 — Loss: 0.1127, Val AUC: 0.6250 (best: 0.6603)
+    Early stopping at epoch 63
+    [training log] best val AUC 0.6603 at epoch 18; last epoch run 63; init_seed=0
+    → AUC: 0.6250, Acc: 0.6481, F1: 0.7654
+    [classical_mlp     ] -        AUC=0.6250  (0.1s)
+    RBF SVM best params: C=1.0, gamma=0.1
+    → AUC: 0.5734, Acc: 0.6296, F1: 0.7500
+    [classical_svm     ] -        AUC=0.5734  (19.7s)
+    XGBoost best: depth=2, n_est=100, lr=0.05, mcw=1
+    → AUC: 0.5571, Acc: 0.6852, F1: 0.7952
+    [classical_xgb     ] -        AUC=0.5571  (0.6s)
+    LR-L1 best C=1.0 → AUC: 0.5679, Acc: 0.5370, F1: 0.6667
+    [classical_logreg  ] -        AUC=0.5679  (0.0s)
+
+  -- subsample seed 989959 (20/20) --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.3770, Val AUC: 0.3424 (best: 0.3505)
+    Epoch 30/80 — Loss: 0.0513, Val AUC: 0.2989 (best: 0.3505)
+    Epoch 45/80 — Loss: 0.0110, Val AUC: 0.2826 (best: 0.3505)
+    Early stopping at epoch 48
+    [training log] best val AUC 0.3505 at epoch 3; last epoch run 48; init_seed=0
+    → AUC: 0.2853, Acc: 0.3704, F1: 0.5143
+    [quantum_vqc       ] init=0   AUC=0.2853  (81.1s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.2752, Val AUC: 0.3859 (best: 0.3859)
+    Epoch 30/80 — Loss: 0.0229, Val AUC: 0.3886 (best: 0.3886)
+    Epoch 45/80 — Loss: 0.0056, Val AUC: 0.4158 (best: 0.4158)
+    Epoch 60/80 — Loss: 0.0035, Val AUC: 0.4158 (best: 0.4185)
+    Epoch 75/80 — Loss: 0.0036, Val AUC: 0.4185 (best: 0.4185)
+    [training log] best val AUC 0.4185 at epoch 66; last epoch run 80; init_seed=1
+    → AUC: 0.4185, Acc: 0.5926, F1: 0.7250
+    [quantum_vqc       ] init=1   AUC=0.4185  (136.7s)
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.4012, Val AUC: 0.4511 (best: 0.4864)
+    Epoch 30/80 — Loss: 0.0538, Val AUC: 0.3560 (best: 0.4864)
+    Epoch 45/80 — Loss: 0.0096, Val AUC: 0.3207 (best: 0.4864)
+    Early stopping at epoch 57
+    [training log] best val AUC 0.4864 at epoch 12; last epoch run 57; init_seed=2
+    → AUC: 0.3125, Acc: 0.5000, F1: 0.6400
+    [quantum_vqc       ] init=2   AUC=0.3125  (117.9s)
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.4586, Val AUC: 0.6957 (best: 0.6957)
+    Epoch 30/80 — Loss: 0.2292, Val AUC: 0.7011 (best: 0.7011)
+    Epoch 45/80 — Loss: 0.1315, Val AUC: 0.7011 (best: 0.7011)
+    Epoch 60/80 — Loss: 0.0973, Val AUC: 0.7011 (best: 0.7038)
+    Epoch 75/80 — Loss: 0.0721, Val AUC: 0.7011 (best: 0.7038)
+    [training log] best val AUC 0.7038 at epoch 54; last epoch run 80; init_seed=0
+    → AUC: 0.7011, Acc: 0.6296, F1: 0.7436
+    [classical_mlp     ] -        AUC=0.7011  (0.2s)
+    RBF SVM best params: C=0.1, gamma=0.1
+    → AUC: 0.3370, Acc: 0.6852, F1: 0.7901
+    [classical_svm     ] -        AUC=0.3370  (19.6s)
+    XGBoost best: depth=2, n_est=50, lr=0.05, mcw=1
+    → AUC: 0.5679, Acc: 0.6111, F1: 0.7342
+    [classical_xgb     ] -        AUC=0.5679  (0.6s)
+    LR-L1 best C=1.0 → AUC: 0.6495, Acc: 0.6296, F1: 0.7561
+    [classical_logreg  ] -        AUC=0.6495  (0.0s)
+
+Total runtime: 159.0 minutes
+
+Results saved to: c:\dev\UTH\GeoMLMaster\GSE76809Examples\v08\results\seeded_20261117\n10\v08_sample_efficiency.json

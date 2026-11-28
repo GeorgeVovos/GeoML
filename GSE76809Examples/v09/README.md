@@ -1,5 +1,11 @@
 # v09 — Encoding Ablation
 
+> **Status (28 November 2026).** Run on the original protocol, whose defects
+> [v11](../v11/README.md) corrects. v11 repeats the ablation on the
+> corrected data, with three more encodings: there no encoding differs
+> detectably from the reference, amplitude encoding included. The
+> [main README](../../README.md) describes every version.
+
 ## Goal
 
 v01 → v03 jumped from AUC 0.57 to 0.99 while changing seven things at
@@ -56,14 +62,41 @@ in the results JSON), i.e. ~96 min per encoding for the 5-fold CV.
 ≈ 16.8 min, `encodings_updated` 2026-05-31), so the five-encoding results
 below come from two unseeded runs (see the reproducibility caveat below).
 
-> **The results table below predates two code changes** now in the runner:
-> (1) deterministic seeding (`seed_everything` + per-(fold, encoding)
-> `init_seed`) and (2) `tanh` input-bounding for the single-shot encodings.
-> Re-running `compare_encodings.py` will now be reproducible and will
-> produce *different* numbers from those shown. The published JSON has
-> **not** been regenerated.
+> **Updated 17 November 2026.** `results/` now holds a seeded run of the
+> current code, with the `tanh` bounding (table directly below; details in
+> [results/README.md](results/README.md)). The earlier run is in
+> `results/old/`, and its table and interpretation follow further down.
 
-## Results: Encoding Ablation (v09)
+## Results: seeded run of 17 November 2026 (current code)
+
+Five-fold cross-validation, one process per encoding, seeds from
+`shared/seed_utils.py`. Mean and sample standard deviation over the folds;
+p-values from the corrected resampled t-test against `data_reuploading`,
+with Holm over the four contrasts.
+
+| Encoding           | Mean AUC | SD     | Difference | Holm p |
+|--------------------|----------|--------|------------|--------|
+| data_reuploading   | 0.8027   | 0.0450 | reference  | —      |
+| iqp                | 0.7871   | 0.1007 | −0.0156    | 1.0000 |
+| dense_angle        | 0.7594   | 0.1730 | −0.0432    | 1.0000 |
+| angle              | 0.7557   | 0.0947 | −0.0470    | 1.0000 |
+| amplitude          | 0.5141   | 0.0885 | −0.2886    | 0.0416 |
+
+- Only amplitude encoding is clearly worse, at chance level, and it is the
+  only contrast that survives Holm.
+- With bounded inputs, angle, dense angle and IQP come within 0.05 of data
+  re-uploading. In the earlier, unbounded run they trailed by 0.14 to 0.30.
+  A control run with the same seeds and the bounding switched off
+  (`python compare_encodings.py --no-tanh`, results in
+  `results/control_no_tanh_20261117/`) gives 0.553, 0.506 and 0.666, within
+  0.02 of the earlier run. The change comes from the bounding, not the seed.
+- The data re-uploading arm reproduces the v06 cross-validation of the same
+  run exactly (same seeds).
+- Under the corrected protocol (v11) amplitude encoding does not fall to
+  chance: 0.692 against 0.732 for the reference, not significant. The
+  collapse seen here is therefore not a property of the encoding.
+
+## Results: earlier run (unseeded, no tanh bounding; now `results/old/`)
 
 | Encoding           | Mean AUC | Std AUC | Significant vs Data Reuploading? |
 |--------------------|----------|---------|----------------------------------|
@@ -81,16 +114,18 @@ below come from two unseeded runs (see the reproducibility caveat below).
 - `dense_angle` (2 features/qubit) performs *worse* than plain `angle` (1 feature/qubit), with extremely high variance (std 0.194). Packing more features into single-shot rotations without layer-wise repetition does not help — the circuit cannot extract useful information from the extra rotations in a single pass.
 - This strongly supports the claim that it is the **re-uploading** (layer-wise repetition) that drives performance, not merely the number of features encoded.
 
-## Quantum vs Classical (context from v06)
+## Quantum vs Classical (context from v06, seeded run of 17 November 2026)
 
-- In v06, the best classical model (XGBoost) achieves higher AUC (0.899 CV, 0.948 holdout) than any quantum model, but the quantum VQC is competitive (0.822 CV, 0.905 holdout) and has the lowest variance.
-- The parameter-matched MLP is essentially tied with the VQC on AUC, but the VQC wins on accuracy and F1.
-- Quantum models degrade more gracefully in the small-data regime, maintaining higher AUC than classical models at 10% of the data.
-- The choice of encoding is critical for quantum advantage: only the data reuploading strategy delivers strong results, while other encodings fall well short of classical baselines.
+- XGBoost has the highest AUC (0.892 CV, 0.938 holdout). The VQC (0.803 CV, 0.851 holdout) is tied with the parameter-matched MLP (0.798 CV, 0.897 holdout) and has the smallest spread over the folds (SD 0.045). The MLP is ahead on accuracy and F1.
+- No comparison of the VQC survives the corrected resampled t-test with Holm correction.
+- On the learning curves the VQC is above the MLP and XGBoost at 10 % of the data, but below the L1 logistic regression; the SVM's stored 0.310 there is a calibration artefact (0.690 by its decision function, level with the VQC). The MLP is ahead at most larger fractions.
+- Encoding: amplitude encoding falls to chance; with bounded inputs the other four encodings are within 0.05 of each other.
+
+(The earlier, unseeded v06 run gave XGBoost 0.899 / 0.948 and the VQC 0.822 / 0.905; see `../v06/results/old/`.)
 
 **Conclusion:**
 
-- Quantum VQC with data reuploading encoding is competitive with strong classical baselines, but does not surpass the best-tuned classical models on this dataset. The encoding choice is the key driver of quantum performance improvements in v06/v09.
+- The VQC with data re-uploading is level with the parameter-matched MLP and the RBF SVM, but does not surpass tuned XGBoost on this dataset. With bounded inputs the encoding choice matters less than the earlier run suggested: only amplitude encoding is clearly worse.
 
 ## Files
 
@@ -109,9 +144,13 @@ Wilcoxon + Nadeau-Bengio paired tests against `data_reuploading`.
 
 ## Reproducibility caveat
 
-**The published `results/v09_encoding_ablation.json` was produced before the
-two fixes below and has not been regenerated.** The numbers in the results
-table above therefore reflect the *old* (unseeded, un-rescaled) code.
+*Updated 17 November 2026: the ablation was re-run with both fixes; the
+results are in `results/` and in the first table above. The paragraphs below
+describe the earlier run, now in `results/old/`.*
+
+**The earlier `results/v09_encoding_ablation.json` was produced before the
+two fixes below.** The numbers in the "earlier run" table above therefore
+reflect the *old* (unseeded, un-rescaled) code.
 
 1. **Deterministic seeding (added).** The runner now calls `seed_everything`
    before preprocessing and passes a deterministic per-(fold, encoding)
@@ -132,7 +171,6 @@ table above therefore reflect the *old* (unseeded, un-rescaled) code.
    encoding weights already rescale the inputs, and `amplitude` keeps its
    unit-norm normalisation.
 
-Until the ablation is re-run with both fixes, treat the absolute numbers as
-one sample from a distribution; the large, uniform effect sizes (d > 1.3)
-are the more reliable signal than the exact AUCs or the borderline Holm
-p-values.
+The re-run with both fixes (17 November 2026) did not confirm the large,
+uniform effect sizes of the earlier run: only amplitude encoding stays far
+behind the reference.

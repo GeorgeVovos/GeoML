@@ -1,5 +1,15 @@
 # GSE76809 v03 — Advanced Quantum vs Classical Classification
 
+> **Status (28 November 2026).** Exploration version, kept as it was run;
+> the dissertation does not use it. Its cross-validation is not valid: the
+> folds were drawn from the oversampled training set (see the note in that
+> section), which v04 corrected. It also shares the defects found later:
+> early stopping picks the epoch on the data that is then scored, the label
+> rules miss 14 healthy controls (all 12 from blood and 2 from skin), and
+> the split is per sample although most patients contribute several samples.
+> The corrected experiment is [v11](../v11/README.md); the
+> [main README](../../README.md) describes every version.
+
 ## Overview
 
 This is **version 3** — the most advanced iteration. The quantum model now achieves **96.3% accuracy on holdout** and **99.75% mean AUC across 3-fold cross-validation**, with one fold achieving a perfect score (100% accuracy, AUC = 1.0).
@@ -156,13 +166,20 @@ A tiny logistic regression model learns the optimal way to combine quantum and c
 ### What These Results Mean in Plain English
 
 - **96.3% accuracy** = out of 54 test patients, the quantum model got 52 right and 2 wrong
-- **F1 Healthy = 85.71%** = vastly better than v01's 0% — the model can now reliably identify healthy patients
+- **F1 Healthy = 85.71%** = vastly better than v01's 18% — the model can now reliably identify healthy patients
 - **AUC = 91.3%** = strong discrimination ability, though classical (95.1%) still ranks patients slightly better
 - **Ensemble AUC = 95.65%** = combining both models squeezes out a tiny extra improvement
 
 ---
 
 ## Results — 3-Fold Cross-Validation
+
+> **Note (28 November 2026).** These scores are inflated. The three folds
+> were drawn from the oversampled training set (364 rows = 2 × 182, in folds
+> of 122, 121 and 121), so synthetic copies of a sample lie on both sides of
+> a fold, and 152 of the 182 Healthy rows are synthetic. The statements
+> below that the result is consistent and "isn't a fluke" do not hold. v04
+> moved the oversampling inside the folds.
 
 | Metric | Quantum (mean ± std) | Classical (mean ± std) |
 |--------|----------------------|------------------------|
@@ -191,7 +208,7 @@ A tiny logistic regression model learns the optimal way to combine quantum and c
 |--------|-------|-------|-------|-------|-------|-------|
 | Accuracy | 83.3% | 85.2% | 87.0% | 77.8% | **96.3%** | 94.4% |
 | AUC-ROC | 57.1% | 83.7% | 88.0% | 94.0% | 91.3% | **95.1%** |
-| F1 (Healthy) | 0.0% | 40.0% | 63.2% | 50.0% | **85.7%** | 82.4% |
+| F1 (Healthy) | 18.2% | 33.3% | 63.2% | 50.0% | **85.7%** | 82.4% |
 | CV AUC | — | — | — | — | **99.75%** | 99.09% |
 
 **The quantum journey:** AUC went from 57% (random) → 88% (good) → 99.75% (near-perfect). The key improvements were data re-uploading (v02), then amplitude encoding + dressed circuit (v03).

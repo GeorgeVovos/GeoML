@@ -15,6 +15,8 @@ Architecture:
 - Total: ~1,500 trainable parameters (matches classical MLP for fair comparison)
 """
 
+import copy
+
 import numpy as np
 import torch
 import torch.nn as nn
@@ -130,7 +132,8 @@ class DataReuploadingVQC(nn.Module):
 
 def train_quantum_vqc(fold_data, epochs=80, batch_size=24, lr=0.005,
                       patience=15, use_smote=True, random_state=2026,
-                      init_seed=None):
+                      init_seed=None, stop_data=None, restore_best=False,
+                      early_stopping=True):
     """
     Train the data reuploading VQC on a single fold.
 
@@ -142,6 +145,20 @@ def train_quantum_vqc(fold_data, epochs=80, batch_size=24, lr=0.005,
     values per fold gives an honest (seed x fold) variance estimate — the
     plain (fold-only) variance reported in v06's results understates the true
     spread because VQC initialisation is itself stochastic.
+
+    The last three arguments were added for the corrected protocol of v10
+    (November 2026). Their defaults reproduce the code that produced the
+    results of v06-v08:
+
+    stop_data      : (X_stop, y_stop), a separate early-stopping set. By
+        default the stopping rule monitors the scored set ``X_val`` itself
+        (defect D13 in the held-out run; grade L1 in the folds).
+    restore_best   : restore a deep copy of the best checkpoint. The default
+        keeps the shallow ``state_dict().copy()``, whose tensors are the live
+        weights, so the "restore" does nothing and the model is scored at the
+        epoch where training stopped (defect D14).
+    early_stopping : False trains the full ``epochs`` schedule and scores the
+        final model, without looking at any held-out data.
     """
     X_train = fold_data["X_train"]
     X_val = fold_data["X_val"]
@@ -156,6 +173,14 @@ def train_quantum_vqc(fold_data, epochs=80, batch_size=24, lr=0.005,
     X_train_t = torch.FloatTensor(X_train)
     y_train_t = torch.FloatTensor(y_train)
     X_val_t = torch.FloatTensor(X_val)
+
+    # The set the stopping rule monitors: the scored set (default) or a
+    # separate early-stopping set (v10).
+    if stop_data is not None:
+        X_stop_t = torch.FloatTensor(stop_data[0])
+        y_stop = np.asarray(stop_data[1])
+    else:
+        X_stop_t, y_stop = X_val_t, y_val
 
     # Initialize model under a controlled torch seed if requested
     if init_seed is not None:
@@ -175,10 +200,13 @@ def train_quantum_vqc(fold_data, epochs=80, batch_size=24, lr=0.005,
     best_val_auc = 0.0
     best_state = None
     patience_counter = 0
+    best_epoch = 0      # bookkeeping only: epoch of the best validation AUC
+    last_epoch = 0      # bookkeeping only: last epoch that was run
 
     for epoch in range(epochs):
+        last_epoch = epoch + 1
         model.train()
-        
+
         # Shuffle
         perm = torch.randperm(len(X_train_t))
         X_shuffled = X_train_t[perm]
@@ -206,20 +234,22 @@ def train_quantum_vqc(fold_data, epochs=80, batch_size=24, lr=0.005,
         scheduler.step()
 
         # Validation
-        if (epoch + 1) % 3 == 0 or epoch == epochs - 1:
+        if early_stopping and ((epoch + 1) % 3 == 0 or epoch == epochs - 1):
             model.eval()
             with torch.no_grad():
-                val_preds = model(X_val_t).numpy()
+                val_preds = model(X_stop_t).numpy()
 
             try:
-                val_auc = roc_auc_score(y_val, val_preds)
+                val_auc = roc_auc_score(y_stop, val_preds)
             except ValueError:
                 val_auc = 0.5
 
             if val_auc > best_val_auc:
                 best_val_auc = val_auc
-                best_state = model.state_dict().copy()
+                best_state = (copy.deepcopy(model.state_dict()) if restore_best
+                              else model.state_dict().copy())
                 patience_counter = 0
+                best_epoch = epoch + 1
             else:
                 patience_counter += 1
 
@@ -249,6 +279,10 @@ def train_quantum_vqc(fold_data, epochs=80, batch_size=24, lr=0.005,
     acc = accuracy_score(y_val, val_preds_binary)
     f1 = f1_score(y_val, val_preds_binary, zero_division=0)
 
+    # Bookkeeping line (does not change any result): lets a reader of the log
+    # compare the best validation AUC seen during training with the AUC reported.
+    print(f"    [training log] best val AUC {best_val_auc:.4f} at epoch {best_epoch}; "
+          f"last epoch run {last_epoch}; init_seed={init_seed}")
     print(f"    → AUC: {auc:.4f}, Acc: {acc:.4f}, F1: {f1:.4f}")
 
     return {
@@ -258,4 +292,9 @@ def train_quantum_vqc(fold_data, epochs=80, batch_size=24, lr=0.005,
         "predictions": val_probs,
         "pred_binary": val_preds_binary,
         "y_true": y_val,
+        "best_val_auc": best_val_auc,
+        "best_epoch": best_epoch,
+        "last_epoch": last_epoch,
+        "init_seed": init_seed,
+        "restored_best": bool(restore_best and best_state is not None),
     }

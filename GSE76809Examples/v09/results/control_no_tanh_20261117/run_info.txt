@@ -1,0 +1,6 @@
+Control run started: 2026-11-17 21:57
+Purpose: the seeded v09 run without the tanh bounding of the angle, dense_angle and iqp inputs (--no-tanh), to measure the effect of the bounding alone. Same code, environment, folds and seeds as the run in ../ apart from that switch.
+check_with_tanh_angle repeats the angle arm with the bounding; it must equal ../part_angle exactly.
+Machine: 13th Gen Intel(R) Core(TM) i7-13850HX, 20 cores / 28 threads, 64 GB RAM; conda env 'jup'
+Git: commit 1c49a799896c118cb2015c2eaaed9e12153ccab2 plus the uncommitted changes in code_changes.patch
+Environment variables for every process: OMP_NUM_THREADS=1, MKL_NUM_THREADS=1, PYTHONHASHSEED=2026, PYTHONIOENCODING=utf-8; PATH prefixed like conda activate jup

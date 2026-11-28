@@ -1,0 +1,35 @@
+{
+ "started": "2026-11-22T15:47:33",
+ "workers": 26,
+ "smoke": false,
+ "python": "C:\\Users\\georg\\anaconda3\\envs\\jup\\python.exe",
+ "command": "launch.py --out results --workers 26",
+ "git_head": "d19438c263eed5917eeec10b575a7d0d201a51bb",
+ "git_status_of_examples": [
+  "?? GSE76809Examples/v13/"
+ ],
+ "earlier_launches": [
+  {
+   "started": "2026-11-22T15:02:58",
+   "workers": 26,
+   "smoke": false,
+   "python": "C:\\Users\\georg\\anaconda3\\envs\\jup\\python.exe",
+   "command": "launch.py --out results --workers 26",
+   "git_head": "d19438c263eed5917eeec10b575a7d0d201a51bb",
+   "git_status_of_examples": [
+    "?? GSE76809Examples/v13/"
+   ],
+   "finished": "2026-11-22T15:45:47",
+   "tasks": 85,
+   "failed": []
+  }
+ ],
+ "finished": "2026-11-22T15:48:36",
+ "tasks": 86,
+ "tasks_run": [
+  "check:stages",
+  "cost:kernel",
+  "cost:vqc"
+ ],
+ "failed": []
+}

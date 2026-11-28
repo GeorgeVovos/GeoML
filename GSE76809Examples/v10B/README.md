@@ -1,5 +1,16 @@
 # v10B — Noisy Simulation of the v09 Encoding Ablation
 
+> **Status (28 November 2026).** This experiment was never run: the
+> repository holds its code and no result, and no record of the measurements
+> behind the runtime table below. Its premise has changed since it was
+> written. In the seeded run of v09 the reference encoding scores 0.803 (not
+> 0.788), and with bounded inputs the angle encoding lies within 0.05 of it,
+> so little of the "advantage of re-uploading" is left to lose; the code
+> here does not have that bounding (`tanh`). [v14](../v14/README.md)
+> simulates gate noise, readout errors and shots for the experiment that the
+> dissertation reports. The [main README](../../README.md) describes every
+> version.
+
 ## Goal
 
 Every v01–v09 result is on a **noiseless** statevector simulator. v10B

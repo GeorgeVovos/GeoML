@@ -1,0 +1,12 @@
+Runs started: 2026-11-17 02:22
+Machine: 13th Gen Intel(R) Core(TM) i7-13850HX, 20 cores / 28 threads, 64 GB RAM
+OS: Microsoft Windows 11 Pro 10.0.26300
+Python env: conda env 'jup' (C:\Users\georg\anaconda3\envs\jup)
+Git: branch georgeReview2, commit 65b79b10bac66fbde081aca4c4c4b1c3d0433d7f, plus the uncommitted changes in code_changes.patch and the new file shared/seed_utils.py
+Environment variables for every process: OMP_NUM_THREADS=1, MKL_NUM_THREADS=1, PYTHONHASHSEED=2026, PYTHONIOENCODING=utf-8; PATH prefixed like 'conda activate jup'
+
+Data files (SHA-256):
+893CF7C0E1CDF0C61174F1C626C9924D1D09BF3C2ED7D75CD4CC7B524C582C3B  GSE76809_expression_matrix.csv  203113850 bytes
+AF56881C58F65B6963055051B74A7C07FCC10B46234658E65617B0CAAC24D8ED  GSE76809_family.soft.gz  241760483 bytes
+2BA7ED6AF7DFF72093CB715609699E63BEB411910F536445AD3F481CC323DCEE  GSE76809_info.json  522 bytes
+A614C8D70D81AA3D4618AE54964170445A533AD0DAA64C3863FBCD9DDF886DFD  GSE76809_metadata.csv  60393 bytes

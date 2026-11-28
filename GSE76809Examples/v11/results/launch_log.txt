@@ -1,0 +1,695 @@
+19:00:22 START prepare
+19:00:41 DONE prepare (0.3 min)
+19:00:41 START holdout:qk19:00:41 START cv:r0:k0:qk19:00:41 START cv:r0:k1:qk
+19:00:41 START cv:r0:k2:qk19:00:41 START cv:r0:k3:qk19:00:41 START cv:r0:k4:qk19:00:41 START cv:r1:k0:qk
+19:00:41 START cv:r1:k2:qk
+
+19:00:41 START cv:r1:k4:qk
+19:00:41 START cv:r2:k0:qk
+19:00:41 START cv:r2:k2:qk
+
+
+19:00:41 START cv:r1:k1:qk19:00:41 START cv:r1:k3:qk
+19:00:41 START cv:r2:k1:qk
+
+
+
+19:28:14 DONE cv:r0:k0:qk (27.5 min)
+19:28:14 START cv:r2:k3:qk
+19:28:14 DONE cv:r2:k2:qk (27.6 min)
+19:28:14 START cv:r2:k4:qk
+19:28:14 DONE cv:r1:k3:qk (27.6 min)
+19:28:14 START cv:r3:k0:qk
+19:28:14 DONE cv:r2:k0:qk (27.6 min)
+19:28:14 START cv:r3:k1:qk
+19:28:15 DONE cv:r1:k2:qk (27.6 min)
+19:28:15 START cv:r3:k2:qk
+19:28:16 DONE cv:r0:k3:qk (27.6 min)
+19:28:16 START cv:r3:k3:qk
+19:28:17 DONE cv:r0:k1:qk (27.6 min)
+19:28:17 START cv:r3:k4:qk
+19:28:19 DONE cv:r1:k4:qk (27.6 min)
+19:28:19 START cv:r4:k0:qk
+19:28:19 DONE cv:r1:k0:qk (27.6 min)
+19:28:19 START cv:r4:k1:qk
+19:28:20 DONE cv:r0:k4:qk (27.7 min)
+19:28:20 START cv:r4:k2:qk
+19:28:21 DONE cv:r2:k1:qk (27.7 min)
+19:28:21 START cv:r4:k3:qk
+19:28:24 DONE cv:r1:k1:qk (27.7 min)
+19:28:24 START cv:r4:k4:qk
+19:28:27 DONE cv:r0:k2:qk (27.8 min)
+19:28:27 START holdout:neural:s0
+19:41:56 DONE holdout:qk (41.2 min)
+19:41:56 START holdout:neural:s1
+19:51:33 DONE holdout:neural:s0 (23.1 min)
+19:51:33 START holdout:neural:s2
+19:52:41 DONE cv:r3:k3:qk (24.4 min)
+19:52:41 START holdout:neural:s3
+19:52:43 DONE cv:r3:k2:qk (24.5 min)
+19:52:43 START holdout:neural:s4
+19:52:43 DONE cv:r2:k3:qk (24.5 min)
+19:52:43 START cv:r0:k0:vqc
+19:52:43 DONE cv:r2:k4:qk (24.5 min)
+19:52:43 START cv:r0:k1:vqc
+19:52:45 DONE cv:r4:k2:qk (24.4 min)
+19:52:45 START cv:r0:k2:vqc
+19:52:46 DONE cv:r3:k0:qk (24.5 min)
+19:52:46 START cv:r0:k3:vqc
+19:52:47 DONE cv:r4:k3:qk (24.4 min)
+19:52:47 START cv:r0:k4:vqc
+19:52:47 DONE cv:r4:k0:qk (24.5 min)
+19:52:47 START cv:r1:k0:vqc
+19:52:47 DONE cv:r3:k4:qk (24.5 min)
+19:52:47 START cv:r1:k1:vqc
+19:52:47 DONE cv:r3:k1:qk (24.5 min)
+19:52:47 START cv:r1:k2:vqc
+19:52:48 DONE cv:r4:k1:qk (24.5 min)
+19:52:48 START cv:r1:k3:vqc
+19:52:49 DONE cv:r4:k4:qk (24.4 min)
+19:52:49 START cv:r1:k4:vqc
+20:03:24 DONE holdout:neural:s1 (21.5 min)
+20:03:24 START cv:r2:k0:vqc
+20:09:16 DONE cv:r0:k2:vqc (16.5 min)
+20:09:16 START cv:r2:k1:vqc
+20:09:20 DONE cv:r1:k1:vqc (16.5 min)
+20:09:20 START cv:r2:k2:vqc
+20:09:23 DONE cv:r0:k3:vqc (16.6 min)
+20:09:23 START cv:r2:k3:vqc
+20:09:24 DONE cv:r0:k1:vqc (16.7 min)
+20:09:24 START cv:r2:k4:vqc
+20:09:36 DONE cv:r1:k4:vqc (16.8 min)
+20:09:36 START cv:r3:k0:vqc
+20:10:14 DONE cv:r0:k0:vqc (17.5 min)
+20:10:14 START cv:r3:k1:vqc
+20:12:41 DONE holdout:neural:s2 (21.1 min)
+20:12:41 START cv:r3:k2:vqc
+20:14:38 DONE cv:r0:k4:vqc (21.9 min)
+20:14:38 START cv:r3:k3:vqc
+20:14:53 DONE holdout:neural:s3 (22.2 min)
+20:14:53 START cv:r3:k4:vqc
+20:18:48 DONE cv:r1:k2:vqc (26.0 min)
+20:18:48 START cv:r4:k0:vqc
+20:18:53 DONE cv:r1:k0:vqc (26.1 min)
+20:18:53 START cv:r4:k1:vqc
+20:20:43 DONE cv:r1:k3:vqc (27.9 min)
+20:20:43 START cv:r4:k2:vqc
+20:21:15 DONE cv:r2:k0:vqc (17.8 min)
+20:21:15 START cv:r4:k3:vqc
+20:25:32 DONE cv:r2:k1:vqc (16.3 min)
+20:25:32 START cv:r4:k4:vqc
+20:26:28 DONE cv:r2:k3:vqc (17.1 min)
+20:26:28 START cv:r0:k0:other
+20:26:31 DONE holdout:neural:s4 (33.8 min)
+20:26:31 START cv:r0:k1:other
+20:26:51 DONE cv:r0:k0:other (0.4 min)
+20:26:51 START cv:r0:k2:other
+20:26:53 DONE cv:r0:k1:other (0.4 min)
+20:26:53 START cv:r0:k3:other
+20:27:13 DONE cv:r0:k2:other (0.4 min)
+20:27:13 START cv:r0:k4:other
+20:27:16 DONE cv:r0:k3:other (0.4 min)
+20:27:16 START cv:r1:k0:other
+20:27:35 DONE cv:r0:k4:other (0.4 min)
+20:27:35 START cv:r1:k1:other
+20:27:38 DONE cv:r1:k0:other (0.4 min)
+20:27:38 START cv:r1:k2:other
+20:27:39 DONE cv:r3:k0:vqc (18.0 min)
+20:27:39 START cv:r1:k3:other
+20:27:57 DONE cv:r1:k1:other (0.4 min)
+20:27:57 START cv:r1:k4:other
+20:28:00 DONE cv:r1:k2:other (0.4 min)
+20:28:00 START cv:r2:k0:other
+20:28:02 DONE cv:r1:k3:other (0.4 min)
+20:28:02 START cv:r2:k1:other
+20:28:19 DONE cv:r1:k4:other (0.4 min)
+20:28:19 START cv:r2:k2:other
+20:28:23 DONE cv:r2:k0:other (0.4 min)
+20:28:23 START cv:r2:k3:other
+20:28:24 DONE cv:r2:k1:other (0.4 min)
+20:28:24 START cv:r2:k4:other
+20:28:42 DONE cv:r2:k2:other (0.4 min)
+20:28:42 START cv:r3:k0:other
+20:28:45 DONE cv:r2:k3:other (0.4 min)
+20:28:45 START cv:r3:k1:other
+20:28:47 DONE cv:r2:k4:other (0.4 min)
+20:28:47 START cv:r3:k2:other
+20:29:04 DONE cv:r3:k0:other (0.4 min)
+20:29:04 START cv:r3:k3:other
+20:29:07 DONE cv:r3:k1:other (0.4 min)
+20:29:07 START cv:r3:k4:other
+20:29:09 DONE cv:r3:k2:other (0.4 min)
+20:29:09 START cv:r4:k0:other
+20:29:14 DONE cv:r3:k2:vqc (16.6 min)
+20:29:14 START cv:r4:k1:other
+20:29:27 DONE cv:r3:k3:other (0.4 min)
+20:29:27 START cv:r4:k2:other
+20:29:30 DONE cv:r3:k4:other (0.4 min)
+20:29:30 START cv:r4:k3:other
+20:29:32 DONE cv:r4:k0:other (0.4 min)
+20:29:32 START cv:r4:k4:other
+20:29:37 DONE cv:r4:k1:other (0.4 min)
+20:29:37 START holdout:classical
+20:29:43 DONE cv:r3:k3:vqc (15.1 min)
+20:29:43 START curve:f5:p0:qk
+20:29:49 DONE cv:r4:k2:other (0.4 min)
+20:29:49 START curve:f5:p1:qk
+20:29:52 DONE cv:r4:k3:other (0.4 min)
+20:29:52 START curve:f5:p2:qk
+20:29:54 DONE cv:r4:k4:other (0.4 min)
+20:29:54 START curve:f4:p0:qk
+20:29:59 DONE holdout:classical (0.4 min)
+20:29:59 START curve:f4:p1:qk
+20:30:26 DONE cv:r3:k4:vqc (15.5 min)
+20:30:26 START curve:f4:p2:qk
+20:33:10 DONE cv:r2:k4:vqc (23.8 min)
+20:33:10 START curve:f3:p0:qk
+20:33:57 DONE cv:r3:k1:vqc (23.7 min)
+20:33:57 START curve:f3:p1:qk
+20:34:55 DONE cv:r4:k0:vqc (16.1 min)
+20:34:55 START curve:f3:p2:qk
+20:34:59 DONE cv:r4:k1:vqc (16.1 min)
+20:34:59 START curve:f2:p0:qk
+20:35:22 DONE cv:r2:k2:vqc (26.0 min)
+20:35:22 START curve:f2:p1:qk
+20:35:55 DONE cv:r4:k3:vqc (14.7 min)
+20:35:55 START curve:f2:p2:qk
+20:40:47 DONE curve:f2:p0:qk (5.8 min)
+20:40:47 START curve:f5:p0:vqc
+20:41:08 DONE curve:f2:p1:qk (5.8 min)
+20:41:08 START curve:f5:p1:vqc
+20:41:35 DONE cv:r4:k4:vqc (16.1 min)
+20:41:35 START curve:f5:p2:vqc
+20:41:41 DONE curve:f2:p2:qk (5.8 min)
+20:41:41 START curve:f4:p0:vqc
+20:42:08 DONE cv:r4:k2:vqc (21.4 min)
+20:42:08 START curve:f4:p1:vqc
+20:44:40 DONE curve:f3:p0:qk (11.5 min)
+20:44:40 START curve:f4:p2:vqc
+20:45:31 DONE curve:f3:p1:qk (11.6 min)
+20:45:31 START curve:f3:p0:vqc
+20:46:25 DONE curve:f3:p2:qk (11.5 min)
+20:46:25 START curve:f3:p1:vqc
+20:50:55 DONE curve:f4:p0:qk (21.0 min)
+20:50:55 START curve:f3:p2:vqc
+20:51:01 DONE curve:f4:p1:qk (21.0 min)
+20:51:01 START curve:f2:p0:vqc
+20:51:23 DONE curve:f4:p2:qk (21.0 min)
+20:51:23 START curve:f2:p1:vqc
+20:59:24 DONE curve:f2:p0:vqc (8.4 min)
+20:59:24 START curve:f2:p2:vqc
+20:59:33 DONE curve:f3:p0:vqc (14.0 min)
+20:59:33 START curve:f1:p0:vqc
+20:59:45 DONE curve:f2:p1:vqc (8.4 min)
+20:59:45 START curve:f1:p1:vqc
+21:00:24 DONE curve:f3:p1:vqc (14.0 min)
+21:00:24 START curve:f1:p2:vqc
+21:02:40 DONE curve:f4:p0:vqc (21.0 min)
+21:02:40 START curve:f0:p0:vqc
+21:02:47 DONE curve:f5:p0:qk (33.1 min)
+21:02:47 START curve:f0:p1:vqc
+21:03:05 DONE curve:f5:p2:qk (33.2 min)
+21:03:05 START curve:f0:p2:vqc
+21:03:09 DONE curve:f5:p1:qk (33.3 min)
+21:03:09 START curve:f5:p0:other
+21:03:22 DONE curve:f4:p1:vqc (21.2 min)
+21:03:22 START curve:f5:p1:other
+21:03:33 DONE curve:f5:p0:other (0.4 min)
+21:03:33 START curve:f5:p2:other
+21:03:47 DONE curve:f5:p1:other (0.4 min)
+21:03:47 START curve:f4:p0:other
+21:03:58 DONE curve:f5:p2:other (0.4 min)
+21:03:58 START curve:f4:p1:other
+21:04:11 DONE curve:f4:p0:other (0.4 min)
+21:04:11 START curve:f4:p2:other
+21:04:24 DONE curve:f4:p1:other (0.4 min)
+21:04:24 START curve:f3:p0:other
+21:04:37 DONE curve:f4:p2:other (0.4 min)
+21:04:37 START curve:f3:p1:other
+21:04:47 DONE curve:f3:p0:other (0.4 min)
+21:04:47 START curve:f3:p2:other
+21:04:59 DONE curve:f3:p1:other (0.4 min)
+21:04:59 START curve:f2:p0:other
+21:05:00 DONE curve:f3:p2:vqc (14.1 min)
+21:05:00 START curve:f2:p1:other
+21:05:09 DONE curve:f3:p2:other (0.4 min)
+21:05:09 START curve:f2:p2:other
+21:05:20 DONE curve:f2:p0:other (0.3 min)
+21:05:20 START curve:f1:p0:other
+21:05:21 DONE curve:f2:p1:other (0.3 min)
+21:05:21 START curve:f1:p1:other
+21:05:29 DONE curve:f2:p2:other (0.3 min)
+21:05:29 START curve:f1:p2:other
+21:05:40 DONE curve:f1:p0:other (0.3 min)
+21:05:40 START curve:f0:p0:other
+21:05:40 DONE curve:f1:p1:other (0.3 min)
+21:05:40 START curve:f0:p1:other
+21:05:50 DONE curve:f1:p2:other (0.3 min)
+21:05:50 START curve:f0:p2:other
+21:06:01 DONE curve:f0:p0:other (0.4 min)
+21:06:01 START eff:n20:s0
+21:06:01 DONE curve:f0:p1:other (0.3 min)
+21:06:01 START eff:n20:s1
+21:06:11 DONE curve:f0:p2:other (0.4 min)
+21:06:11 START eff:n20:s2
+21:06:12 DONE curve:f1:p0:vqc (6.7 min)
+21:06:12 START eff:n20:s3
+21:06:21 DONE curve:f0:p0:vqc (3.7 min)
+21:06:21 START eff:n20:s4
+21:06:27 DONE curve:f4:p2:vqc (21.8 min)
+21:06:27 START eff:n20:s5
+21:06:31 DONE curve:f0:p1:vqc (3.7 min)
+21:06:31 START eff:n20:s6
+21:06:40 DONE curve:f1:p1:vqc (6.9 min)
+21:06:40 START eff:n20:s7
+21:06:53 DONE curve:f0:p2:vqc (3.8 min)
+21:06:53 START eff:n20:s8
+21:07:37 DONE curve:f1:p2:vqc (7.2 min)
+21:07:37 START eff:n20:s9
+21:10:04 DONE curve:f2:p2:vqc (10.7 min)
+21:10:04 START eff:n20:s10
+21:11:09 DONE curve:f5:p0:vqc (30.4 min)
+21:11:09 START eff:n20:s11
+21:11:28 DONE curve:f5:p1:vqc (30.3 min)
+21:11:28 START eff:n20:s12
+21:12:05 DONE curve:f5:p2:vqc (30.5 min)
+21:12:05 START eff:n20:s13
+21:23:06 DONE eff:n20:s1 (17.1 min)
+21:23:06 START eff:n20:s14
+21:23:07 DONE eff:n20:s0 (17.1 min)
+21:23:07 START eff:n20:s15
+21:23:16 DONE eff:n20:s2 (17.1 min)
+21:23:16 START eff:n20:s16
+21:23:20 DONE eff:n20:s3 (17.1 min)
+21:23:20 START eff:n20:s17
+21:23:28 DONE eff:n20:s4 (17.1 min)
+21:23:28 START eff:n20:s18
+21:23:35 DONE eff:n20:s5 (17.1 min)
+21:23:35 START eff:n20:s19
+21:23:37 DONE eff:n20:s6 (17.1 min)
+21:23:37 START eff:n10:s0
+21:23:42 DONE eff:n20:s7 (17.0 min)
+21:23:42 START eff:n10:s1
+21:23:59 DONE eff:n20:s8 (17.1 min)
+21:23:59 START eff:n10:s2
+21:24:37 DONE eff:n20:s9 (17.0 min)
+21:24:37 START eff:n10:s3
+21:26:48 DONE eff:n20:s10 (16.7 min)
+21:26:48 START eff:n10:s4
+21:27:53 DONE eff:n20:s11 (16.7 min)
+21:27:53 START eff:n10:s5
+21:28:10 DONE eff:n20:s12 (16.7 min)
+21:28:10 START eff:n10:s6
+21:28:48 DONE eff:n20:s13 (16.7 min)
+21:28:48 START eff:n10:s7
+21:32:01 DONE eff:n10:s0 (8.4 min)
+21:32:01 START eff:n10:s8
+21:32:05 DONE eff:n10:s1 (8.4 min)
+21:32:05 START eff:n10:s9
+21:32:23 DONE eff:n10:s2 (8.4 min)
+21:32:23 START eff:n10:s10
+21:33:01 DONE eff:n10:s3 (8.4 min)
+21:33:01 START eff:n10:s11
+21:35:15 DONE eff:n10:s4 (8.5 min)
+21:35:15 START eff:n10:s12
+21:36:21 DONE eff:n10:s5 (8.5 min)
+21:36:21 START eff:n10:s13
+21:36:38 DONE eff:n10:s6 (8.5 min)
+21:36:38 START eff:n10:s14
+21:37:17 DONE eff:n10:s7 (8.5 min)
+21:37:17 START eff:n10:s15
+21:39:29 DONE eff:n20:s14 (16.4 min)
+21:39:29 START eff:n10:s16
+21:39:32 DONE eff:n20:s15 (16.4 min)
+21:39:32 START eff:n10:s17
+21:39:44 DONE eff:n20:s16 (16.5 min)
+21:39:44 START eff:n10:s18
+21:39:47 DONE eff:n20:s17 (16.4 min)
+21:39:47 START eff:n10:s19
+21:39:53 DONE eff:n20:s18 (16.4 min)
+21:39:53 START abl:angle:r0:k0
+21:40:03 DONE eff:n20:s19 (16.5 min)
+21:40:03 START abl:angle:r0:k1
+21:40:38 DONE eff:n10:s8 (8.6 min)
+21:40:38 START abl:angle:r0:k2
+21:40:40 DONE eff:n10:s9 (8.6 min)
+21:40:40 START abl:angle:r0:k3
+21:41:00 DONE eff:n10:s10 (8.6 min)
+21:41:00 START abl:angle:r0:k4
+21:41:41 DONE eff:n10:s11 (8.7 min)
+21:41:41 START abl:dense_angle:r0:k0
+21:44:01 DONE eff:n10:s12 (8.8 min)
+21:44:01 START abl:dense_angle:r0:k1
+21:45:12 DONE eff:n10:s13 (8.8 min)
+21:45:12 START abl:dense_angle:r0:k2
+21:45:26 DONE eff:n10:s14 (8.8 min)
+21:45:26 START abl:dense_angle:r0:k3
+21:46:11 DONE eff:n10:s15 (8.9 min)
+21:46:11 START abl:dense_angle:r0:k4
+21:48:18 DONE eff:n10:s16 (8.8 min)
+21:48:18 START abl:amplitude:r0:k0
+21:48:20 DONE eff:n10:s17 (8.8 min)
+21:48:20 START abl:amplitude:r0:k1
+21:48:32 DONE eff:n10:s18 (8.8 min)
+21:48:32 START abl:amplitude:r0:k2
+21:48:38 DONE eff:n10:s19 (8.8 min)
+21:48:38 START abl:amplitude:r0:k3
+21:54:45 DONE abl:angle:r0:k1 (14.7 min)
+21:54:45 START abl:amplitude:r0:k4
+21:55:09 DONE abl:angle:r0:k3 (14.5 min)
+21:55:09 START abl:iqp:r0:k0
+21:55:14 DONE abl:angle:r0:k2 (14.6 min)
+21:55:14 START abl:iqp:r0:k1
+21:56:12 DONE abl:dense_angle:r0:k0 (14.5 min)
+21:56:12 START abl:iqp:r0:k2
+21:57:03 DONE abl:angle:r0:k4 (16.1 min)
+21:57:03 START abl:iqp:r0:k3
+21:58:26 DONE abl:dense_angle:r0:k1 (14.4 min)
+21:58:26 START abl:iqp:r0:k4
+21:59:18 DONE abl:dense_angle:r0:k2 (14.1 min)
+21:59:18 START abl:reuploading_frozen:r0:k0
+21:59:23 DONE abl:dense_angle:r0:k3 (13.9 min)
+21:59:23 START abl:reuploading_frozen:r0:k1
+21:59:58 DONE abl:dense_angle:r0:k4 (13.8 min)
+21:59:58 START abl:reuploading_frozen:r0:k2
+22:02:39 DONE abl:angle:r0:k0 (22.8 min)
+22:02:39 START abl:reuploading_frozen:r0:k3
+22:02:52 DONE abl:amplitude:r0:k0 (14.6 min)
+22:02:52 START abl:reuploading_frozen:r0:k4
+22:03:51 DONE abl:amplitude:r0:k2 (15.3 min)
+22:03:51 START abl:projection_once:r0:k0
+22:09:01 DONE abl:iqp:r0:k1 (13.8 min)
+22:09:01 START abl:projection_once:r0:k1
+22:09:29 DONE abl:amplitude:r0:k3 (20.9 min)
+22:09:29 START abl:projection_once:r0:k2
+22:09:41 DONE abl:amplitude:r0:k1 (21.4 min)
+22:09:41 START abl:projection_once:r0:k3
+22:10:41 DONE abl:iqp:r0:k3 (13.6 min)
+22:10:41 START abl:projection_once:r0:k4
+22:14:02 DONE abl:iqp:r0:k2 (17.8 min)
+22:14:02 START abl:projection_once_frozen:r0:k0
+22:15:17 DONE abl:amplitude:r0:k4 (20.5 min)
+22:15:17 START abl:projection_once_frozen:r0:k1
+22:15:39 DONE abl:reuploading_frozen:r0:k0 (16.3 min)
+22:15:39 START abl:projection_once_frozen:r0:k2
+22:15:50 DONE abl:iqp:r0:k0 (20.7 min)
+22:15:50 START abl:projection_once_frozen:r0:k3
+22:17:07 DONE abl:iqp:r0:k4 (18.7 min)
+22:17:07 START abl:projection_once_frozen:r0:k4
+22:18:03 DONE abl:reuploading_frozen:r0:k4 (15.2 min)
+22:18:03 START abl:data_reuploading:r0:k0
+22:19:02 DONE abl:projection_once:r0:k0 (15.2 min)
+22:19:02 START abl:angle:r1:k0
+22:21:04 DONE abl:reuploading_frozen:r0:k2 (21.1 min)
+22:21:04 START abl:angle:r1:k1
+22:21:53 DONE abl:reuploading_frozen:r0:k1 (22.5 min)
+22:21:53 START abl:angle:r1:k2
+22:23:09 DONE abl:projection_once:r0:k1 (14.1 min)
+22:23:09 START abl:angle:r1:k3
+22:23:47 DONE abl:projection_once:r0:k3 (14.1 min)
+22:23:47 START abl:angle:r1:k4
+22:26:31 DONE abl:projection_once:r0:k2 (17.0 min)
+22:26:31 START abl:dense_angle:r1:k0
+22:28:40 DONE abl:projection_once:r0:k4 (18.0 min)
+22:28:40 START abl:dense_angle:r1:k1
+22:29:30 DONE abl:reuploading_frozen:r0:k3 (26.8 min)
+22:29:30 START abl:dense_angle:r1:k2
+22:31:23 DONE abl:projection_once_frozen:r0:k3 (15.6 min)
+22:31:23 START abl:dense_angle:r1:k3
+22:31:59 DONE abl:projection_once_frozen:r0:k4 (14.9 min)
+22:31:59 START abl:dense_angle:r1:k4
+22:32:50 DONE abl:projection_once_frozen:r0:k1 (17.6 min)
+22:32:50 START abl:amplitude:r1:k0
+22:36:57 DONE abl:angle:r1:k1 (15.9 min)
+22:36:57 START abl:amplitude:r1:k1
+22:37:47 DONE abl:angle:r1:k2 (15.9 min)
+22:37:47 START abl:amplitude:r1:k2
+22:40:11 DONE abl:projection_once_frozen:r0:k0 (26.1 min)
+22:40:11 START abl:amplitude:r1:k3
+22:40:48 DONE abl:angle:r1:k4 (17.0 min)
+22:40:48 START abl:amplitude:r1:k4
+22:41:12 DONE abl:data_reuploading:r0:k0 (23.2 min)
+22:41:12 START abl:iqp:r1:k0
+22:42:46 DONE abl:projection_once_frozen:r0:k2 (27.1 min)
+22:42:46 START abl:iqp:r1:k1
+22:45:33 DONE abl:dense_angle:r1:k0 (19.0 min)
+22:45:33 START abl:iqp:r1:k2
+22:46:40 DONE abl:angle:r1:k0 (27.6 min)
+22:46:40 START abl:iqp:r1:k3
+22:47:38 DONE abl:dense_angle:r1:k2 (18.1 min)
+22:47:38 START abl:iqp:r1:k4
+22:47:49 DONE abl:dense_angle:r1:k1 (19.1 min)
+22:47:49 START abl:reuploading_frozen:r1:k0
+22:50:13 DONE abl:dense_angle:r1:k4 (18.2 min)
+22:50:13 START abl:reuploading_frozen:r1:k1
+22:50:52 DONE abl:angle:r1:k3 (27.7 min)
+22:50:52 START abl:reuploading_frozen:r1:k2
+22:52:07 DONE abl:amplitude:r1:k0 (19.3 min)
+22:52:07 START abl:reuploading_frozen:r1:k3
+22:58:07 DONE abl:amplitude:r1:k4 (17.3 min)
+22:58:07 START abl:reuploading_frozen:r1:k4
+22:58:24 DONE abl:dense_angle:r1:k3 (27.0 min)
+22:58:24 START abl:projection_once:r1:k0
+22:59:00 DONE abl:iqp:r1:k0 (17.8 min)
+22:59:00 START abl:projection_once:r1:k1
+23:00:18 DONE abl:iqp:r1:k1 (17.5 min)
+23:00:18 START abl:projection_once:r1:k2
+23:04:29 DONE abl:amplitude:r1:k1 (27.5 min)
+23:04:29 START abl:projection_once:r1:k3
+23:04:32 DONE abl:amplitude:r1:k2 (26.8 min)
+23:04:32 START abl:projection_once:r1:k4
+23:04:57 DONE abl:iqp:r1:k3 (18.3 min)
+23:04:57 START abl:projection_once_frozen:r1:k0
+23:05:53 DONE abl:amplitude:r1:k3 (25.7 min)
+23:05:53 START abl:projection_once_frozen:r1:k1
+23:07:58 DONE abl:iqp:r1:k2 (22.4 min)
+23:07:58 START abl:projection_once_frozen:r1:k2
+23:09:22 DONE abl:iqp:r1:k4 (21.7 min)
+23:09:22 START abl:projection_once_frozen:r1:k3
+23:11:03 DONE abl:reuploading_frozen:r1:k1 (20.8 min)
+23:11:03 START abl:projection_once_frozen:r1:k4
+23:12:48 DONE abl:reuploading_frozen:r1:k2 (21.9 min)
+23:12:48 START abl:angle:r2:k0
+23:15:31 DONE abl:reuploading_frozen:r1:k0 (27.7 min)
+23:15:31 START abl:angle:r2:k1
+23:15:39 DONE abl:projection_once:r1:k1 (16.7 min)
+23:15:39 START abl:angle:r2:k2
+23:17:49 DONE abl:projection_once:r1:k2 (17.5 min)
+23:17:49 START abl:angle:r2:k3
+23:21:30 DONE abl:projection_once:r1:k3 (17.0 min)
+23:21:30 START abl:angle:r2:k4
+23:21:33 DONE abl:projection_once:r1:k4 (17.0 min)
+23:21:33 START abl:dense_angle:r2:k0
+23:24:10 DONE abl:reuploading_frozen:r1:k3 (32.1 min)
+23:24:10 START abl:dense_angle:r2:k1
+23:24:15 DONE abl:reuploading_frozen:r1:k4 (26.1 min)
+23:24:15 START abl:dense_angle:r2:k2
+23:25:40 DONE abl:projection_once_frozen:r1:k3 (16.3 min)
+23:25:40 START abl:dense_angle:r2:k3
+23:25:52 DONE abl:projection_once:r1:k0 (27.5 min)
+23:25:52 START abl:dense_angle:r2:k4
+23:26:26 DONE abl:projection_once_frozen:r1:k2 (18.5 min)
+23:26:26 START abl:amplitude:r2:k0
+23:29:33 DONE abl:angle:r2:k0 (16.8 min)
+23:29:33 START abl:amplitude:r2:k1
+23:31:47 DONE abl:projection_once_frozen:r1:k0 (26.8 min)
+23:31:47 START abl:amplitude:r2:k2
+23:32:45 DONE abl:projection_once_frozen:r1:k1 (26.9 min)
+23:32:45 START abl:amplitude:r2:k3
+23:33:19 DONE abl:projection_once_frozen:r1:k4 (22.3 min)
+23:33:19 START abl:amplitude:r2:k4
+23:34:33 DONE abl:angle:r2:k2 (18.9 min)
+23:34:33 START abl:iqp:r2:k0
+23:35:00 DONE abl:angle:r2:k3 (17.2 min)
+23:35:00 START abl:iqp:r2:k1
+23:37:47 DONE abl:angle:r2:k1 (22.3 min)
+23:37:47 START abl:iqp:r2:k2
+23:40:57 DONE abl:angle:r2:k4 (19.4 min)
+23:40:57 START abl:iqp:r2:k3
+23:41:01 DONE abl:dense_angle:r2:k1 (16.8 min)
+23:41:01 START abl:iqp:r2:k4
+23:41:52 DONE abl:dense_angle:r2:k2 (17.6 min)
+23:41:52 START abl:reuploading_frozen:r2:k0
+23:42:05 DONE abl:dense_angle:r2:k0 (20.5 min)
+23:42:05 START abl:reuploading_frozen:r2:k1
+23:49:01 DONE abl:amplitude:r2:k2 (17.2 min)
+23:49:01 START abl:reuploading_frozen:r2:k2
+23:52:21 DONE abl:dense_angle:r2:k4 (26.5 min)
+23:52:21 START abl:reuploading_frozen:r2:k3
+23:52:31 DONE abl:iqp:r2:k0 (18.0 min)
+23:52:31 START abl:reuploading_frozen:r2:k4
+23:52:39 DONE abl:amplitude:r2:k0 (26.2 min)
+23:52:39 START abl:projection_once:r2:k0
+23:54:05 DONE abl:dense_angle:r2:k3 (28.4 min)
+23:54:05 START abl:projection_once:r2:k1
+23:54:19 DONE abl:iqp:r2:k1 (19.3 min)
+23:54:19 START abl:projection_once:r2:k2
+23:56:28 DONE abl:amplitude:r2:k1 (26.9 min)
+23:56:28 START abl:projection_once:r2:k3
+23:57:38 DONE abl:amplitude:r2:k4 (24.3 min)
+23:57:38 START abl:projection_once:r2:k4
+23:58:59 DONE abl:iqp:r2:k3 (18.0 min)
+23:58:59 START abl:projection_once_frozen:r2:k0
+23:59:01 DONE abl:iqp:r2:k4 (18.0 min)
+23:59:01 START abl:projection_once_frozen:r2:k1
+23:59:40 DONE abl:amplitude:r2:k3 (26.9 min)
+23:59:40 START abl:projection_once_frozen:r2:k2
+00:01:34 DONE abl:reuploading_frozen:r2:k0 (19.7 min)
+00:01:34 START abl:projection_once_frozen:r2:k3
+00:03:02 DONE abl:reuploading_frozen:r2:k1 (21.0 min)
+00:03:02 START abl:projection_once_frozen:r2:k4
+00:06:56 DONE abl:iqp:r2:k2 (29.1 min)
+00:06:56 START abl:angle:r3:k0
+00:08:48 DONE abl:projection_once:r2:k0 (16.2 min)
+00:08:48 START abl:angle:r3:k1
+00:11:11 DONE abl:reuploading_frozen:r2:k4 (18.7 min)
+00:11:11 START abl:angle:r3:k2
+00:12:16 DONE abl:reuploading_frozen:r2:k3 (19.9 min)
+00:12:16 START abl:angle:r3:k3
+00:12:27 DONE abl:projection_once:r2:k1 (18.4 min)
+00:12:27 START abl:angle:r3:k4
+00:12:29 DONE abl:projection_once:r2:k2 (18.2 min)
+00:12:29 START abl:dense_angle:r3:k0
+00:12:31 DONE abl:projection_once:r2:k3 (16.1 min)
+00:12:31 START abl:dense_angle:r3:k1
+00:13:44 DONE abl:projection_once:r2:k4 (16.1 min)
+00:13:44 START abl:dense_angle:r3:k2
+00:14:25 DONE abl:projection_once_frozen:r2:k0 (15.4 min)
+00:14:25 START abl:dense_angle:r3:k3
+00:18:15 DONE abl:projection_once_frozen:r2:k4 (15.2 min)
+00:18:15 START abl:dense_angle:r3:k4
+00:18:52 DONE abl:projection_once_frozen:r2:k3 (17.3 min)
+00:18:52 START abl:amplitude:r3:k0
+00:19:50 DONE abl:reuploading_frozen:r2:k2 (30.8 min)
+00:19:50 START abl:amplitude:r3:k1
+00:22:14 DONE abl:angle:r3:k0 (15.3 min)
+00:22:14 START abl:amplitude:r3:k2
+00:24:10 DONE abl:angle:r3:k1 (15.4 min)
+00:24:10 START abl:amplitude:r3:k3
+00:24:40 DONE abl:projection_once_frozen:r2:k1 (25.7 min)
+00:24:40 START abl:amplitude:r3:k4
+00:25:12 DONE abl:projection_once_frozen:r2:k2 (25.5 min)
+00:25:12 START abl:iqp:r3:k0
+00:26:43 DONE abl:angle:r3:k2 (15.5 min)
+00:26:43 START abl:iqp:r3:k1
+00:28:31 DONE abl:dense_angle:r3:k1 (16.0 min)
+00:28:31 START abl:iqp:r3:k2
+00:28:52 DONE abl:angle:r3:k3 (16.6 min)
+00:28:52 START abl:iqp:r3:k3
+00:29:07 DONE abl:angle:r3:k4 (16.7 min)
+00:29:07 START abl:iqp:r3:k4
+00:31:06 DONE abl:dense_angle:r3:k3 (16.7 min)
+00:31:06 START abl:reuploading_frozen:r3:k0
+00:31:22 DONE abl:dense_angle:r3:k2 (17.6 min)
+00:31:22 START abl:reuploading_frozen:r3:k1
+00:38:03 DONE abl:dense_angle:r3:k0 (25.6 min)
+00:38:03 START abl:reuploading_frozen:r3:k2
+00:40:19 DONE abl:amplitude:r3:k3 (16.1 min)
+00:40:19 START abl:reuploading_frozen:r3:k3
+00:40:50 DONE abl:amplitude:r3:k4 (16.2 min)
+00:40:50 START abl:reuploading_frozen:r3:k4
+00:41:05 DONE abl:iqp:r3:k0 (15.9 min)
+00:41:05 START abl:projection_once:r3:k0
+00:42:33 DONE abl:iqp:r3:k1 (15.8 min)
+00:42:33 START abl:projection_once:r3:k1
+00:42:57 DONE abl:amplitude:r3:k0 (24.1 min)
+00:42:57 START abl:projection_once:r3:k2
+00:44:19 DONE abl:amplitude:r3:k1 (24.5 min)
+00:44:19 START abl:projection_once:r3:k3
+00:44:33 DONE abl:dense_angle:r3:k4 (26.3 min)
+00:44:33 START abl:projection_once:r3:k4
+00:46:19 DONE abl:amplitude:r3:k2 (24.1 min)
+00:46:19 START abl:projection_once_frozen:r3:k0
+00:49:07 DONE abl:iqp:r3:k2 (20.6 min)
+00:49:07 START abl:projection_once_frozen:r3:k1
+00:50:22 DONE abl:iqp:r3:k3 (21.5 min)
+00:50:22 START abl:projection_once_frozen:r3:k2
+00:51:13 DONE abl:reuploading_frozen:r3:k1 (19.9 min)
+00:51:13 START abl:projection_once_frozen:r3:k3
+00:53:44 DONE abl:iqp:r3:k4 (24.6 min)
+00:53:44 START abl:projection_once_frozen:r3:k4
+00:54:00 DONE abl:reuploading_frozen:r3:k0 (22.9 min)
+00:54:00 START abl:angle:r4:k0
+00:57:56 DONE abl:reuploading_frozen:r3:k3 (17.6 min)
+00:57:56 START abl:angle:r4:k1
+00:58:21 DONE abl:projection_once:r3:k0 (17.3 min)
+00:58:21 START abl:angle:r4:k2
+00:59:02 DONE abl:projection_once:r3:k2 (16.1 min)
+00:59:02 START abl:angle:r4:k3
+01:00:41 DONE abl:projection_once:r3:k1 (18.1 min)
+01:00:41 START abl:angle:r4:k4
+01:04:02 DONE abl:projection_once_frozen:r3:k1 (14.9 min)
+01:04:02 START abl:dense_angle:r4:k0
+01:04:32 DONE abl:projection_once:r3:k4 (20.0 min)
+01:04:32 START abl:dense_angle:r4:k1
+01:06:54 DONE abl:projection_once_frozen:r3:k3 (15.7 min)
+01:06:54 START abl:dense_angle:r4:k2
+01:07:04 DONE abl:projection_once:r3:k3 (22.7 min)
+01:07:04 START abl:dense_angle:r4:k3
+01:07:08 DONE abl:reuploading_frozen:r3:k2 (29.1 min)
+01:07:08 START abl:dense_angle:r4:k4
+01:09:30 DONE abl:projection_once_frozen:r3:k4 (15.8 min)
+01:09:30 START abl:amplitude:r4:k0
+01:10:14 DONE abl:reuploading_frozen:r3:k4 (29.4 min)
+01:10:14 START abl:amplitude:r4:k1
+01:10:22 DONE abl:projection_once_frozen:r3:k2 (20.0 min)
+01:10:22 START abl:amplitude:r4:k2
+01:10:24 DONE abl:projection_once_frozen:r3:k0 (24.1 min)
+01:10:24 START abl:amplitude:r4:k3
+01:13:26 DONE abl:angle:r4:k2 (15.1 min)
+01:13:26 START abl:amplitude:r4:k4
+01:14:51 DONE abl:angle:r4:k3 (15.8 min)
+01:14:51 START abl:iqp:r4:k0
+01:14:55 DONE abl:angle:r4:k4 (14.2 min)
+01:14:55 START abl:iqp:r4:k1
+01:17:44 DONE abl:angle:r4:k0 (23.7 min)
+01:17:44 START abl:iqp:r4:k2
+01:18:12 DONE abl:dense_angle:r4:k0 (14.2 min)
+01:18:12 START abl:iqp:r4:k3
+01:20:03 DONE abl:dense_angle:r4:k1 (15.5 min)
+01:20:03 START abl:iqp:r4:k4
+01:21:16 DONE abl:angle:r4:k1 (23.3 min)
+01:21:16 START abl:reuploading_frozen:r4:k0
+01:22:28 DONE abl:dense_angle:r4:k4 (15.3 min)
+01:22:28 START abl:reuploading_frozen:r4:k1
+01:23:19 DONE abl:amplitude:r4:k0 (13.8 min)
+01:23:19 START abl:reuploading_frozen:r4:k2
+01:24:30 DONE abl:dense_angle:r4:k3 (17.4 min)
+01:24:30 START abl:reuploading_frozen:r4:k3
+01:25:14 DONE abl:dense_angle:r4:k2 (18.3 min)
+01:25:14 START abl:reuploading_frozen:r4:k4
+01:27:58 DONE abl:amplitude:r4:k1 (17.7 min)
+01:27:58 START abl:projection_once:r4:k0
+01:27:58 DONE abl:amplitude:r4:k3 (17.6 min)
+01:27:58 START abl:projection_once:r4:k1
+01:29:39 DONE abl:amplitude:r4:k4 (16.2 min)
+01:29:39 START abl:projection_once:r4:k2
+01:31:29 DONE abl:iqp:r4:k0 (16.6 min)
+01:31:29 START abl:projection_once:r4:k3
+01:34:12 DONE abl:amplitude:r4:k2 (23.8 min)
+01:34:12 START abl:projection_once:r4:k4
+01:34:50 DONE abl:iqp:r4:k3 (16.6 min)
+01:34:50 START abl:projection_once_frozen:r4:k0
+01:38:11 DONE abl:iqp:r4:k2 (20.5 min)
+01:38:11 START abl:projection_once_frozen:r4:k1
+01:39:39 DONE abl:reuploading_frozen:r4:k0 (18.4 min)
+01:39:39 START abl:projection_once_frozen:r4:k2
+01:41:45 DONE abl:reuploading_frozen:r4:k2 (18.4 min)
+01:41:45 START abl:projection_once_frozen:r4:k3
+01:42:10 DONE abl:iqp:r4:k1 (27.2 min)
+01:42:10 START abl:projection_once_frozen:r4:k4
+01:44:00 DONE abl:reuploading_frozen:r4:k3 (19.5 min)
+01:44:15 DONE abl:projection_once:r4:k0 (16.3 min)
+01:44:21 DONE abl:reuploading_frozen:r4:k1 (21.9 min)
+01:47:04 DONE abl:iqp:r4:k4 (27.0 min)
+01:47:25 DONE abl:projection_once:r4:k2 (17.8 min)
+01:48:39 DONE abl:projection_once:r4:k3 (17.2 min)
+01:50:17 DONE abl:projection_once_frozen:r4:k0 (15.5 min)
+01:50:28 DONE abl:reuploading_frozen:r4:k4 (25.2 min)
+01:50:55 DONE abl:projection_once:r4:k1 (23.0 min)
+01:53:28 DONE abl:projection_once:r4:k4 (19.3 min)
+01:56:50 DONE abl:projection_once_frozen:r4:k1 (18.7 min)
+01:58:53 DONE abl:projection_once_frozen:r4:k2 (19.2 min)
+01:59:53 DONE abl:projection_once_frozen:r4:k3 (18.1 min)
+02:00:15 DONE abl:projection_once_frozen:r4:k4 (18.1 min)
+02:00:15 ALL FINISHED: 346 tasks, 0 failed []

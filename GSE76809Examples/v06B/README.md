@@ -1,5 +1,10 @@
 # v06B — Feature Extraction / Embedding Comparison
 
+> **Status (28 November 2026).** An experiment on the original protocol (266
+> samples, split per sample, the models of v06); the dissertation does not
+> use it. The defects that [v11](../v11/README.md) corrects apply here as
+> well. The [main README](../../README.md) describes every version.
+
 **Question:** Instead of *selecting* genes (ANOVA F-test) and projecting
 them with PCA, can a **learned embedding** — a supervised MLP encoder or an
 unsupervised autoencoder — produce a better 16-dimensional feature vector
@@ -111,9 +116,9 @@ For each downstream model, each learned extractor is compared against the
 
 | Extractor      | VQC           | MLP           | XGBoost       | SVM           |
 |----------------|---------------|---------------|---------------|---------------|
-| `anova_pca`    | 0.729 ± 0.158 | 0.832 ± 0.114 | 0.837 ± 0.097 | 0.727 ± 0.207 |
+| `anova_pca`    | 0.729 ± 0.158 | 0.832 ± 0.114 | 0.837 ± 0.097 | 0.727 ± 0.218 |
 | `mlp_encoder`  | **0.911 ± 0.071** | **0.928 ± 0.067** | **0.895 ± 0.059** | **0.929 ± 0.071** |
-| `autoencoder`  | 0.766 ± 0.116 | 0.820 ± 0.087 | 0.849 ± 0.093 | 0.808 ± 0.106 |
+| `autoencoder`  | 0.766 ± 0.116 | 0.820 ± 0.087 | 0.849 ± 0.093 | 0.808 ± 0.101 |
 
 > **SVM trainer note.** The SVM column uses a **v06B-local, inversion-safe**
 > RBF SVM trainer (`model_classical_svm_v06b.py`). The shared v06 trainer
@@ -146,11 +151,12 @@ modest and clearly non-significant, in line with the other models.
 ### Key findings
 
 1. **The supervised MLP encoder has the best mean AUC on every model,
-   but the margin is only large for the VQC.** It lifts mean AUC by
-   +6–18 points on VQC/MLP/XGBoost and by +20 points on the (corrected)
-   SVM baseline. The VQC gain (+0.182, *d* = 1.33) is the only large,
-   consistent advantage; the MLP/XGBoost gains are modest (+0.06–+0.10)
-   and none survives Holm correction.
+   and the margin is largest for the SVM and the VQC.** It lifts mean
+   AUC by +6–18 points on VQC/MLP/XGBoost and by +20 points on the
+   (corrected) SVM baseline. The SVM gain (+0.202, *d* = 1.11) and the
+   VQC gain (+0.182, *d* = 1.33) are the two largest, on the two models
+   that score lowest with ANOVA+PCA; the MLP/XGBoost gains are smaller
+   (+0.06–+0.10) and none survives Holm correction.
 
 2. **No improvement is Holm-significant at α = 0.05.** With only 5 CV
    folds, statistical power is too low to reach significance despite
@@ -171,9 +177,9 @@ modest and clearly non-significant, in line with the other models.
    the gain is not large enough for formal significance.
 
 5. **Practical implication:** for GSE76809-scale datasets (~200 samples),
-   the simple ANOVA+PCA pipeline is a defensible default for SVM, XGBoost
-   and MLP, but if a VQC is the downstream model, investing in a
-   supervised learned embedding may meaningfully improve performance.
+   the simple ANOVA+PCA pipeline is a defensible default for XGBoost and
+   the MLP, but if a VQC or an SVM is the downstream model, investing in
+   a supervised learned embedding may meaningfully improve performance.
 
 ## Interpretation guide
 

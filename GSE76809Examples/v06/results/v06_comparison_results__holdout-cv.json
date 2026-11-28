@@ -1,0 +1,377 @@
+{
+  "metadata": {
+    "version": "v06",
+    "dataset": "GSE76809",
+    "n_features": 16,
+    "feature_selection": "ANOVA F-test",
+    "seed": 2026,
+    "seeding": {
+      "base_seed": 2026,
+      "torch_seeded": true,
+      "cv_fold_init_seed": "SEED + 1000*fold_idx + arm (arm 0 = main model)",
+      "holdout_init_seed": 7026,
+      "learning_curve_init_seed": "SEED + 10000 + 100*fraction_idx + repeat"
+    },
+    "stages": [
+      "holdout",
+      "cv"
+    ],
+    "smote": "per-fold (correct methodology)",
+    "total_runtime_minutes": 267.66500957806903
+  },
+  "cross_validation": {
+    "quantum_vqc": {
+      "aucs": [
+        0.7882882882882882,
+        0.8153153153153153,
+        0.7662037037037037,
+        0.875,
+        0.7685185185185186
+      ],
+      "mean_auc": 0.8026651651651651,
+      "std_auc": 0.0402355088628282,
+      "accs": [
+        0.813953488372093,
+        0.813953488372093,
+        0.8095238095238095,
+        0.8571428571428571,
+        0.8095238095238095
+      ],
+      "f1s": [
+        0.8947368421052632,
+        0.8857142857142857,
+        0.8857142857142857,
+        0.918918918918919,
+        0.8857142857142857
+      ]
+    },
+    "quantum_kernel": {
+      "aucs": [
+        0.44594594594594594,
+        0.6171171171171171,
+        0.8009259259259259,
+        0.5092592592592593,
+        0.47685185185185186
+      ],
+      "mean_auc": 0.5700200200200201,
+      "std_auc": 0.12907534807435364,
+      "accs": [
+        0.813953488372093,
+        0.8604651162790697,
+        0.8571428571428571,
+        0.8333333333333334,
+        0.8095238095238095
+      ],
+      "f1s": [
+        0.8974358974358975,
+        0.925,
+        0.9230769230769231,
+        0.9090909090909091,
+        0.8947368421052632
+      ]
+    },
+    "classical_mlp": {
+      "aucs": [
+        0.7252252252252253,
+        0.8175675675675677,
+        0.8333333333333334,
+        0.9305555555555556,
+        0.6828703703703705
+      ],
+      "mean_auc": 0.7979104104104104,
+      "std_auc": 0.08689449785147481,
+      "accs": [
+        0.8837209302325582,
+        0.8372093023255814,
+        0.8571428571428571,
+        0.8809523809523809,
+        0.7857142857142857
+      ],
+      "f1s": [
+        0.935064935064935,
+        0.8985507246376812,
+        0.9166666666666666,
+        0.9315068493150684,
+        0.8732394366197183
+      ]
+    },
+    "classical_svm": {
+      "aucs": [
+        0.7297297297297297,
+        0.9324324324324325,
+        0.888888888888889,
+        0.875,
+        0.6342592592592593
+      ],
+      "mean_auc": 0.812062062062062,
+      "std_auc": 0.11202233799298524,
+      "accs": [
+        0.7209302325581395,
+        0.9069767441860465,
+        0.7619047619047619,
+        0.8095238095238095,
+        0.5952380952380952
+      ],
+      "f1s": [
+        0.8235294117647058,
+        0.9428571428571428,
+        0.84375,
+        0.8823529411764706,
+        0.7213114754098361
+      ]
+    },
+    "classical_xgb": {
+      "aucs": [
+        0.882882882882883,
+        0.963963963963964,
+        0.9120370370370371,
+        0.9814814814814815,
+        0.7199074074074074
+      ],
+      "mean_auc": 0.8920545545545547,
+      "std_auc": 0.09304428822826384,
+      "accs": [
+        0.9302325581395349,
+        0.9534883720930233,
+        0.9047619047619048,
+        0.9285714285714286,
+        0.7619047619047619
+      ],
+      "f1s": [
+        0.96,
+        0.972972972972973,
+        0.9428571428571428,
+        0.9577464788732394,
+        0.8571428571428571
+      ]
+    },
+    "classical_logreg": {
+      "aucs": [
+        0.7747747747747747,
+        0.9324324324324325,
+        0.8981481481481481,
+        0.9166666666666666,
+        0.6388888888888888
+      ],
+      "mean_auc": 0.8321821821821821,
+      "std_auc": 0.11153219904321537,
+      "accs": [
+        0.7209302325581395,
+        0.6744186046511628,
+        0.6666666666666666,
+        0.8809523809523809,
+        0.5714285714285714
+      ],
+      "f1s": [
+        0.8235294117647058,
+        0.7666666666666667,
+        0.7666666666666667,
+        0.927536231884058,
+        0.7
+      ]
+    }
+  },
+  "holdout": {
+    "quantum_vqc": {
+      "auc": 0.8505434782608696,
+      "accuracy": 0.8333333333333334,
+      "f1": 0.9010989010989011,
+      "time_seconds": 1071.297464132309
+    },
+    "quantum_kernel": {
+      "auc": 0.7065217391304348,
+      "accuracy": 0.8333333333333334,
+      "f1": 0.9072164948453608,
+      "time_seconds": 3287.5052733421326
+    },
+    "classical_mlp": {
+      "auc": 0.8967391304347826,
+      "accuracy": 0.8888888888888888,
+      "f1": 0.9361702127659575,
+      "time_seconds": 1.3920223712921143
+    },
+    "classical_svm": {
+      "auc": 0.8722826086956522,
+      "accuracy": 0.8333333333333334,
+      "f1": 0.8941176470588236,
+      "time_seconds": 23.249436140060425
+    },
+    "classical_xgb": {
+      "auc": 0.9375,
+      "accuracy": 0.9074074074074074,
+      "f1": 0.946236559139785,
+      "time_seconds": 0.7699558734893799
+    },
+    "classical_logreg": {
+      "auc": 0.8043478260869565,
+      "accuracy": 0.6481481481481481,
+      "f1": 0.759493670886076,
+      "time_seconds": 0.057090044021606445
+    }
+  },
+  "statistical_tests": {
+    "paired_t_tests": [
+      {
+        "comparison": "VQC vs Matched-MLP (same params)",
+        "model_a": "quantum_vqc",
+        "model_b": "classical_mlp",
+        "t_statistic": 0.15509374051962493,
+        "p_value": 0.884258949342366,
+        "wilcoxon_statistic": 7.0,
+        "wilcoxon_p": 1.0,
+        "nb_corrected_t": 0.1033958270130833,
+        "nb_corrected_p": 0.9226253610372781,
+        "cohens_d": 0.06280787541405991,
+        "effect_size": "negligible",
+        "significant": false,
+        "mean_a": 0.8026651651651651,
+        "mean_b": 0.7979104104104104,
+        "holm_adjusted_p": 1.0,
+        "holm_significant": false
+      },
+      {
+        "comparison": "VQC vs Tuned-XGBoost",
+        "model_a": "quantum_vqc",
+        "model_b": "classical_xgb",
+        "t_statistic": -2.4763147390957805,
+        "p_value": 0.06848117859847618,
+        "wilcoxon_statistic": 1.0,
+        "wilcoxon_p": 0.125,
+        "nb_corrected_t": -1.6508764927305206,
+        "nb_corrected_p": 0.17410835965030924,
+        "cohens_d": -1.1154010415875184,
+        "effect_size": "large",
+        "significant": false,
+        "mean_a": 0.8026651651651651,
+        "mean_b": 0.8920545545545547,
+        "holm_adjusted_p": 0.2739247143939047,
+        "holm_significant": false
+      },
+      {
+        "comparison": "VQC vs RBF-SVM",
+        "model_a": "quantum_vqc",
+        "model_b": "classical_svm",
+        "t_statistic": -0.18835046490472052,
+        "p_value": 0.8597715673913214,
+        "wilcoxon_statistic": 5.0,
+        "wilcoxon_p": 1.0,
+        "nb_corrected_t": -0.125566976603147,
+        "nb_corrected_p": 0.906132839894771,
+        "cohens_d": -0.09986003313409272,
+        "effect_size": "negligible",
+        "significant": false,
+        "mean_a": 0.8026651651651651,
+        "mean_b": 0.812062062062062,
+        "holm_adjusted_p": 1.0,
+        "holm_significant": false
+      },
+      {
+        "comparison": "VQC vs LR-L1",
+        "model_a": "quantum_vqc",
+        "model_b": "classical_logreg",
+        "t_statistic": -0.6188988907343689,
+        "p_value": 0.5694887996994665,
+        "wilcoxon_statistic": 5.0,
+        "wilcoxon_p": 0.625,
+        "nb_corrected_t": -0.41259926048957923,
+        "nb_corrected_p": 0.701056519571424,
+        "cohens_d": -0.31489490030385836,
+        "effect_size": "small",
+        "significant": false,
+        "mean_a": 0.8026651651651651,
+        "mean_b": 0.8321821821821821,
+        "holm_adjusted_p": 1.0,
+        "holm_significant": false
+      },
+      {
+        "comparison": "Q-Kernel vs RBF-SVM (same data)",
+        "model_a": "quantum_kernel",
+        "model_b": "classical_svm",
+        "t_statistic": -4.687881540820818,
+        "p_value": 0.009392514883244704,
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_p": 0.0625,
+        "nb_corrected_t": -3.1252543605472125,
+        "nb_corrected_p": 0.03534677422230925,
+        "cohens_d": -1.7913857375886222,
+        "effect_size": "large",
+        "significant": true,
+        "mean_a": 0.5700200200200201,
+        "mean_b": 0.812062062062062,
+        "holm_adjusted_p": 0.06574760418271293,
+        "holm_significant": false
+      },
+      {
+        "comparison": "Q-Kernel vs Tuned-XGBoost",
+        "model_a": "quantum_kernel",
+        "model_b": "classical_xgb",
+        "t_statistic": -4.879845406344227,
+        "p_value": 0.008161519519211787,
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_p": 0.0625,
+        "nb_corrected_t": -3.253230270896151,
+        "nb_corrected_p": 0.031280107785333744,
+        "cohens_d": -2.5600617576928117,
+        "effect_size": "large",
+        "significant": true,
+        "mean_a": 0.5700200200200201,
+        "mean_b": 0.8920545545545547,
+        "holm_adjusted_p": 0.0652921561536943,
+        "holm_significant": false
+      },
+      {
+        "comparison": "Q-Kernel vs LR-L1",
+        "model_a": "quantum_kernel",
+        "model_b": "classical_logreg",
+        "t_statistic": -4.577685713397734,
+        "p_value": 0.010201289250239652,
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_p": 0.0625,
+        "nb_corrected_t": -3.051790475598489,
+        "nb_corrected_p": 0.037961720761765516,
+        "cohens_d": -1.9439470246014694,
+        "effect_size": "large",
+        "significant": true,
+        "mean_a": 0.5700200200200201,
+        "mean_b": 0.8321821821821821,
+        "holm_adjusted_p": 0.06574760418271293,
+        "holm_significant": false
+      },
+      {
+        "comparison": "VQC vs Q-Kernel",
+        "model_a": "quantum_vqc",
+        "model_b": "quantum_kernel",
+        "t_statistic": 3.1970846456401514,
+        "p_value": 0.03299239873530335,
+        "wilcoxon_statistic": 1.0,
+        "wilcoxon_p": 0.125,
+        "nb_corrected_t": 2.131389763760101,
+        "nb_corrected_p": 0.1000514069286571,
+        "cohens_d": 2.1765753694717866,
+        "effect_size": "large",
+        "significant": true,
+        "mean_a": 0.8026651651651651,
+        "mean_b": 0.5700200200200201,
+        "holm_adjusted_p": 0.16496199367651676,
+        "holm_significant": false
+      }
+    ],
+    "mcnemar_tests": [
+      {
+        "comparison": "VQC vs Matched-MLP",
+        "p_value": 0.453125,
+        "significant": false
+      },
+      {
+        "comparison": "VQC vs Tuned-XGBoost",
+        "p_value": 0.34375,
+        "significant": false
+      },
+      {
+        "comparison": "Q-Kernel vs RBF-SVM",
+        "p_value": 1.0,
+        "significant": false
+      }
+    ]
+  }
+}

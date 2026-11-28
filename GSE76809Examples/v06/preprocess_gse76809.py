@@ -77,11 +77,25 @@ def apply_smote_to_fold(X_train, y_train, random_state=2026):
 
 
 def build_fold_features(X_train_raw, y_train, X_val_raw, n_features=16,
-                        pca_components=6, random_state=2026):
+                        pca_components=6, random_state=2026,
+                        descending=False, pca_range=np.pi, clip_pca=False):
     """Fit ANOVA selection + StandardScaler + PCA on the fold's training rows ONLY.
 
     Refitting these inside every CV fold prevents validation rows from
     influencing which features and PCA components are chosen.
+
+    The last three arguments were added for the corrected protocol of v10
+    (November 2026). Their defaults reproduce the code that produced the
+    results of v06-v09:
+
+    descending : keep the selected probes strongest first. The default keeps
+        np.argsort's ascending order, so the fixed encodings of v09, which read
+        the first 4 or 8 columns, get the weakest probes (defect D4).
+    pca_range  : the PCA coordinates are scaled to [0, pca_range]. With the
+        default pi, the product of two coordinates in the kernel's ZZ terms
+        reaches pi**2 and wraps around the phase circle (defect D5); v10 uses
+        sqrt(2*pi), so that the product stays below 2*pi.
+    clip_pca   : clip evaluation coordinates to that interval.
     """
     # Defensive leakage check: every transformer below must be fit on
     # X_train_raw alone. Asserting the input shapes here makes accidental
@@ -95,7 +109,10 @@ def build_fold_features(X_train_raw, y_train, X_val_raw, n_features=16,
 
     f_scores, _ = f_classif(X_train_raw, y_train)
     f_scores = np.nan_to_num(f_scores, nan=0.0)
-    top_idx = np.argsort(f_scores)[-n_features:]
+    if descending:
+        top_idx = np.argsort(f_scores)[::-1][:n_features]
+    else:
+        top_idx = np.argsort(f_scores)[-n_features:]
 
     X_tr_sel = X_train_raw[:, top_idx]
     X_va_sel = X_val_raw[:, top_idx]
@@ -107,7 +124,7 @@ def build_fold_features(X_train_raw, y_train, X_val_raw, n_features=16,
     pca = PCA(n_components=pca_components, random_state=random_state)
     X_tr_pca = pca.fit_transform(X_tr)
     X_va_pca = pca.transform(X_va)
-    pca_scaler = MinMaxScaler(feature_range=(0, np.pi))
+    pca_scaler = MinMaxScaler(feature_range=(0, pca_range), clip=clip_pca)
     X_tr_pca = pca_scaler.fit_transform(X_tr_pca)
     X_va_pca = pca_scaler.transform(X_va_pca)
 

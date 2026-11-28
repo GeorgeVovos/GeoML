@@ -1,0 +1,5 @@
+v09_data_reuploading: python -u compare_encodings.py --encodings data_reuploading --out-dir c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\seeded_20261117\part_data_reuploading   (started 02:22:55)
+v09_angle: python -u compare_encodings.py --encodings angle --out-dir c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\seeded_20261117\part_angle   (started 02:22:56)
+v09_dense_angle: python -u compare_encodings.py --encodings dense_angle --out-dir c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\seeded_20261117\part_dense_angle   (started 02:22:56)
+v09_amplitude: python -u compare_encodings.py --encodings amplitude --out-dir c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\seeded_20261117\part_amplitude   (started 02:22:56)
+v09_iqp: python -u compare_encodings.py --encodings iqp --out-dir c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\seeded_20261117\part_iqp   (started 02:22:57)

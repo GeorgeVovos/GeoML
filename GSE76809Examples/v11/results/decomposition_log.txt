@@ -1,0 +1,4 @@
+thesis_266 per_sample {'classical_xgb': 0.914, 'classical_svm': 0.837, 'classical_logreg': 0.841, 'classical_mlp': 0.861}
+thesis_266 per_patient {'classical_xgb': 0.86, 'classical_svm': 0.819, 'classical_logreg': 0.829, 'classical_mlp': 0.821}
+v11_280 per_sample {'classical_xgb': 0.849, 'classical_svm': 0.832, 'classical_logreg': 0.81, 'classical_mlp': 0.855}
+v11_280 per_patient {'classical_xgb': 0.791, 'classical_svm': 0.801, 'classical_logreg': 0.767, 'classical_mlp': 0.805}

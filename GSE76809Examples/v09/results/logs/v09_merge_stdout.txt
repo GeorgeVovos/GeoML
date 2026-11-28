@@ -1,0 +1,73 @@
+Loading GSE76809 dataset...
+Label distribution (all): {1: 458, 0: 76, -1: 43}
+Platform GPL6480: 266 labeled samples
+Samples with expression data: 266
+Genes after NaN removal: 9043
+Genes after variance filter (top 50%): 4521
+
+Holdout split: Train=212, Test=54
+  Train: SSc=182, Healthy=30
+  Test:  SSc=46, Healthy=8
+Selecting top 16 features by ANOVA F-test...
+PCA (6 comps) explained variance: 0.9136
+NO SMOTE applied — will be applied per-fold during training
+Train: 212 (SSc=182, Healthy=30)
+Test: 54 (SSc=46, Healthy=8)
+
+Generating 5-fold CV splits (per-fold feature engineering)...
+  Fold 1: train=169 (SSc=145, H=24), val=43
+  Fold 2: train=169 (SSc=145, H=24), val=43
+  Fold 3: train=170 (SSc=146, H=24), val=42
+  Fold 4: train=170 (SSc=146, H=24), val=42
+  Fold 5: train=170 (SSc=146, H=24), val=42
+Resuming from checkpoint: c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\seeded_20261117\v09_encoding_ablation_partial.json
+
+--- Fold 1/5 ---
+  [resume] Skipping angle fold 1
+  [resume] Skipping dense_angle fold 1
+  [resume] Skipping amplitude fold 1
+  [resume] Skipping iqp fold 1
+  [resume] Skipping data_reuploading fold 1
+
+--- Fold 2/5 ---
+  [resume] Skipping angle fold 2
+  [resume] Skipping dense_angle fold 2
+  [resume] Skipping amplitude fold 2
+  [resume] Skipping iqp fold 2
+  [resume] Skipping data_reuploading fold 2
+
+--- Fold 3/5 ---
+  [resume] Skipping angle fold 3
+  [resume] Skipping dense_angle fold 3
+  [resume] Skipping amplitude fold 3
+  [resume] Skipping iqp fold 3
+  [resume] Skipping data_reuploading fold 3
+
+--- Fold 4/5 ---
+  [resume] Skipping angle fold 4
+  [resume] Skipping dense_angle fold 4
+  [resume] Skipping amplitude fold 4
+  [resume] Skipping iqp fold 4
+  [resume] Skipping data_reuploading fold 4
+
+--- Fold 5/5 ---
+  [resume] Skipping angle fold 5
+  [resume] Skipping dense_angle fold 5
+  [resume] Skipping amplitude fold 5
+  [resume] Skipping iqp fold 5
+  [resume] Skipping data_reuploading fold 5
+
+Per-encoding 5-fold AUC:
+  data_reuploading      mean=0.8027  +/- 0.0402
+  iqp                   mean=0.7871  +/- 0.0900
+  dense_angle           mean=0.7594  +/- 0.1548
+  angle                 mean=0.7557  +/- 0.0847
+  amplitude             mean=0.5141  +/- 0.0792
+
+Paired tests vs data_reuploading (Holm-adjusted):
+  angle                d=-0.63 p_adj=1.0000
+  dense_angle          d=-0.34 p_adj=1.0000
+  amplitude            d=-4.11 p_adj=0.0416 ***
+  iqp                  d=-0.20 p_adj=1.0000
+
+Saved c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\seeded_20261117\v09_encoding_ablation.json (runtime 0.2 min)

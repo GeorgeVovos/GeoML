@@ -1,0 +1,188 @@
+
+########################################################################
+# DATASET: GSE76809
+########################################################################
+[v07] Loading GSE76809...
+  label distribution: {1: 458, 0: 76, -1: 43}
+  filtered to platform GPL6480: 280 samples
+  usable samples: 266, genes after NaN drop: 9043
+  after top-50% variance: 4521 genes
+    fold 1: train=169 (pos=145, neg=24), val=43
+    fold 2: train=169 (pos=145, neg=24), val=43
+    fold 3: train=170 (pos=146, neg=24), val=42
+    fold 4: train=170 (pos=146, neg=24), val=42
+    fold 5: train=170 (pos=146, neg=24), val=42
+
+  -- fold 1/5 --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.0011, Val AUC: 0.6892 (best: 0.7838)
+    Epoch 30/80 — Loss: 0.0003, Val AUC: 0.6892 (best: 0.7838)
+    Epoch 45/80 — Loss: 0.0001, Val AUC: 0.6802 (best: 0.7838)
+    Early stopping at epoch 48
+    → AUC: 0.6802, Acc: 0.8837, F1: 0.9351
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.0678, Val AUC: 0.8153 (best: 0.8198)
+    Epoch 30/80 — Loss: 0.0243, Val AUC: 0.7207 (best: 0.8198)
+    Epoch 45/80 — Loss: 0.0114, Val AUC: 0.7387 (best: 0.8198)
+    Early stopping at epoch 54
+    → AUC: 0.7117, Acc: 0.8837, F1: 0.9351
+    XGBoost best: depth=3, n_est=50, lr=0.1, mcw=1
+    → AUC: 0.8378, Acc: 0.9302, F1: 0.9600
+    RBF SVM best params: C=0.1, gamma=0.1
+    → AUC: 0.7297, Acc: 0.7209, F1: 0.8235
+    LR-L1 best C=0.1 → AUC: 0.7748, Acc: 0.7209, F1: 0.8235
+    Computing quantum kernel (169×169 train)...
+      Kernel computation: 3380/28561 (11.8%)
+      Kernel computation: 6760/28561 (23.7%)
+      Kernel computation: 10140/28561 (35.5%)
+      Kernel computation: 13520/28561 (47.3%)
+      Kernel computation: 16900/28561 (59.2%)
+      Kernel computation: 20280/28561 (71.0%)
+      Kernel computation: 23660/28561 (82.8%)
+      Kernel computation: 27040/28561 (94.7%)
+    Computing test kernel (43×169)...
+      Kernel computation: 3380/7267 (46.5%)
+      Kernel computation: 6760/7267 (93.0%)
+    → AUC: 0.4459, Acc: 0.8140, F1: 0.8974
+
+  -- fold 2/5 --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.0046, Val AUC: 0.9324 (best: 0.9369)
+    Epoch 30/80 — Loss: 0.0005, Val AUC: 0.8694 (best: 0.9369)
+    Epoch 45/80 — Loss: 0.0003, Val AUC: 0.8694 (best: 0.9369)
+    Early stopping at epoch 54
+    → AUC: 0.8739, Acc: 0.7907, F1: 0.8732
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.1675, Val AUC: 0.8559 (best: 0.9730)
+    Epoch 30/80 — Loss: 0.0325, Val AUC: 0.8176 (best: 0.9730)
+    Epoch 45/80 — Loss: 0.0354, Val AUC: 0.8018 (best: 0.9730)
+    Early stopping at epoch 48
+    → AUC: 0.7973, Acc: 0.8372, F1: 0.9014
+    XGBoost best: depth=3, n_est=50, lr=0.2, mcw=1
+    → AUC: 0.9685, Acc: 0.9535, F1: 0.9730
+    RBF SVM best params: C=1.0, gamma=1.0
+    → AUC: 0.9324, Acc: 0.9070, F1: 0.9429
+    LR-L1 best C=0.1 → AUC: 0.9324, Acc: 0.6744, F1: 0.7667
+    Computing quantum kernel (169×169 train)...
+      Kernel computation: 3380/28561 (11.8%)
+      Kernel computation: 6760/28561 (23.7%)
+      Kernel computation: 10140/28561 (35.5%)
+      Kernel computation: 13520/28561 (47.3%)
+      Kernel computation: 16900/28561 (59.2%)
+      Kernel computation: 20280/28561 (71.0%)
+      Kernel computation: 23660/28561 (82.8%)
+      Kernel computation: 27040/28561 (94.7%)
+    Computing test kernel (43×169)...
+      Kernel computation: 3380/7267 (46.5%)
+      Kernel computation: 6760/7267 (93.0%)
+    → AUC: 0.6171, Acc: 0.8605, F1: 0.9250
+
+  -- fold 3/5 --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.0051, Val AUC: 0.8519 (best: 0.8843)
+    Epoch 30/80 — Loss: 0.0008, Val AUC: 0.8519 (best: 0.8843)
+    Epoch 45/80 — Loss: 0.0005, Val AUC: 0.8472 (best: 0.8843)
+    Early stopping at epoch 54
+    → AUC: 0.8565, Acc: 0.8095, F1: 0.8857
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.2393, Val AUC: 0.8519 (best: 0.8843)
+    Epoch 30/80 — Loss: 0.1675, Val AUC: 0.8519 (best: 0.8843)
+    Epoch 45/80 — Loss: 0.0965, Val AUC: 0.8611 (best: 0.8843)
+    Early stopping at epoch 48
+    → AUC: 0.8796, Acc: 0.8571, F1: 0.9118
+    XGBoost best: depth=2, n_est=50, lr=0.1, mcw=1
+    → AUC: 0.9167, Acc: 0.9048, F1: 0.9429
+    RBF SVM best params: C=0.1, gamma=0.1
+    → AUC: 0.8889, Acc: 0.7619, F1: 0.8438
+    LR-L1 best C=0.1 → AUC: 0.8981, Acc: 0.6667, F1: 0.7667
+    Computing quantum kernel (170×170 train)...
+      Kernel computation: 3400/28900 (11.8%)
+      Kernel computation: 6800/28900 (23.5%)
+      Kernel computation: 10200/28900 (35.3%)
+      Kernel computation: 13600/28900 (47.1%)
+      Kernel computation: 17000/28900 (58.8%)
+      Kernel computation: 20400/28900 (70.6%)
+      Kernel computation: 23800/28900 (82.4%)
+      Kernel computation: 27200/28900 (94.1%)
+    Computing test kernel (42×170)...
+      Kernel computation: 3400/7140 (47.6%)
+      Kernel computation: 6800/7140 (95.2%)
+    → AUC: 0.8009, Acc: 0.8571, F1: 0.9231
+
+  -- fold 4/5 --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.0020, Val AUC: 0.9074 (best: 0.9167)
+    Epoch 30/80 — Loss: 0.0005, Val AUC: 0.9167 (best: 0.9167)
+    Epoch 45/80 — Loss: 0.0002, Val AUC: 0.9167 (best: 0.9167)
+    Early stopping at epoch 51
+    → AUC: 0.9074, Acc: 0.8571, F1: 0.9143
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.1918, Val AUC: 0.9259 (best: 0.9491)
+    Epoch 30/80 — Loss: 0.0971, Val AUC: 0.9583 (best: 0.9583)
+    Epoch 45/80 — Loss: 0.0433, Val AUC: 0.9167 (best: 0.9583)
+    Epoch 60/80 — Loss: 0.0283, Val AUC: 0.9213 (best: 0.9583)
+    Epoch 75/80 — Loss: 0.0262, Val AUC: 0.9259 (best: 0.9583)
+    Early stopping at epoch 75
+    → AUC: 0.9259, Acc: 0.8571, F1: 0.9167
+    XGBoost best: depth=2, n_est=150, lr=0.1, mcw=1
+    → AUC: 0.9815, Acc: 0.9286, F1: 0.9577
+    RBF SVM best params: C=1.0, gamma=scale
+    → AUC: 0.8750, Acc: 0.8095, F1: 0.8824
+    LR-L1 best C=1.0 → AUC: 0.9167, Acc: 0.8810, F1: 0.9275
+    Computing quantum kernel (170×170 train)...
+      Kernel computation: 3400/28900 (11.8%)
+      Kernel computation: 6800/28900 (23.5%)
+      Kernel computation: 10200/28900 (35.3%)
+      Kernel computation: 13600/28900 (47.1%)
+      Kernel computation: 17000/28900 (58.8%)
+      Kernel computation: 20400/28900 (70.6%)
+      Kernel computation: 23800/28900 (82.4%)
+      Kernel computation: 27200/28900 (94.1%)
+    Computing test kernel (42×170)...
+      Kernel computation: 3400/7140 (47.6%)
+      Kernel computation: 6800/7140 (95.2%)
+    → AUC: 0.5093, Acc: 0.8333, F1: 0.9091
+
+  -- fold 5/5 --
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.0019, Val AUC: 0.6944 (best: 0.8241)
+    Epoch 30/80 — Loss: 0.0004, Val AUC: 0.6667 (best: 0.8241)
+    Epoch 45/80 — Loss: 0.0002, Val AUC: 0.6551 (best: 0.8241)
+    Early stopping at epoch 48
+    → AUC: 0.6481, Acc: 0.8333, F1: 0.9041
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.0898, Val AUC: 0.7315 (best: 0.7454)
+    Epoch 30/80 — Loss: 0.0342, Val AUC: 0.6875 (best: 0.7454)
+    Epoch 45/80 — Loss: 0.0421, Val AUC: 0.6991 (best: 0.7454)
+    Early stopping at epoch 51
+    → AUC: 0.7060, Acc: 0.7857, F1: 0.8732
+    XGBoost best: depth=3, n_est=50, lr=0.2, mcw=1
+    → AUC: 0.7431, Acc: 0.7619, F1: 0.8571
+    RBF SVM best params: C=1.0, gamma=0.1
+    → AUC: 0.6343, Acc: 0.5952, F1: 0.7213
+    LR-L1 best C=0.1 → AUC: 0.6389, Acc: 0.5714, F1: 0.7000
+    Computing quantum kernel (170×170 train)...
+      Kernel computation: 3400/28900 (11.8%)
+      Kernel computation: 6800/28900 (23.5%)
+      Kernel computation: 10200/28900 (35.3%)
+      Kernel computation: 13600/28900 (47.1%)
+      Kernel computation: 17000/28900 (58.8%)
+      Kernel computation: 20400/28900 (70.6%)
+      Kernel computation: 23800/28900 (82.4%)
+      Kernel computation: 27200/28900 (94.1%)
+    Computing test kernel (42×170)...
+      Kernel computation: 3400/7140 (47.6%)
+      Kernel computation: 6800/7140 (95.2%)
+    → AUC: 0.4769, Acc: 0.8095, F1: 0.8947
+
+  -- GSE76809 CV summary --
+    classical_xgb          mean AUC 0.8895 (+/- 0.0889)
+    classical_logreg       mean AUC 0.8322 (+/- 0.1115)
+    classical_svm          mean AUC 0.8121 (+/- 0.1120)
+    classical_mlp          mean AUC 0.8041 (+/- 0.0880)
+    quantum_vqc            mean AUC 0.7932 (+/- 0.1071)
+    quantum_kernel         mean AUC 0.5700 (+/- 0.1291)
+
+Total runtime: 137.4 minutes
+
+Results saved to: C:\dev\UTH\GeoMLMaster\GSE76809Examples\v07\results\v07_cross_dataset_results.json

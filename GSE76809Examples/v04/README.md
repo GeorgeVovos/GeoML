@@ -1,5 +1,17 @@
 # v04: Demonstrating Quantum Advantage in SSc Classification
 
+> **Status (28 November 2026).** Exploration version, kept as it was run;
+> the dissertation does not use it. Its headline did not last. v05 changes
+> the ranking with another pipeline (the network then leads), and
+> "significantly outperforms XGBoost" rests on an uncorrected paired t-test
+> over five folds, a test that the dissertation shows to overstate
+> significance (Section 6.4.2). The version also shares the defects found
+> later: early stopping picks the epoch on the data that is then scored, the
+> label rules miss 14 healthy controls (all 12 from blood and 2 from skin),
+> and the split is per sample although most patients contribute several
+> samples. The corrected experiment is [v11](../v11/README.md); the
+> [main README](../../README.md) describes every version.
+
 ## What This Version Does
 
 This version is specifically designed to **show scenarios where quantum machine learning outperforms classical approaches**. It improves on v03 by:

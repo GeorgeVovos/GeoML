@@ -1,5 +1,16 @@
 # GSE76809 v06 — Fair Quantum vs Classical Comparison
 
+> **Status (28 November 2026).** This is the reference pipeline of the
+> "original protocol". The dissertation quotes its seeded run for comparison
+> only and reports [v11](../v11/README.md), which corrects defects of this
+> version that were found later: 14 healthy controls missed by the label
+> rules, splits per sample, early stopping on the scored data, a checkpoint
+> restore that restored nothing, and the scaling and tuning of the quantum
+> kernel (the table in the v11 README). The sections "Actual Results" and
+> "What This Means" describe the earlier, unseeded run; where the seeded run
+> in `results/` differs, a note says so. The [main README](../../README.md)
+> describes every version.
+
 ## Purpose
 
 v06 addresses the methodological flaws of v04 (SMOTE leakage) and v05 (undertuned baselines) to provide a **scientifically rigorous** comparison between quantum and classical machine learning on gene expression data.
@@ -63,7 +74,7 @@ Architecture: `16 → 48 → 16 → 1` with GELU + Dropout(0.2).
 - Training epochs (80)
 - Early stopping (patience=15)
 - Per-fold SMOTE
-- Class-weighted loss
+- Loss: plain binary cross-entropy (the class weights were removed; see *Methodology fixes*)
 
 If VQC outperforms this, the quantum circuit's **structure** (entanglement, interference) is providing benefit beyond what parameters alone give.
 
@@ -78,6 +89,10 @@ RBF kernel: `k(x,y) = exp(-γ||x-y||²)` on same 6-dim PCA data as quantum kerne
 Grid-searched over `{max_depth: [2,3,4], n_estimators: [50,100,150], learning_rate: [0.05,0.1,0.2], min_child_weight: [1,3,5]}` via inner 3-fold CV.
 
 Uses `scale_pos_weight` for class imbalance. This gives XGBoost its best chance — no more arbitrary fixed hyperparameters.
+
+#### 6. L1 logistic regression (added later)
+
+`model_classical_logreg.py` wraps `shared/model_classical_logreg.py`: an L1-regularised logistic regression on the 16 selected features, with `C` chosen from `{0.01, 0.1, 1, 10}` by inner CV. It is a simple linear baseline. It is in the seeded run in `results/`, and not in the tables of the earlier run below.
 
 ## Evaluation Methodology
 
@@ -104,6 +119,9 @@ The quantum advantage hypothesis: quantum models should maintain AUC at small da
 | **Paired t-test** | Mean AUC difference across 5 folds | Standard approach |
 | **Cohen's d** | Practical significance (effect size) | Not inflated by n |
 | **McNemar's test** | Per-sample prediction agreement | Uses all 54 test samples, not just 5 fold means |
+| **Corrected resampled t-test** (added later) | The same difference, with the variance corrected for the overlap of the training sets | Does not count the 5 folds as independent |
+| **Wilcoxon signed-rank** (added later) | Paired difference without a normality assumption | Cannot go below p = 0.0625 with 5 folds |
+| **Holm correction** (added later) | Family-wise error over the comparisons | Controls multiplicity |
 
 ## Running
 
@@ -128,6 +146,15 @@ Results saved to `v06/results/v06_comparison_results.json`.
 ---
 
 ## Actual Results (from `results/v06_comparison_results.json`)
+
+> **Updated 17 November 2026.** The numbers in this section are those of the
+> earlier, unseeded run, whose file is now `results/old/v06_comparison_results.json`.
+> `results/` holds the seeded run of 17 November 2026, which the dissertation
+> quotes as "the original protocol" (cross-validation mean AUC: XGBoost
+> 0.8921, logistic regression 0.8322, SVM 0.8121, VQC 0.8027, MLP 0.7979,
+> quantum kernel 0.5700). The note under *What This Means* lists what else
+> changes in the seeded run.
+> See [results/README.md](results/README.md).
 
 Results below are from the corrected pipeline (per-fold SMOTE, per-fold and
 per-subsample feature engineering, holdout VQC/MLP with `use_smote=False`,
@@ -179,6 +206,15 @@ holds AUC 0.683 while XGBoost collapses to 0.500 (no signal) and the RBF SVM
 collapses to 0.310 (worse than random). Even the parameter-matched MLP starts
 below VQC at 10 % and only overtakes it at 75 %. This is consistent with the
 "quantum models degrade gracefully in low-data" hypothesis.
+
+> **Note (18 November 2026).** The SVM values below 0.5 on the learning
+> curve (0.310 at 10 %, and one repetition each at 20–50 %) are an artefact
+> of `predict_proba`: the Platt calibration, fitted by an internal 5-fold CV
+> on 21 samples with 2–3 controls, inverts the scores. Scored by
+> `decision_function`, the same models give 0.690, 0.731, 0.691 and 0.744 at
+> 10–50 %. The cross-validation and holdout values are not affected (both
+> scores give the same AUC there). These SVM values are identical in the
+> earlier and the seeded run.
 
 ### Statistical Tests (paired t-test on 5 CV fold AUCs)
 
@@ -244,6 +280,10 @@ distributions and made the holdout VQC/MLP comparison genuinely apples-to-apples
 
 ## v04 vs v05 vs v06 Side-by-Side (post-fix, CV mean AUC ± std)
 
+> The v06 column is the earlier, unseeded run (`results/old/`). In the seeded
+> run of 17 November 2026 the v06 values are VQC 0.803, quantum kernel 0.570,
+> MLP 0.798, XGBoost 0.892 and RBF SVM 0.812 (ranking XGB > SVM > VQC > MLP > Kernel).
+
 | Model             | v04 (64 MI feats, 6-qubit, SMOTE) | v05 (16 ANOVA, 4-qubit, no SMOTE) | v06 (16 ANOVA, 4-qubit, per-fold SMOTE) |
 |---                |---                                |---                                |---                                       |
 | Quantum VQC       | **0.983** ± 0.014                 | 0.832 ± 0.081                     | 0.822 ± 0.069                            |
@@ -258,6 +298,24 @@ Within-version best:
 - **v06 (post-fix)**: XGB > VQC > SVM ≈ MLP > Kernel
 
 ### What This Means
+
+> **Note (28 November 2026): what the seeded run in `results/` changes.**
+> The bullets below are those of the earlier run. In the seeded run:
+>
+> - the VQC (0.803) is above the MLP (0.798) and below the RBF SVM (0.812); its
+>   spread over the folds is still the smallest;
+> - at 10 % of the training data the L1 logistic regression (0.751) is above
+>   the VQC (0.690), and the MLP is ahead of the VQC from 20 % on, except at
+>   30 %. The SVM's 0.310 is the calibration artefact of the note of 18
+>   November, and v08 found no small-data advantage, so "VQC wins decisively
+>   at small data" does not hold;
+> - by the corrected resampled t-test the quantum kernel is below the RBF SVM,
+>   XGBoost and the logistic regression at p = 0.035, 0.031 and 0.038. After
+>   the Holm correction, which the file applies to the uncorrected p-values of
+>   its eight comparisons, none is significant (smallest adjusted p = 0.065);
+> - McNemar's p-values are 0.453, 0.344 and 1.000; the VQC takes 1,071 s on the
+>   holdout against 1.4 s for the MLP (about 770 times), and the two stage
+>   runs took 629 minutes together.
 
 - **VQC has the lowest CV variance** of any model in v06 (std 0.069), beating
   both the parameter-matched MLP (0.093) and tuned XGBoost (0.101). The
@@ -279,6 +337,13 @@ Within-version best:
 
 ## Theoretical Justification
 
+> **Note (28 November 2026).** This section is the motivation written before
+> the experiments, not a result. The numbers of frequency components in the
+> second paragraph are not derived anywhere, and the dissertation reads the
+> classifier the other way: 95.7 % of its parameters are classical, and
+> neither the encoding nor the entangling gates has a detectable effect
+> (Sections 5.3.4, 6.5.3 and 7.1.2).
+
 ### Why Data Reuploading?
 
 Classical neural networks achieve universality through depth and width. Quantum circuits achieve universality through **data reuploading** — by encoding data multiple times with different projections, the circuit generates a Fourier series in the input features with exponentially many terms (due to tensor product structure of qubits).
@@ -289,7 +354,7 @@ A 4-qubit, 8-layer reuploading circuit can express functions with up to 2⁴ × 
 
 ZZ gates encode `exp(i · x_i · x_j)` — the PRODUCT of two features mapped into a quantum phase. In genomics, gene-gene interactions (epistasis) are multiplicative: gene A's effect depends on gene B's expression level. The quantum feature map naturally encodes this multiplicative structure in its very fabric.
 
-A classical RBF kernel computes `exp(-γ||x-y||²)` — a DISTANCE metric that treats features independently (no cross-terms in the exponent). The quantum kernel's ZZ gates explicitly capture pairwise interactions that RBF kernels cannot.
+A classical RBF kernel computes `exp(-γ||x-y||²)`. Its exponent has no cross-terms, but its feature space contains products of features of every order, so it does represent pairwise interactions; the ZZ gates put them into the feature map explicitly. Whether that helps is an empirical question, and here it did not: the quantum kernel scored below the RBF SVM in the cross-validation of every run from v06 to v14.
 
 ## File Structure
 
@@ -301,6 +366,7 @@ v06/
 ├── model_classical_mlp.py  — Parameter-matched MLP (~1,600 params)
 ├── model_classical_svm.py  — Classical RBF SVM (GridSearchCV)
 ├── model_classical_xgb.py  — Tuned XGBoost (GridSearchCV)
+├── model_classical_logreg.py — L1 logistic regression (wrapper around shared/)
 ├── compare_models.py       — Full pipeline: CV + holdout + learning curves + stats
 ├── README.md               — This file
 └── results/                — Output JSON with all metrics

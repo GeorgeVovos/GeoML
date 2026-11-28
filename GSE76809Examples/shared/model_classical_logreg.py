@@ -15,16 +15,20 @@ from __future__ import annotations
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import GridSearchCV
+from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
 from sklearn.metrics import roc_auc_score, accuracy_score, f1_score
 
 
 def train_classical_logreg(fold_data, random_state: int = 2026,
-							penalty: str = "l1", Cs=None):
+							penalty: str = "l1", Cs=None, groups=None):
 	"""Train L1-regularised logistic regression on a fold.
 
 	No SMOTE — uses class_weight='balanced' which is the standard, well-
 	behaved imbalance fix for linear models. Inner 3-fold CV picks ``C``.
+
+	``groups`` (added for v10): patient of each training row; when given, the
+	inner tuning folds are split by patient. The default reproduces the
+	earlier code.
 	"""
 	X_train = fold_data["X_train"]
 	X_val = fold_data["X_val"]
@@ -46,8 +50,11 @@ def train_classical_logreg(fold_data, random_state: int = 2026,
 	# otherwise just use C=1.0 to avoid spurious failures.
 	minority = int(min(np.bincount(y_train.astype(int))))
 	if minority >= 3:
-		grid = GridSearchCV(base, {"C": Cs}, cv=3, scoring="roc_auc", n_jobs=-1)
-		grid.fit(X_train, y_train)
+		inner_cv = (3 if groups is None
+					else StratifiedGroupKFold(n_splits=3, shuffle=True,
+											  random_state=random_state))
+		grid = GridSearchCV(base, {"C": Cs}, cv=inner_cv, scoring="roc_auc", n_jobs=-1)
+		grid.fit(X_train, y_train, groups=groups)
 		clf = grid.best_estimator_
 		best_C = grid.best_params_["C"]
 	else:
@@ -76,4 +83,5 @@ def train_classical_logreg(fold_data, random_state: int = 2026,
 		"predictions": val_probs,
 		"pred_binary": val_preds,
 		"y_true": y_val,
+		"best_params": {"C": best_C},
 	}

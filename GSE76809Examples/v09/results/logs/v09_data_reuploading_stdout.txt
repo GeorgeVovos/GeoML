@@ -1,0 +1,59 @@
+Loading GSE76809 dataset...
+Label distribution (all): {1: 458, 0: 76, -1: 43}
+Platform GPL6480: 266 labeled samples
+Samples with expression data: 266
+Genes after NaN removal: 9043
+Genes after variance filter (top 50%): 4521
+
+Holdout split: Train=212, Test=54
+  Train: SSc=182, Healthy=30
+  Test:  SSc=46, Healthy=8
+Selecting top 16 features by ANOVA F-test...
+PCA (6 comps) explained variance: 0.9136
+NO SMOTE applied — will be applied per-fold during training
+Train: 212 (SSc=182, Healthy=30)
+Test: 54 (SSc=46, Healthy=8)
+
+Generating 5-fold CV splits (per-fold feature engineering)...
+  Fold 1: train=169 (SSc=145, H=24), val=43
+  Fold 2: train=169 (SSc=145, H=24), val=43
+  Fold 3: train=170 (SSc=146, H=24), val=42
+  Fold 4: train=170 (SSc=146, H=24), val=42
+  Fold 5: train=170 (SSc=146, H=24), val=42
+
+--- Fold 1/5 ---
+    [data_reuploading] params=1473
+    [data_reuploading] early stop epoch 51
+    [data_reuploading] [training log] best val AUC 0.8288 at epoch 6; last epoch run 51; init_seed=2026
+    [data_reuploading] -> AUC: 0.7883, Acc: 0.8140, F1: 0.8947
+
+--- Fold 2/5 ---
+    [data_reuploading] params=1473
+    [data_reuploading] early stop epoch 51
+    [data_reuploading] [training log] best val AUC 0.9550 at epoch 6; last epoch run 51; init_seed=3026
+    [data_reuploading] -> AUC: 0.8153, Acc: 0.8140, F1: 0.8857
+
+--- Fold 3/5 ---
+    [data_reuploading] params=1473
+    [data_reuploading] early stop epoch 57
+    [data_reuploading] [training log] best val AUC 0.8333 at epoch 12; last epoch run 57; init_seed=4026
+    [data_reuploading] -> AUC: 0.7662, Acc: 0.8095, F1: 0.8857
+
+--- Fold 4/5 ---
+    [data_reuploading] params=1473
+    [data_reuploading] early stop epoch 48
+    [data_reuploading] [training log] best val AUC 0.9583 at epoch 3; last epoch run 48; init_seed=5026
+    [data_reuploading] -> AUC: 0.8750, Acc: 0.8571, F1: 0.9189
+
+--- Fold 5/5 ---
+    [data_reuploading] params=1473
+    [data_reuploading] early stop epoch 51
+    [data_reuploading] [training log] best val AUC 0.8287 at epoch 6; last epoch run 51; init_seed=6026
+    [data_reuploading] -> AUC: 0.7685, Acc: 0.8095, F1: 0.8857
+
+Per-encoding 5-fold AUC:
+  data_reuploading      mean=0.8027  +/- 0.0402
+
+Paired tests vs data_reuploading (Holm-adjusted):
+
+Saved c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\seeded_20261117\part_data_reuploading\v09_encoding_ablation.json (runtime 112.0 min)

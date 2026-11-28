@@ -32,6 +32,9 @@ from shared.stats_utils import (  # noqa: E402
 	corrected_resampled_ttest, holm_bonferroni,
 )
 from shared.model_classical_logreg import train_classical_logreg  # noqa: E402
+from shared.seed_utils import (  # noqa: E402
+	SEED, seed_everything, fold_init_seed, describe_seeding,
+)
 
 from preprocess import preprocess  # noqa: E402
 
@@ -70,10 +73,13 @@ def run_cv_for_dataset(data, skip_quantum_kernel: bool = False) -> dict:
 
 	for i, fold in enumerate(data["folds"]):
 		print(f"\n  -- fold {i+1}/{len(data['folds'])} --")
+		# Same per-fold seed as v06's cross-validation (shared/seed_utils.py), so
+		# on GSE76809 this run must reproduce v06's per-fold AUCs exactly.
+		init_seed = fold_init_seed(i)
 		results["quantum_vqc"]["aucs"].append(
-			train_quantum_vqc(fold_data=fold)["auc_roc"])
+			train_quantum_vqc(fold_data=fold, init_seed=init_seed)["auc_roc"])
 		results["classical_mlp"]["aucs"].append(
-			train_classical_mlp(fold_data=fold)["auc_roc"])
+			train_classical_mlp(fold_data=fold, init_seed=init_seed)["auc_roc"])
 		results["classical_xgb"]["aucs"].append(
 			train_classical_xgb(fold_data=fold)["auc_roc"])
 		results["classical_svm"]["aucs"].append(
@@ -133,14 +139,18 @@ def main():
 	ap.add_argument("--datasets", nargs="+", default=DEFAULT_DATASETS)
 	ap.add_argument("--skip-quantum-kernel", action="store_true",
 					help="skip the slowest model (~5 min/dataset)")
+	ap.add_argument("--out-dir", default=None,
+					help="folder for the results JSON (default: results/ next to this script)")
 	args = ap.parse_args()
 
 	start = time.time()
+	seed_everything(SEED)
 	all_results = {"metadata": {
 		"version": "v07",
 		"purpose": "cross-dataset replication of v06",
 		"datasets": args.datasets,
 		"seed": 2026,
+		"seeding": describe_seeding(),
 	}, "datasets": {}}
 
 	for gse in args.datasets:
@@ -181,8 +191,8 @@ def main():
 	all_results["metadata"]["total_runtime_minutes"] = elapsed_min
 	print(f"\nTotal runtime: {elapsed_min:.1f} minutes")
 
-	out_dir = _THIS / "results"
-	out_dir.mkdir(exist_ok=True)
+	out_dir = Path(args.out_dir) if args.out_dir else _THIS / "results"
+	out_dir.mkdir(parents=True, exist_ok=True)
 	out_path = out_dir / "v07_cross_dataset_results.json"
 	with open(out_path, "w") as f:
 		json.dump(all_results, f, indent=2, cls=NumpyEncoder)

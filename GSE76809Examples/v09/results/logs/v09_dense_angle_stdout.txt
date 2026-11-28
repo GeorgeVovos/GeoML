@@ -1,0 +1,57 @@
+Loading GSE76809 dataset...
+Label distribution (all): {1: 458, 0: 76, -1: 43}
+Platform GPL6480: 266 labeled samples
+Samples with expression data: 266
+Genes after NaN removal: 9043
+Genes after variance filter (top 50%): 4521
+
+Holdout split: Train=212, Test=54
+  Train: SSc=182, Healthy=30
+  Test:  SSc=46, Healthy=8
+Selecting top 16 features by ANOVA F-test...
+PCA (6 comps) explained variance: 0.9136
+NO SMOTE applied — will be applied per-fold during training
+Train: 212 (SSc=182, Healthy=30)
+Test: 54 (SSc=46, Healthy=8)
+
+Generating 5-fold CV splits (per-fold feature engineering)...
+  Fold 1: train=169 (SSc=145, H=24), val=43
+  Fold 2: train=169 (SSc=145, H=24), val=43
+  Fold 3: train=170 (SSc=146, H=24), val=42
+  Fold 4: train=170 (SSc=146, H=24), val=42
+  Fold 5: train=170 (SSc=146, H=24), val=42
+
+--- Fold 1/5 ---
+    [dense_angle] params=961
+    [dense_angle] early stop epoch 51
+    [dense_angle] [training log] best val AUC 0.8198 at epoch 6; last epoch run 51; init_seed=2028
+    [dense_angle] -> AUC: 0.5856, Acc: 0.8140, F1: 0.8919
+
+--- Fold 2/5 ---
+    [dense_angle] params=961
+    [dense_angle] early stop epoch 57
+    [dense_angle] [training log] best val AUC 0.9730 at epoch 12; last epoch run 57; init_seed=3028
+    [dense_angle] -> AUC: 0.9640, Acc: 0.8837, F1: 0.9296
+
+--- Fold 3/5 ---
+    [dense_angle] params=961
+    [dense_angle] early stop epoch 69
+    [dense_angle] [training log] best val AUC 0.9167 at epoch 24; last epoch run 69; init_seed=4028
+    [dense_angle] -> AUC: 0.9028, Acc: 0.8571, F1: 0.9143
+
+--- Fold 4/5 ---
+    [dense_angle] params=961
+    [dense_angle] early stop epoch 48
+    [dense_angle] [training log] best val AUC 0.8981 at epoch 3; last epoch run 48; init_seed=5028
+    [dense_angle] -> AUC: 0.7500, Acc: 0.8810, F1: 0.9315
+
+--- Fold 5/5 ---
+    [dense_angle] params=961
+    [dense_angle] early stop epoch 51
+    [dense_angle] [training log] best val AUC 0.6296 at epoch 6; last epoch run 51; init_seed=6028
+    [dense_angle] -> AUC: 0.5949, Acc: 0.8095, F1: 0.8857
+
+Per-encoding 5-fold AUC:
+  dense_angle           mean=0.7594  +/- 0.1548
+
+Saved c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\seeded_20261117\part_dense_angle\v09_encoding_ablation.json (runtime 95.9 min)

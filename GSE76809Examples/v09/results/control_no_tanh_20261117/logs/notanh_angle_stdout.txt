@@ -1,0 +1,57 @@
+Loading GSE76809 dataset...
+Label distribution (all): {1: 458, 0: 76, -1: 43}
+Platform GPL6480: 266 labeled samples
+Samples with expression data: 266
+Genes after NaN removal: 9043
+Genes after variance filter (top 50%): 4521
+
+Holdout split: Train=212, Test=54
+  Train: SSc=182, Healthy=30
+  Test:  SSc=46, Healthy=8
+Selecting top 16 features by ANOVA F-test...
+PCA (6 comps) explained variance: 0.9136
+NO SMOTE applied — will be applied per-fold during training
+Train: 212 (SSc=182, Healthy=30)
+Test: 54 (SSc=46, Healthy=8)
+
+Generating 5-fold CV splits (per-fold feature engineering)...
+  Fold 1: train=169 (SSc=145, H=24), val=43
+  Fold 2: train=169 (SSc=145, H=24), val=43
+  Fold 3: train=170 (SSc=146, H=24), val=42
+  Fold 4: train=170 (SSc=146, H=24), val=42
+  Fold 5: train=170 (SSc=146, H=24), val=42
+
+--- Fold 1/5 ---
+    [angle] params=961
+    [angle] early stop epoch 48
+    [angle] [training log] best val AUC 0.6171 at epoch 3; last epoch run 48; init_seed=2027
+    [angle] -> AUC: 0.5360, Acc: 0.6047, F1: 0.7385
+
+--- Fold 2/5 ---
+    [angle] params=961
+    [angle] early stop epoch 66
+    [angle] [training log] best val AUC 0.7117 at epoch 21; last epoch run 66; init_seed=3027
+    [angle] -> AUC: 0.6712, Acc: 0.7442, F1: 0.8451
+
+--- Fold 3/5 ---
+    [angle] params=961
+    [angle] early stop epoch 51
+    [angle] [training log] best val AUC 0.5278 at epoch 6; last epoch run 51; init_seed=4027
+    [angle] -> AUC: 0.3611, Acc: 0.5952, F1: 0.7385
+
+--- Fold 4/5 ---
+    [angle] params=961
+    [angle] early stop epoch 80
+    [angle] [training log] best val AUC 0.5185 at epoch 36; last epoch run 80; init_seed=5027
+    [angle] -> AUC: 0.4954, Acc: 0.7619, F1: 0.8529
+
+--- Fold 5/5 ---
+    [angle] params=961
+    [angle] early stop epoch 54
+    [angle] [training log] best val AUC 0.7361 at epoch 9; last epoch run 54; init_seed=6027
+    [angle] -> AUC: 0.6991, Acc: 0.8095, F1: 0.8889
+
+Per-encoding 5-fold AUC:
+  angle                 mean=0.5526  +/- 0.1231
+
+Saved c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\control_no_tanh_20261117\part_angle\v09_encoding_ablation.json (runtime 53.9 min)

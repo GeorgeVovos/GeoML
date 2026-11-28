@@ -1,0 +1,8 @@
+{
+ "started": "2026-11-18T19:00:21",
+ "workers": 14,
+ "smoke": false,
+ "python": "C:\\Users\\georg\\anaconda3\\envs\\jup\\python.exe",
+ "command": "launch.py --out results --workers 14",
+ "git_head": "1db4065a3a8bfeebefbeca97608383556b50b648"
+}

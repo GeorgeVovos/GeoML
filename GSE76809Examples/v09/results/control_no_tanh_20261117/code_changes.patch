@@ -1,0 +1,63 @@
+diff --git a/GSE76809Examples/v09/compare_encodings.py b/GSE76809Examples/v09/compare_encodings.py
+index 456e5a8..c2ed7ed 100644
+--- a/GSE76809Examples/v09/compare_encodings.py
++++ b/GSE76809Examples/v09/compare_encodings.py
+@@ -78,6 +78,9 @@ def main():
+ 	ap.add_argument("--out-dir", default=None,
+ 					help="folder for the checkpoint and the results JSON "
+ 						 "(default: results/ next to this script)")
++	ap.add_argument("--no-tanh", action="store_true",
++					help="control run: do not bound the angle, dense_angle and iqp "
++						 "inputs with tanh (the code before 9 June 2026)")
+ 	args = ap.parse_args()
+ 	bad = [e for e in args.encodings if e not in ENCODINGS]
+ 	if bad:
+@@ -116,7 +119,8 @@ def main():
+ 			# to some encodings reproduces the full run. The reference encoding
+ 			# is arm 0: the same seed as the VQC of v06 and v07 on this fold.
+ 			init_seed = fold_init_seed(fold_idx, arm=ENCODING_ARMS[enc])
+-			res = train_quantum_vqc(fold_data=fold, encoding=enc, init_seed=init_seed)
++			res = train_quantum_vqc(fold_data=fold, encoding=enc, init_seed=init_seed,
++									bound_inputs=not args.no_tanh)
+ 			cv[enc]["aucs"].append(res["auc_roc"])
+ 			cv[enc]["accs"].append(res["accuracy"])
+ 			cv[enc]["f1s"].append(res["f1_score"])
+@@ -173,6 +177,8 @@ def main():
+ 				"cv_fold_init_seed": "SEED + 1000*fold_idx + arm",
+ 				"arms": {e: ENCODING_ARMS[e] for e in args.encodings},
+ 			},
++			"input_bounding": ("none (control run, --no-tanh)" if args.no_tanh
++							   else "tanh for angle, dense_angle and iqp"),
+ 			"runtime_minutes": elapsed_min,
+ 		},
+ 		"cv": {enc: {
+diff --git a/GSE76809Examples/v09/model_quantum_vqc.py b/GSE76809Examples/v09/model_quantum_vqc.py
+index 70089e9..40d41eb 100644
+--- a/GSE76809Examples/v09/model_quantum_vqc.py
++++ b/GSE76809Examples/v09/model_quantum_vqc.py
+@@ -100,8 +100,14 @@ class EncodingVQC(nn.Module):
+ def train_quantum_vqc(fold_data, encoding: str = "data_reuploading",
+ 					   epochs: int = 80, batch_size: int = 24, lr: float = 0.005,
+ 					   patience: int = 15, use_smote: bool = True,
+-					   random_state: int = 2026, init_seed=None):
+-	"""Same training procedure as v06 — only the encoding changes."""
++					   random_state: int = 2026, init_seed=None,
++					   bound_inputs: bool = True):
++	"""Same training procedure as v06 — only the encoding changes.
++
++	bound_inputs=False switches off the tanh bounding of the angle, dense_angle
++	and iqp inputs. It exists only for the control run that measures the effect
++	of the bounding; every other run uses the default.
++	"""
+ 	X_train = fold_data["X_train"]
+ 	X_val = fold_data["X_val"]
+ 	y_train = fold_data["y_train"]
+@@ -114,7 +120,7 @@ def train_quantum_vqc(fold_data, encoding: str = "data_reuploading",
+ 	if encoding == "amplitude":
+ 		X_train = X_train / (np.linalg.norm(X_train, axis=1, keepdims=True) + 1e-10)
+ 		X_val_use = X_val / (np.linalg.norm(X_val, axis=1, keepdims=True) + 1e-10)
+-	elif encoding in ("angle", "dense_angle", "iqp"):
++	elif encoding in ("angle", "dense_angle", "iqp") and bound_inputs:
+ 		# Bound the StandardScaler z-scores to (-1, 1) before they become
+ 		# rotation angles. Without this, |z| > 1 makes RY(x*pi) wrap past +/-pi
+ 		# around the Bloch circle, confounding the "single-shot encodings

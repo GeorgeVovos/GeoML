@@ -1,0 +1,56 @@
+Loading GSE76809 dataset...
+Label distribution (all): {1: 458, 0: 76, -1: 43}
+Platform GPL6480: 266 labeled samples
+Samples with expression data: 266
+Genes after NaN removal: 9043
+Genes after variance filter (top 50%): 4521
+
+Holdout split: Train=212, Test=54
+  Train: SSc=182, Healthy=30
+  Test:  SSc=46, Healthy=8
+Selecting top 16 features by ANOVA F-test...
+PCA (6 comps) explained variance: 0.9136
+NO SMOTE applied — will be applied per-fold during training
+Train: 212 (SSc=182, Healthy=30)
+Test: 54 (SSc=46, Healthy=8)
+
+Generating 5-fold CV splits (per-fold feature engineering)...
+  Fold 1: train=169 (SSc=145, H=24), val=43
+  Fold 2: train=169 (SSc=145, H=24), val=43
+  Fold 3: train=170 (SSc=146, H=24), val=42
+  Fold 4: train=170 (SSc=146, H=24), val=42
+  Fold 5: train=170 (SSc=146, H=24), val=42
+
+--- Fold 1/5 ---
+    [iqp] params=961
+    [iqp] early stop epoch 60
+    [iqp] [training log] best val AUC 0.6937 at epoch 15; last epoch run 60; init_seed=2030
+    [iqp] -> AUC: 0.6712, Acc: 0.7442, F1: 0.8451
+
+--- Fold 2/5 ---
+    [iqp] params=961
+    [iqp] early stop epoch 51
+    [iqp] [training log] best val AUC 0.9685 at epoch 6; last epoch run 51; init_seed=3030
+    [iqp] -> AUC: 0.6847, Acc: 0.8140, F1: 0.8889
+
+--- Fold 3/5 ---
+    [iqp] params=961
+    [iqp] early stop epoch 48
+    [iqp] [training log] best val AUC 0.6944 at epoch 3; last epoch run 48; init_seed=4030
+    [iqp] -> AUC: 0.5231, Acc: 0.6190, F1: 0.7576
+
+--- Fold 4/5 ---
+    [iqp] params=961
+    [iqp] early stop epoch 60
+    [iqp] [training log] best val AUC 0.6852 at epoch 15; last epoch run 60; init_seed=5030
+    [iqp] -> AUC: 0.6458, Acc: 0.7619, F1: 0.8529
+
+--- Fold 5/5 ---
+    [iqp] params=961
+    [iqp] [training log] best val AUC 0.8056 at epoch 51; last epoch run 80; init_seed=6030
+    [iqp] -> AUC: 0.8056, Acc: 0.8571, F1: 0.9167
+
+Per-encoding 5-fold AUC:
+  iqp                   mean=0.6661  +/- 0.0902
+
+Saved c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\control_no_tanh_20261117\part_iqp\v09_encoding_ablation.json (runtime 57.1 min)

@@ -1,0 +1,732 @@
+diff --git a/GSE76809Examples/shared/model_classical_logreg.py b/GSE76809Examples/shared/model_classical_logreg.py
+index 0a6d98a..0aaaba1 100644
+--- a/GSE76809Examples/shared/model_classical_logreg.py
++++ b/GSE76809Examples/shared/model_classical_logreg.py
+@@ -15,16 +15,20 @@ from __future__ import annotations
+ 
+ import numpy as np
+ from sklearn.linear_model import LogisticRegression
+-from sklearn.model_selection import GridSearchCV
++from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
+ from sklearn.metrics import roc_auc_score, accuracy_score, f1_score
+ 
+ 
+ def train_classical_logreg(fold_data, random_state: int = 2026,
+-							penalty: str = "l1", Cs=None):
++							penalty: str = "l1", Cs=None, groups=None):
+ 	"""Train L1-regularised logistic regression on a fold.
+ 
+ 	No SMOTE â€” uses class_weight='balanced' which is the standard, well-
+ 	behaved imbalance fix for linear models. Inner 3-fold CV picks ``C``.
++
++	``groups`` (added for v10): patient of each training row; when given, the
++	inner tuning folds are split by patient. The default reproduces the
++	earlier code.
+ 	"""
+ 	X_train = fold_data["X_train"]
+ 	X_val = fold_data["X_val"]
+@@ -46,8 +50,11 @@ def train_classical_logreg(fold_data, random_state: int = 2026,
+ 	# otherwise just use C=1.0 to avoid spurious failures.
+ 	minority = int(min(np.bincount(y_train.astype(int))))
+ 	if minority >= 3:
+-		grid = GridSearchCV(base, {"C": Cs}, cv=3, scoring="roc_auc", n_jobs=-1)
+-		grid.fit(X_train, y_train)
++		inner_cv = (3 if groups is None
++					else StratifiedGroupKFold(n_splits=3, shuffle=True,
++											  random_state=random_state))
++		grid = GridSearchCV(base, {"C": Cs}, cv=inner_cv, scoring="roc_auc", n_jobs=-1)
++		grid.fit(X_train, y_train, groups=groups)
+ 		clf = grid.best_estimator_
+ 		best_C = grid.best_params_["C"]
+ 	else:
+@@ -76,4 +83,5 @@ def train_classical_logreg(fold_data, random_state: int = 2026,
+ 		"predictions": val_probs,
+ 		"pred_binary": val_preds,
+ 		"y_true": y_val,
++		"best_params": {"C": best_C},
+ 	}
+diff --git a/GSE76809Examples/v06/model_classical_mlp.py b/GSE76809Examples/v06/model_classical_mlp.py
+index a11e4c0..d0e31b1 100644
+--- a/GSE76809Examples/v06/model_classical_mlp.py
++++ b/GSE76809Examples/v06/model_classical_mlp.py
+@@ -16,6 +16,8 @@ If VQC outperforms this, it suggests quantum structure helps.
+ If this matches VQC, classical is sufficient at same parameter budget.
+ """
+ 
++import copy
++
+ import numpy as np
+ import torch
+ import torch.nn as nn
+@@ -56,7 +58,8 @@ class MatchedMLP(nn.Module):
+ 
+ def train_classical_mlp(fold_data, epochs=80, batch_size=24, lr=0.005,
+                         patience=15, use_smote=True, random_state=2026,
+-                        init_seed=None):
++                        init_seed=None, stop_data=None, restore_best=False,
++                        early_stopping=True):
+     """
+     Train the parameter-matched MLP on a single fold.
+ 
+@@ -71,6 +74,10 @@ def train_classical_mlp(fold_data, epochs=80, batch_size=24, lr=0.005,
+     training are reproducible and independent of what ran before it. It is
+     independent of ``random_state`` (which governs SMOTE). Without it the
+     training uses whatever state the global PyTorch generator is in.
++
++    ``stop_data``, ``restore_best`` and ``early_stopping`` have the same
++    meaning as in ``train_quantum_vqc`` (added for v10; the defaults reproduce
++    the earlier code, including defects D13 and D14).
+     """
+     X_train = fold_data["X_train"]
+     X_val = fold_data["X_val"]
+@@ -86,6 +93,13 @@ def train_classical_mlp(fold_data, epochs=80, batch_size=24, lr=0.005,
+     y_train_t = torch.FloatTensor(y_train)
+     X_val_t = torch.FloatTensor(X_val)
+ 
++    # The set the stopping rule monitors (see train_quantum_vqc).
++    if stop_data is not None:
++        X_stop_t = torch.FloatTensor(stop_data[0])
++        y_stop = np.asarray(stop_data[1])
++    else:
++        X_stop_t, y_stop = X_val_t, y_val
++
+     # Initialize model under a controlled torch seed if requested
+     if init_seed is not None:
+         torch.manual_seed(int(init_seed))
+@@ -137,19 +151,20 @@ def train_classical_mlp(fold_data, epochs=80, batch_size=24, lr=0.005,
+         scheduler.step()
+ 
+         # Validation (same schedule as VQC)
+-        if (epoch + 1) % 3 == 0 or epoch == epochs - 1:
++        if early_stopping and ((epoch + 1) % 3 == 0 or epoch == epochs - 1):
+             model.eval()
+             with torch.no_grad():
+-                val_preds = model(X_val_t).numpy()
++                val_preds = model(X_stop_t).numpy()
+ 
+             try:
+-                val_auc = roc_auc_score(y_val, val_preds)
++                val_auc = roc_auc_score(y_stop, val_preds)
+             except ValueError:
+                 val_auc = 0.5
+ 
+             if val_auc > best_val_auc:
+                 best_val_auc = val_auc
+-                best_state = model.state_dict().copy()
++                best_state = (copy.deepcopy(model.state_dict()) if restore_best
++                              else model.state_dict().copy())
+                 patience_counter = 0
+                 best_epoch = epoch + 1
+             else:
+@@ -198,4 +213,5 @@ def train_classical_mlp(fold_data, epochs=80, batch_size=24, lr=0.005,
+         "best_epoch": best_epoch,
+         "last_epoch": last_epoch,
+         "init_seed": init_seed,
++        "restored_best": bool(restore_best and best_state is not None),
+     }
+diff --git a/GSE76809Examples/v06/model_classical_svm.py b/GSE76809Examples/v06/model_classical_svm.py
+index d7c9616..0f07925 100644
+--- a/GSE76809Examples/v06/model_classical_svm.py
++++ b/GSE76809Examples/v06/model_classical_svm.py
+@@ -15,15 +15,27 @@ structure that classical kernels miss.
+ 
+ import numpy as np
+ from sklearn.svm import SVC
+-from sklearn.model_selection import GridSearchCV
++from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
+ from sklearn.metrics import roc_auc_score, accuracy_score, f1_score
+ 
+ 
+-def train_classical_svm(fold_data, C_values=None):
++def train_classical_svm(fold_data, C_values=None, score="proba", groups=None,
++                        random_state=2026):
+     """
+     Train RBF SVM on the same PCA-projected data as the quantum kernel.
+-    
++
+     Uses grid search on C and gamma for fair tuning.
++
++    ``score`` and ``groups`` were added for the corrected protocol of v10
++    (November 2026); the defaults reproduce the earlier code.
++
++    score  : "proba" ranks by Platt-calibrated probabilities, whose internal
++        five-fold calibration can invert the ranking on small training sets
++        (defect D16); "decision" ranks by the decision function, as the
++        quantum kernel does.
++    groups : patient of each training row. When given, the inner tuning
++        folds are split by patient (StratifiedGroupKFold), so that samples of
++        one patient never sit on both sides of an inner split (defect D17).
+     """
+     X_train_pca = fold_data["X_train_pca"]
+     X_val_pca = fold_data["X_val_pca"]
+@@ -39,27 +51,36 @@ def train_classical_svm(fold_data, C_values=None):
+         'gamma': ['scale', 'auto', 0.1, 1.0],
+     }
+ 
++    if score not in ("proba", "decision"):
++        raise ValueError(f"score must be 'proba' or 'decision', not {score!r}")
++
+     svm_base = SVC(
+         kernel='rbf',
+         class_weight='balanced',
+-        probability=True,
++        probability=(score == "proba"),
+         random_state=2026,
+     )
+ 
+     # Use inner CV for hyperparameter selection
++    inner_cv = (3 if groups is None
++                else StratifiedGroupKFold(n_splits=3, shuffle=True,
++                                          random_state=random_state))
+     grid = GridSearchCV(
+         svm_base, param_grid,
+-        cv=3, scoring='roc_auc',
++        cv=inner_cv, scoring='roc_auc',
+         n_jobs=-1, refit=True
+     )
+-    grid.fit(X_train_pca, y_train)
++    grid.fit(X_train_pca, y_train, groups=groups)
+ 
+     best_svm = grid.best_estimator_
+     print(f"    RBF SVM best params: C={grid.best_params_['C']}, "
+           f"gamma={grid.best_params_['gamma']}")
+ 
+     # Predict on validation
+-    val_probs = best_svm.predict_proba(X_val_pca)[:, 1]
++    if score == "decision":
++        val_probs = best_svm.decision_function(X_val_pca)
++    else:
++        val_probs = best_svm.predict_proba(X_val_pca)[:, 1]
+     val_preds = best_svm.predict(X_val_pca)
+ 
+     try:
+@@ -79,4 +100,5 @@ def train_classical_svm(fold_data, C_values=None):
+         "predictions": val_probs,
+         "pred_binary": val_preds,
+         "y_true": y_val,
++        "best_params": dict(grid.best_params_),
+     }
+diff --git a/GSE76809Examples/v06/model_classical_xgb.py b/GSE76809Examples/v06/model_classical_xgb.py
+index d640552..c9b19d3 100644
+--- a/GSE76809Examples/v06/model_classical_xgb.py
++++ b/GSE76809Examples/v06/model_classical_xgb.py
+@@ -17,16 +17,20 @@ This also fixes the 25%-data catastrophic failure by:
+ 
+ import numpy as np
+ from xgboost import XGBClassifier
+-from sklearn.model_selection import GridSearchCV
++from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
+ from sklearn.metrics import roc_auc_score, accuracy_score, f1_score
+ 
+ 
+-def train_classical_xgb(fold_data, random_state=2026):
++def train_classical_xgb(fold_data, random_state=2026, groups=None):
+     """
+     Train tuned XGBoost on a single fold.
+-    
++
+     No SMOTE â€” XGBoost handles imbalance via scale_pos_weight.
+     Hyperparameters selected via inner 3-fold CV.
++
++    ``groups`` (added for v10): patient of each training row; when given, the
++    inner tuning folds are split by patient. The default reproduces the
++    earlier code.
+     """
+     X_train = fold_data["X_train"]
+     X_val = fold_data["X_val"]
+@@ -65,12 +69,15 @@ def train_classical_xgb(fold_data, random_state=2026):
+     )
+ 
+     # Inner CV for hyperparameter selection
++    inner_cv = (3 if groups is None
++                else StratifiedGroupKFold(n_splits=3, shuffle=True,
++                                          random_state=random_state))
+     grid = GridSearchCV(
+         xgb_base, param_grid,
+-        cv=3, scoring='roc_auc',
++        cv=inner_cv, scoring='roc_auc',
+         n_jobs=-1, refit=True
+     )
+-    grid.fit(X_train, y_train)
++    grid.fit(X_train, y_train, groups=groups)
+ 
+     best_xgb = grid.best_estimator_
+     print(f"    XGBoost best: depth={grid.best_params_['max_depth']}, "
+@@ -99,4 +106,5 @@ def train_classical_xgb(fold_data, random_state=2026):
+         "predictions": val_probs,
+         "pred_binary": val_preds,
+         "y_true": y_val,
++        "best_params": dict(grid.best_params_),
+     }
+diff --git a/GSE76809Examples/v06/model_quantum_kernel.py b/GSE76809Examples/v06/model_quantum_kernel.py
+index e9f4e94..36453d9 100644
+--- a/GSE76809Examples/v06/model_quantum_kernel.py
++++ b/GSE76809Examples/v06/model_quantum_kernel.py
+@@ -18,6 +18,7 @@ encodes the PRODUCT of two features into a quantum phase.
+ import numpy as np
+ import pennylane as qml
+ from sklearn.svm import SVC
++from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
+ from sklearn.metrics import roc_auc_score, accuracy_score, f1_score
+ 
+ 
+@@ -75,20 +76,26 @@ def create_feature_map_circuit():
+     return feature_map_overlap
+ 
+ 
+-def compute_kernel_matrix(X1, X2, circuit):
++def compute_kernel_matrix(X1, X2, circuit, symmetric=False):
+     """
+     Compute the quantum kernel matrix K[i,j] = |âŸ¨Ï†(x1_i)|Ï†(x2_j)âŸ©|Â².
+-    
++
+     The [0...0] probability after U(x1)Â·Uâ€ (x2) gives the overlap.
++
++    symmetric=True (added for v10; requires X1 is X2) evaluates only the
++    upper triangle and the diagonal and mirrors it, since the overlap is
++    symmetric. It saves about 40% of the circuit executions of a fold.
+     """
+     n1, n2 = len(X1), len(X2)
+     K = np.zeros((n1, n2))
+ 
+     total = n1 * n2
+     for i in range(n1):
+-        for j in range(n2):
++        for j in range(i if symmetric else 0, n2):
+             probs = circuit(X1[i], X2[j])
+             K[i, j] = probs[0]  # Probability of |0...0âŸ© state
++            if symmetric:
++                K[j, i] = K[i, j]
+ 
+         if (i + 1) % 20 == 0:
+             print(f"      Kernel computation: {(i+1)*n2}/{total} "
+@@ -97,12 +104,24 @@ def compute_kernel_matrix(X1, X2, circuit):
+     return K
+ 
+ 
+-def train_quantum_kernel(fold_data, C=10.0):
++def train_quantum_kernel(fold_data, C=10.0, tune_C=False, C_values=None,
++                         groups=None, symmetric_fast=False, random_state=2026):
+     """
+     Train quantum kernel SVM on a single fold.
+-    
++
+     Uses PCA-projected data (6 features â†’ 6 qubits).
+     No SMOTE needed â€” SVM with balanced class weights handles imbalance.
++
++    The other arguments were added for the corrected protocol of v10
++    (November 2026); the defaults reproduce the earlier code, in which C is
++    fixed at 10 while the RBF SVM is tuned.
++
++    tune_C         : pick C from ``C_values`` (default 0.1, 1, 10, 100, the
++        RBF SVM's grid) by inner 3-fold CV on the precomputed training kernel,
++        scored by AUC, as the RBF SVM is tuned.
++    groups         : patient of each training row; splits the inner folds by
++        patient.
++    symmetric_fast : evaluate only half of the symmetric training kernel.
+     """
+     X_train_pca = fold_data["X_train_pca"]
+     X_val_pca = fold_data["X_val_pca"]
+@@ -113,10 +132,12 @@ def train_quantum_kernel(fold_data, C=10.0):
+     circuit = create_feature_map_circuit()
+ 
+     # Compute training kernel matrix
+-    K_train = compute_kernel_matrix(X_train_pca, X_train_pca, circuit)
+-    
++    K_train = compute_kernel_matrix(X_train_pca, X_train_pca, circuit,
++                                    symmetric=symmetric_fast)
++
+     # Symmetrize (numerical stability)
+-    K_train = (K_train + K_train.T) / 2
++    if not symmetric_fast:
++        K_train = (K_train + K_train.T) / 2
+ 
+     # Compute test kernel matrix
+     print(f"    Computing test kernel ({len(X_val_pca)}Ã—{len(X_train_pca)})...")
+@@ -134,7 +155,20 @@ def train_quantum_kernel(fold_data, C=10.0):
+         probability=False,
+         random_state=2026,
+     )
+-    svm.fit(K_train, y_train)
++    if tune_C:
++        # GridSearchCV slices a precomputed kernel on both axes (the SVC is
++        # tagged pairwise), so each inner fold sees K[train][:, train].
++        inner_cv = (3 if groups is None
++                    else StratifiedGroupKFold(n_splits=3, shuffle=True,
++                                              random_state=random_state))
++        grid = GridSearchCV(svm, {"C": C_values or [0.1, 1.0, 10.0, 100.0]},
++                            cv=inner_cv, scoring="roc_auc", n_jobs=1, refit=True)
++        grid.fit(K_train, y_train, groups=groups)
++        svm = grid.best_estimator_
++        C = grid.best_params_["C"]
++        print(f"    Quantum kernel best C={C}")
++    else:
++        svm.fit(K_train, y_train)
+ 
+     # Score for AUC; sign for class label
+     val_scores = svm.decision_function(K_val)
+@@ -157,4 +191,5 @@ def train_quantum_kernel(fold_data, C=10.0):
+         "predictions": val_scores,
+         "pred_binary": val_preds,
+         "y_true": y_val,
++        "best_params": {"C": C},
+     }
+diff --git a/GSE76809Examples/v06/model_quantum_vqc.py b/GSE76809Examples/v06/model_quantum_vqc.py
+index e8abd2c..ba8ce95 100644
+--- a/GSE76809Examples/v06/model_quantum_vqc.py
++++ b/GSE76809Examples/v06/model_quantum_vqc.py
+@@ -15,6 +15,8 @@ Architecture:
+ - Total: ~1,500 trainable parameters (matches classical MLP for fair comparison)
+ """
+ 
++import copy
++
+ import numpy as np
+ import torch
+ import torch.nn as nn
+@@ -130,7 +132,8 @@ class DataReuploadingVQC(nn.Module):
+ 
+ def train_quantum_vqc(fold_data, epochs=80, batch_size=24, lr=0.005,
+                       patience=15, use_smote=True, random_state=2026,
+-                      init_seed=None):
++                      init_seed=None, stop_data=None, restore_best=False,
++                      early_stopping=True):
+     """
+     Train the data reuploading VQC on a single fold.
+ 
+@@ -142,6 +145,20 @@ def train_quantum_vqc(fold_data, epochs=80, batch_size=24, lr=0.005,
+     values per fold gives an honest (seed x fold) variance estimate â€” the
+     plain (fold-only) variance reported in v06's results understates the true
+     spread because VQC initialisation is itself stochastic.
++
++    The last three arguments were added for the corrected protocol of v10
++    (November 2026). Their defaults reproduce the code that produced the
++    results of v06-v08:
++
++    stop_data      : (X_stop, y_stop), a separate early-stopping set. By
++        default the stopping rule monitors the scored set ``X_val`` itself
++        (defect D13 in the held-out run; grade L1 in the folds).
++    restore_best   : restore a deep copy of the best checkpoint. The default
++        keeps the shallow ``state_dict().copy()``, whose tensors are the live
++        weights, so the "restore" does nothing and the model is scored at the
++        epoch where training stopped (defect D14).
++    early_stopping : False trains the full ``epochs`` schedule and scores the
++        final model, without looking at any held-out data.
+     """
+     X_train = fold_data["X_train"]
+     X_val = fold_data["X_val"]
+@@ -157,6 +174,14 @@ def train_quantum_vqc(fold_data, epochs=80, batch_size=24, lr=0.005,
+     y_train_t = torch.FloatTensor(y_train)
+     X_val_t = torch.FloatTensor(X_val)
+ 
++    # The set the stopping rule monitors: the scored set (default) or a
++    # separate early-stopping set (v10).
++    if stop_data is not None:
++        X_stop_t = torch.FloatTensor(stop_data[0])
++        y_stop = np.asarray(stop_data[1])
++    else:
++        X_stop_t, y_stop = X_val_t, y_val
++
+     # Initialize model under a controlled torch seed if requested
+     if init_seed is not None:
+         torch.manual_seed(int(init_seed))
+@@ -209,19 +234,20 @@ def train_quantum_vqc(fold_data, epochs=80, batch_size=24, lr=0.005,
+         scheduler.step()
+ 
+         # Validation
+-        if (epoch + 1) % 3 == 0 or epoch == epochs - 1:
++        if early_stopping and ((epoch + 1) % 3 == 0 or epoch == epochs - 1):
+             model.eval()
+             with torch.no_grad():
+-                val_preds = model(X_val_t).numpy()
++                val_preds = model(X_stop_t).numpy()
+ 
+             try:
+-                val_auc = roc_auc_score(y_val, val_preds)
++                val_auc = roc_auc_score(y_stop, val_preds)
+             except ValueError:
+                 val_auc = 0.5
+ 
+             if val_auc > best_val_auc:
+                 best_val_auc = val_auc
+-                best_state = model.state_dict().copy()
++                best_state = (copy.deepcopy(model.state_dict()) if restore_best
++                              else model.state_dict().copy())
+                 patience_counter = 0
+                 best_epoch = epoch + 1
+             else:
+@@ -270,4 +296,5 @@ def train_quantum_vqc(fold_data, epochs=80, batch_size=24, lr=0.005,
+         "best_epoch": best_epoch,
+         "last_epoch": last_epoch,
+         "init_seed": init_seed,
++        "restored_best": bool(restore_best and best_state is not None),
+     }
+diff --git a/GSE76809Examples/v06/preprocess_gse76809.py b/GSE76809Examples/v06/preprocess_gse76809.py
+index eadda69..f796450 100644
+--- a/GSE76809Examples/v06/preprocess_gse76809.py
++++ b/GSE76809Examples/v06/preprocess_gse76809.py
+@@ -77,11 +77,25 @@ def apply_smote_to_fold(X_train, y_train, random_state=2026):
+ 
+ 
+ def build_fold_features(X_train_raw, y_train, X_val_raw, n_features=16,
+-                        pca_components=6, random_state=2026):
++                        pca_components=6, random_state=2026,
++                        descending=False, pca_range=np.pi, clip_pca=False):
+     """Fit ANOVA selection + StandardScaler + PCA on the fold's training rows ONLY.
+ 
+     Refitting these inside every CV fold prevents validation rows from
+     influencing which features and PCA components are chosen.
++
++    The last three arguments were added for the corrected protocol of v10
++    (November 2026). Their defaults reproduce the code that produced the
++    results of v06-v09:
++
++    descending : keep the selected probes strongest first. The default keeps
++        np.argsort's ascending order, so the fixed encodings of v09, which read
++        the first 4 or 8 columns, get the weakest probes (defect D4).
++    pca_range  : the PCA coordinates are scaled to [0, pca_range]. With the
++        default pi, the product of two coordinates in the kernel's ZZ terms
++        reaches pi**2 and wraps around the phase circle (defect D5); v10 uses
++        sqrt(2*pi), so that the product stays below 2*pi.
++    clip_pca   : clip evaluation coordinates to that interval.
+     """
+     # Defensive leakage check: every transformer below must be fit on
+     # X_train_raw alone. Asserting the input shapes here makes accidental
+@@ -95,7 +109,10 @@ def build_fold_features(X_train_raw, y_train, X_val_raw, n_features=16,
+ 
+     f_scores, _ = f_classif(X_train_raw, y_train)
+     f_scores = np.nan_to_num(f_scores, nan=0.0)
+-    top_idx = np.argsort(f_scores)[-n_features:]
++    if descending:
++        top_idx = np.argsort(f_scores)[::-1][:n_features]
++    else:
++        top_idx = np.argsort(f_scores)[-n_features:]
+ 
+     X_tr_sel = X_train_raw[:, top_idx]
+     X_va_sel = X_val_raw[:, top_idx]
+@@ -107,7 +124,7 @@ def build_fold_features(X_train_raw, y_train, X_val_raw, n_features=16,
+     pca = PCA(n_components=pca_components, random_state=random_state)
+     X_tr_pca = pca.fit_transform(X_tr)
+     X_va_pca = pca.transform(X_va)
+-    pca_scaler = MinMaxScaler(feature_range=(0, np.pi))
++    pca_scaler = MinMaxScaler(feature_range=(0, pca_range), clip=clip_pca)
+     X_tr_pca = pca_scaler.fit_transform(X_tr_pca)
+     X_va_pca = pca_scaler.transform(X_va_pca)
+ 
+diff --git a/GSE76809Examples/v09/compare_encodings.py b/GSE76809Examples/v09/compare_encodings.py
+index c2ed7ed..47ee724 100644
+--- a/GSE76809Examples/v09/compare_encodings.py
++++ b/GSE76809Examples/v09/compare_encodings.py
+@@ -34,7 +34,7 @@ from shared.seed_utils import ENCODING_ARMS, fold_init_seed  # noqa: E402
+ 
+ from preprocess_gse76809 import preprocess  # noqa: E402
+ from model_quantum_vqc import train_quantum_vqc  # noqa: E402
+-from quantum_encodings import ENCODINGS  # noqa: E402
++from quantum_encodings import ENCODINGS, ORIGINAL_ENCODINGS  # noqa: E402
+ 
+ 
+ class NumpyEncoder(json.JSONEncoder):
+@@ -74,7 +74,9 @@ def seed_everything(seed: int = SEED) -> None:
+ 
+ def main():
+ 	ap = argparse.ArgumentParser()
+-	ap.add_argument("--encodings", nargs="+", default=list(ENCODINGS.keys()))
++	# The 2x2 variants added for v10 are not part of this driver's ablation
++	# (they have no arm index in shared/seed_utils.py); see v10/.
++	ap.add_argument("--encodings", nargs="+", default=list(ORIGINAL_ENCODINGS))
+ 	ap.add_argument("--out-dir", default=None,
+ 					help="folder for the checkpoint and the results JSON "
+ 						 "(default: results/ next to this script)")
+diff --git a/GSE76809Examples/v09/model_quantum_vqc.py b/GSE76809Examples/v09/model_quantum_vqc.py
+index 40d41eb..ab047a3 100644
+--- a/GSE76809Examples/v09/model_quantum_vqc.py
++++ b/GSE76809Examples/v09/model_quantum_vqc.py
+@@ -8,6 +8,7 @@ how the input is loaded into the quantum register, selected by the
+ 
+ from __future__ import annotations
+ 
++import copy
+ import sys
+ from pathlib import Path
+ 
+@@ -21,7 +22,9 @@ _THIS = Path(__file__).resolve().parent
+ sys.path.insert(0, str(_THIS.parent / "v06"))
+ from preprocess_gse76809 import apply_smote_to_fold  # noqa: E402
+ 
+-from quantum_encodings import ENCODINGS, N_QUBITS  # noqa: E402
++from quantum_encodings import (  # noqa: E402
++	ENCODINGS, FROZEN_ENCODINGS, N_QUBITS, ONCE_PROJECTIONS,
++)
+ 
+ N_LAYERS = 8
+ N_FEATURES = 16
+@@ -65,8 +68,13 @@ class EncodingVQC(nn.Module):
+ 		self.needs_enc = needs_enc
+ 		self.circuit = _build_qnode(encoding_fn, needs_enc)
+ 
+-		# Encoding weights only used by data_reuploading
+-		if needs_enc:
++		# Encoding weights only used by data_reuploading (and the v10 variants)
++		if needs_enc and encoding in FROZEN_ENCODINGS:
++			# Same random draw as the learned projection, but not trained.
++			self.register_buffer(
++				"weights_enc",
++				torch.randn(N_LAYERS, N_QUBITS, N_FEATURES) * 0.1)
++		elif needs_enc:
+ 			self.weights_enc = nn.Parameter(
+ 				torch.randn(N_LAYERS, N_QUBITS, N_FEATURES) * 0.1)
+ 		else:
+@@ -94,19 +102,29 @@ class EncodingVQC(nn.Module):
+ 		return self.post_net(torch.stack(outs).float()).squeeze(-1)
+ 
+ 	def count_parameters(self):
+-		return sum(p.numel() for p in self.parameters() if p.requires_grad)
++		n = sum(p.numel() for p in self.parameters() if p.requires_grad)
++		if self.encoding_name in ONCE_PROJECTIONS and self.encoding_name not in FROZEN_ENCODINGS:
++			# Only weights_enc[0] enters the circuit; the other layers' slices
++			# get zero gradient and never move.
++			n -= (N_LAYERS - 1) * N_QUBITS * N_FEATURES
++		return n
+ 
+ 
+ def train_quantum_vqc(fold_data, encoding: str = "data_reuploading",
+ 					   epochs: int = 80, batch_size: int = 24, lr: float = 0.005,
+ 					   patience: int = 15, use_smote: bool = True,
+ 					   random_state: int = 2026, init_seed=None,
+-					   bound_inputs: bool = True):
++					   bound_inputs: bool = True, stop_data=None,
++					   restore_best: bool = False, early_stopping: bool = True):
+ 	"""Same training procedure as v06 â€” only the encoding changes.
+ 
+ 	bound_inputs=False switches off the tanh bounding of the angle, dense_angle
+ 	and iqp inputs. It exists only for the control run that measures the effect
+ 	of the bounding; every other run uses the default.
++
++	stop_data, restore_best and early_stopping (added for v10) have the same
++	meaning as in v06's train_quantum_vqc; the defaults reproduce the earlier
++	code, including defects D13 and D14.
+ 	"""
+ 	X_train = fold_data["X_train"]
+ 	X_val = fold_data["X_val"]
+@@ -116,25 +134,35 @@ def train_quantum_vqc(fold_data, encoding: str = "data_reuploading",
+ 	if use_smote:
+ 		X_train, y_train = apply_smote_to_fold(X_train, y_train, random_state=random_state)
+ 
+-	# amplitude encoding needs unit-norm inputs
+-	if encoding == "amplitude":
+-		X_train = X_train / (np.linalg.norm(X_train, axis=1, keepdims=True) + 1e-10)
+-		X_val_use = X_val / (np.linalg.norm(X_val, axis=1, keepdims=True) + 1e-10)
+-	elif encoding in ("angle", "dense_angle", "iqp") and bound_inputs:
+-		# Bound the StandardScaler z-scores to (-1, 1) before they become
+-		# rotation angles. Without this, |z| > 1 makes RY(x*pi) wrap past +/-pi
+-		# around the Bloch circle, confounding the "single-shot encodings
+-		# underperform" result with a scaling artefact. data_reuploading is
+-		# exempt: its learned encoding weights already rescale the inputs.
+-		X_train = np.tanh(X_train)
+-		X_val_use = np.tanh(X_val)
+-	else:
+-		X_val_use = X_val
++	def _prepare(X):
++		# amplitude encoding needs unit-norm inputs
++		if encoding == "amplitude":
++			return X / (np.linalg.norm(X, axis=1, keepdims=True) + 1e-10)
++		if encoding in ("angle", "dense_angle", "iqp") and bound_inputs:
++			# Bound the StandardScaler z-scores to (-1, 1) before they become
++			# rotation angles. Without this, |z| > 1 makes RY(x*pi) wrap past
++			# +/-pi around the Bloch circle, confounding the "single-shot
++			# encodings underperform" result with a scaling artefact.
++			# data_reuploading (and the projections of v10) are exempt: their
++			# encoding weights already rescale the inputs.
++			return np.tanh(X)
++		return X
++
++	X_train = _prepare(X_train)
++	X_val_use = _prepare(X_val)
+ 
+ 	X_train_t = torch.FloatTensor(X_train)
+ 	y_train_t = torch.FloatTensor(y_train)
+ 	X_val_t = torch.FloatTensor(X_val_use)
+ 
++	# The set the stopping rule monitors: the scored set (default) or a
++	# separate early-stopping set (v10).
++	if stop_data is not None:
++		X_stop_t = torch.FloatTensor(_prepare(stop_data[0]))
++		y_stop = np.asarray(stop_data[1])
++	else:
++		X_stop_t, y_stop = X_val_t, y_val
++
+ 	if init_seed is not None:
+ 		torch.manual_seed(int(init_seed))
+ 	model = EncodingVQC(encoding=encoding)
+@@ -160,16 +188,18 @@ def train_quantum_vqc(fold_data, encoding: str = "data_reuploading",
+ 			torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+ 			opt.step()
+ 		sched.step()
+-		if (epoch + 1) % 3 == 0 or epoch == epochs - 1:
++		if early_stopping and ((epoch + 1) % 3 == 0 or epoch == epochs - 1):
+ 			model.eval()
+ 			with torch.no_grad():
+-				vp = model(X_val_t).numpy()
++				vp = model(X_stop_t).numpy()
+ 			try:
+-				vauc = roc_auc_score(y_val, vp)
++				vauc = roc_auc_score(y_stop, vp)
+ 			except ValueError:
+ 				vauc = 0.5
+ 			if vauc > best_auc:
+-				best_auc, best_state, bad = vauc, model.state_dict().copy(), 0
++				best_auc, bad = vauc, 0
++				best_state = (copy.deepcopy(model.state_dict()) if restore_best
++							  else model.state_dict().copy())
+ 				best_epoch = epoch + 1
+ 			else:
+ 				bad += 1
+@@ -205,4 +235,5 @@ def train_quantum_vqc(fold_data, encoding: str = "data_reuploading",
+ 		"best_epoch": best_epoch,
+ 		"last_epoch": last_epoch,
+ 		"init_seed": init_seed,
++		"restored_best": bool(restore_best and best_state is not None),
+ 	}
+diff --git a/GSE76809Examples/v09/quantum_encodings.py b/GSE76809Examples/v09/quantum_encodings.py
+index a642517..48a6ec7 100644
+--- a/GSE76809Examples/v09/quantum_encodings.py
++++ b/GSE76809Examples/v09/quantum_encodings.py
+@@ -93,10 +93,38 @@ def data_reuploading(inputs, layer_idx, weights_enc):
+ 		angle = torch.dot(weights_enc[layer_idx, q], inputs)
+ 		qml.RY(angle, wires=q)
+ 
++def projection_once(inputs, layer_idx, weights_enc):
++	"""The projection of data_reuploading, loaded at layer 0 only.
++
++	Each qubit gets one linear combination of ALL features, once. Added for
++	the 2x2 design of v10 (projection learned or frozen x loaded once or at
++	every layer). Only weights_enc[0] is used.
++	"""
++	if layer_idx != 0:
++		return
++	for q in range(N_QUBITS):
++		qml.RY(torch.dot(weights_enc[0, q], inputs), wires=q)
++
+ ENCODINGS = {
+ 	"angle": (angle_encoding, False),               # (fn, needs_enc_weights)
+ 	"dense_angle": (dense_angle_encoding, False),   # 2 features / qubit
+ 	"amplitude": (amplitude_encoding, False),
+ 	"iqp": (iqp_encoding, False),
+ 	"data_reuploading": (data_reuploading, True),
++	# v10's 2x2 design. With data_reuploading (learned, every layer) they
++	# separate "the projection is trained" from "the data are loaded at every
++	# layer". The frozen variants keep the projection at its random initial
++	# value, drawn exactly as for the learned ones.
++	"reuploading_frozen": (data_reuploading, True),    # frozen, every layer
++	"projection_once": (projection_once, True),        # learned, once
++	"projection_once_frozen": (projection_once, True), # frozen, once
+ }
++
++# Encodings whose projection is not trained.
++FROZEN_ENCODINGS = {"reuploading_frozen", "projection_once_frozen"}
++
++# Encodings that use only weights_enc[0] (for the parameter count).
++ONCE_PROJECTIONS = {"projection_once", "projection_once_frozen"}
++
++# The five encodings of the original v09 ablation (its driver's default).
++ORIGINAL_ENCODINGS = ["angle", "dense_angle", "amplitude", "iqp", "data_reuploading"]

@@ -2,3 +2,22 @@ data/
 .vscode/settings.json
 __pycache__/
 /.vs
+
+# Error output of the experiment runs: only library deprecation warnings.
+# The console output (*_stdout.txt) is kept: it is the only record of the
+# best-epoch values that the dissertation quotes.
+GSE76809Examples/*/results/**/*_stderr.txt
+
+# v11: per-task console logs and the cached preprocessed matrix (derived from
+# data/, which is not committed). The per-task result files in parts/ are
+# the record of the run.
+GSE76809Examples/v11/results*/logs/
+GSE76809Examples/v11/results*/cache/
+
+# v12: per-task console logs.
+GSE76809Examples/v12/results*/logs/
+GSE76809Examples/v13/results*/logs/
+# v14: per-task console logs and the cached values before stage 3 (derived from
+# data/, which is not in the repository).
+GSE76809Examples/v14/results*/logs/
+GSE76809Examples/v14/results*/cache/

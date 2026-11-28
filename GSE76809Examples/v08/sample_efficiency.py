@@ -28,6 +28,7 @@ sys.path.insert(0, str(_THIS.parent / "v06"))   # v06 models
 
 from shared.subsampling import stratified_subsample  # noqa: E402
 from shared.model_classical_logreg import train_classical_logreg  # noqa: E402
+from shared.seed_utils import SEED, seed_everything  # noqa: E402
 
 from preprocess import preprocess, build_fold_features, apply_smote_to_fold  # noqa: E402
 
@@ -51,6 +52,12 @@ MODEL_REGISTRY = {
 DEFAULT_N_PER_CLASS = [5, 10, 15, 20, 30, 50, 75, 100]
 DEFAULT_SUBSAMPLE_SEEDS = 20
 DEFAULT_VQC_INIT_SEEDS = 3
+
+# The MLP is trained once per subsample (the design is unchanged), but from a
+# fixed PyTorch seed, so that its result no longer depends on the state the
+# generator was left in by the VQC trainings that ran before it. The value is
+# the first of the VQC's initialisation seeds (0, 1, 2, ...).
+MLP_INIT_SEED = 0
 
 
 class NumpyEncoder(json.JSONEncoder):
@@ -121,6 +128,8 @@ def run_cell(model_name, fold_for_classical, fold_for_deep, init_seed):
 	kwargs = {}
 	if supports_init:
 		kwargs["init_seed"] = init_seed
+	elif model_name == "classical_mlp":
+		kwargs["init_seed"] = MLP_INIT_SEED
 	if needs_smote:
 		# SMOTE was already applied (if applicable) in fold_for_deep, so tell
 		# the model not to apply it again.
@@ -213,6 +222,8 @@ def main():
 	ap.add_argument("--n-per-class", type=int, nargs="+", default=DEFAULT_N_PER_CLASS)
 	ap.add_argument("--subsample-seeds", type=int, default=DEFAULT_SUBSAMPLE_SEEDS)
 	ap.add_argument("--vqc-init-seeds", type=int, default=DEFAULT_VQC_INIT_SEEDS)
+	ap.add_argument("--out-dir", default=None,
+					help="folder for the results JSON (default: results/ next to this script)")
 	args = ap.parse_args()
 
 	if args.quick:
@@ -231,6 +242,7 @@ def main():
 	print(f"Subsample seeds: {args.subsample_seeds}, VQC init seeds: {args.vqc_init_seeds}")
 
 	start = time.time()
+	seed_everything(SEED)
 	data = preprocess()
 	raw = sweep(
 		data,
@@ -253,12 +265,18 @@ def main():
 			"vqc_init_seeds": args.vqc_init_seeds,
 			"models": args.models,
 			"test_set": "v06 GSE76809 holdout (54 samples, stratified 80/20, seed=2026)",
+			"seeding": {
+				"base_seed": SEED,
+				"torch_seeded": True,
+				"vqc_init_seeds": list(range(args.vqc_init_seeds)),
+				"mlp_init_seed": MLP_INIT_SEED,
+			},
 			"runtime_minutes": elapsed_min,
 		},
 		"summary": summary,
 	}
-	out_dir = _THIS / "results"
-	out_dir.mkdir(exist_ok=True)
+	out_dir = Path(args.out_dir) if args.out_dir else _THIS / "results"
+	out_dir.mkdir(parents=True, exist_ok=True)
 	out_path = out_dir / "v08_sample_efficiency.json"
 	with open(out_path, "w") as f:
 		json.dump(out, f, indent=2, cls=NumpyEncoder)

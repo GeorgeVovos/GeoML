@@ -1,5 +1,13 @@
 # v05: Quantum vs Classical on a DIFFERENT GSE76809 Data Slice
 
+> **Status (28 November 2026).** Exploration version, kept as it was run;
+> the dissertation does not use it. It shares the defects found later: early
+> stopping picks the epoch on the data that is then scored, the label rules
+> miss 14 healthy controls (all 12 from blood and 2 from skin), and the
+> split is per sample although most patients contribute several samples. The
+> corrected experiment is [v11](../v11/README.md); the
+> [main README](../../README.md) describes every version.
+
 ## What This Version Does
 
 v05 re-runs the **same hypothesis as v04** — *can quantum ML beat classical ML for
@@ -21,7 +29,7 @@ hold across both versions, they are more credible.
 
 ## Same as v04
 
-- **Database**: GSE76809 (NCBI GEO) — SSc vs Healthy from blood transcriptomics
+- **Database**: GSE76809 (NCBI GEO) — SSc vs Healthy from gene expression in skin (178 samples), oesophagus (46) and blood (42)
 - **Platform**: GPL6480 (Agilent 4x44K microarray) — 266 labeled samples
 - **Task**: binary classification SSc (1) vs Healthy (0)
 - **4 models**: Quantum VQC, Quantum Kernel SVM, Classical MLP, Classical XGBoost

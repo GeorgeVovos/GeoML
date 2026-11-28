@@ -1,0 +1,441 @@
+======================================================================
+GSE76809 v06 — Fair Quantum vs Classical Comparison
+   16 ANOVA features | seed=2026 | Per-fold SMOTE | Data Reuploading VQC
+   6 models: VQC, Q-Kernel, Matched-MLP, RBF-SVM, Tuned-XGBoost, LR-L1
+   stages: holdout, cv | PyTorch seeded per training
+======================================================================
+
+[1/5] PREPROCESSING
+Loading GSE76809 dataset...
+Label distribution (all): {1: 458, 0: 76, -1: 43}
+Platform GPL6480: 266 labeled samples
+Samples with expression data: 266
+Genes after NaN removal: 9043
+Genes after variance filter (top 50%): 4521
+
+Holdout split: Train=212, Test=54
+  Train: SSc=182, Healthy=30
+  Test:  SSc=46, Healthy=8
+Selecting top 16 features by ANOVA F-test...
+PCA (6 comps) explained variance: 0.9136
+NO SMOTE applied — will be applied per-fold during training
+Train: 212 (SSc=182, Healthy=30)
+Test: 54 (SSc=46, Healthy=8)
+
+Generating 5-fold CV splits (per-fold feature engineering)...
+  Fold 1: train=169 (SSc=145, H=24), val=43
+  Fold 2: train=169 (SSc=145, H=24), val=43
+  Fold 3: train=170 (SSc=146, H=24), val=42
+  Fold 4: train=170 (SSc=146, H=24), val=42
+  Fold 5: train=170 (SSc=146, H=24), val=42
+
+[2/5] HOLDOUT EVALUATION
+
+======================================================================
+HOLDOUT EVALUATION (80/20 split)
+======================================================================
+
+
+--- Holdout: Quantum VQC ---
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.0436, Val AUC: 0.8723 (best: 0.9076)
+    Epoch 30/80 — Loss: 0.0031, Val AUC: 0.8587 (best: 0.9076)
+    Epoch 45/80 — Loss: 0.0010, Val AUC: 0.8533 (best: 0.9076)
+    Early stopping at epoch 51
+    [training log] best val AUC 0.9076 at epoch 6; last epoch run 51; init_seed=7026
+    → AUC: 0.8505, Acc: 0.8333, F1: 0.9011
+
+--- Holdout: Quantum Kernel SVM ---
+    Computing quantum kernel (212×212 train)...
+      Kernel computation: 4240/44944 (9.4%)
+      Kernel computation: 8480/44944 (18.9%)
+      Kernel computation: 12720/44944 (28.3%)
+      Kernel computation: 16960/44944 (37.7%)
+      Kernel computation: 21200/44944 (47.2%)
+      Kernel computation: 25440/44944 (56.6%)
+      Kernel computation: 29680/44944 (66.0%)
+      Kernel computation: 33920/44944 (75.5%)
+      Kernel computation: 38160/44944 (84.9%)
+      Kernel computation: 42400/44944 (94.3%)
+    Computing test kernel (54×212)...
+      Kernel computation: 4240/11448 (37.0%)
+      Kernel computation: 8480/11448 (74.1%)
+    → AUC: 0.7065, Acc: 0.8333, F1: 0.9072
+
+--- Holdout: Classical MLP ---
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.1909, Val AUC: 0.8832 (best: 0.8832)
+    Epoch 30/80 — Loss: 0.0902, Val AUC: 0.8913 (best: 0.8940)
+    Epoch 45/80 — Loss: 0.0551, Val AUC: 0.8940 (best: 0.8967)
+    Epoch 60/80 — Loss: 0.0827, Val AUC: 0.8913 (best: 0.8967)
+    Epoch 75/80 — Loss: 0.0450, Val AUC: 0.8967 (best: 0.8967)
+    [training log] best val AUC 0.8967 at epoch 39; last epoch run 80; init_seed=7026
+    → AUC: 0.8967, Acc: 0.8889, F1: 0.9362
+
+--- Holdout: Classical RBF SVM ---
+    RBF SVM best params: C=1.0, gamma=scale
+    → AUC: 0.8723, Acc: 0.8333, F1: 0.8941
+
+--- Holdout: Classical XGBoost ---
+    XGBoost best: depth=4, n_est=150, lr=0.1, mcw=1
+    → AUC: 0.9375, Acc: 0.9074, F1: 0.9462
+
+--- Holdout: Classical Logistic Regression (L1) ---
+    LR-L1 best C=0.1 → AUC: 0.8043, Acc: 0.6481, F1: 0.7595
+
+[3/5] 5-FOLD CROSS-VALIDATION
+
+######################################################################
+# FOLD 1/5
+######################################################################
+
+
+--- Fold 1: Quantum VQC (Data Reuploading) ---
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.0016, Val AUC: 0.8018 (best: 0.8288)
+    Epoch 30/80 — Loss: 0.0003, Val AUC: 0.7973 (best: 0.8288)
+    Epoch 45/80 — Loss: 0.0002, Val AUC: 0.7883 (best: 0.8288)
+    Early stopping at epoch 51
+    [training log] best val AUC 0.8288 at epoch 6; last epoch run 51; init_seed=2026
+    → AUC: 0.7883, Acc: 0.8140, F1: 0.8947
+
+--- Fold 1: Quantum Kernel SVM ---
+    Computing quantum kernel (169×169 train)...
+      Kernel computation: 3380/28561 (11.8%)
+      Kernel computation: 6760/28561 (23.7%)
+      Kernel computation: 10140/28561 (35.5%)
+      Kernel computation: 13520/28561 (47.3%)
+      Kernel computation: 16900/28561 (59.2%)
+      Kernel computation: 20280/28561 (71.0%)
+      Kernel computation: 23660/28561 (82.8%)
+      Kernel computation: 27040/28561 (94.7%)
+    Computing test kernel (43×169)...
+      Kernel computation: 3380/7267 (46.5%)
+      Kernel computation: 6760/7267 (93.0%)
+    → AUC: 0.4459, Acc: 0.8140, F1: 0.8974
+
+--- Fold 1: Classical MLP (Parameter-Matched) ---
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.1068, Val AUC: 0.7320 (best: 0.7973)
+    Epoch 30/80 — Loss: 0.0166, Val AUC: 0.7770 (best: 0.7973)
+    Epoch 45/80 — Loss: 0.0104, Val AUC: 0.7162 (best: 0.7973)
+    Early stopping at epoch 54
+    [training log] best val AUC 0.7973 at epoch 9; last epoch run 54; init_seed=2026
+    → AUC: 0.7252, Acc: 0.8837, F1: 0.9351
+
+--- Fold 1: Classical RBF SVM ---
+    RBF SVM best params: C=0.1, gamma=0.1
+    → AUC: 0.7297, Acc: 0.7209, F1: 0.8235
+
+--- Fold 1: Classical XGBoost (Tuned) ---
+    XGBoost best: depth=3, n_est=50, lr=0.1, mcw=1
+    → AUC: 0.8829, Acc: 0.9302, F1: 0.9600
+
+--- Fold 1: Classical Logistic Regression (L1) ---
+    LR-L1 best C=0.1 → AUC: 0.7748, Acc: 0.7209, F1: 0.8235
+
+######################################################################
+# FOLD 2/5
+######################################################################
+
+
+--- Fold 2: Quantum VQC (Data Reuploading) ---
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.0056, Val AUC: 0.8514 (best: 0.9550)
+    Epoch 30/80 — Loss: 0.0004, Val AUC: 0.8131 (best: 0.9550)
+    Epoch 45/80 — Loss: 0.0002, Val AUC: 0.8153 (best: 0.9550)
+    Early stopping at epoch 51
+    [training log] best val AUC 0.9550 at epoch 6; last epoch run 51; init_seed=3026
+    → AUC: 0.8153, Acc: 0.8140, F1: 0.8857
+
+--- Fold 2: Quantum Kernel SVM ---
+    Computing quantum kernel (169×169 train)...
+      Kernel computation: 3380/28561 (11.8%)
+      Kernel computation: 6760/28561 (23.7%)
+      Kernel computation: 10140/28561 (35.5%)
+      Kernel computation: 13520/28561 (47.3%)
+      Kernel computation: 16900/28561 (59.2%)
+      Kernel computation: 20280/28561 (71.0%)
+      Kernel computation: 23660/28561 (82.8%)
+      Kernel computation: 27040/28561 (94.7%)
+    Computing test kernel (43×169)...
+      Kernel computation: 3380/7267 (46.5%)
+      Kernel computation: 6760/7267 (93.0%)
+    → AUC: 0.6171, Acc: 0.8605, F1: 0.9250
+
+--- Fold 2: Classical MLP (Parameter-Matched) ---
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.1773, Val AUC: 0.8378 (best: 0.9865)
+    Epoch 30/80 — Loss: 0.0718, Val AUC: 0.7860 (best: 0.9865)
+    Epoch 45/80 — Loss: 0.0754, Val AUC: 0.8041 (best: 0.9865)
+    Early stopping at epoch 48
+    [training log] best val AUC 0.9865 at epoch 3; last epoch run 48; init_seed=3026
+    → AUC: 0.8176, Acc: 0.8372, F1: 0.8986
+
+--- Fold 2: Classical RBF SVM ---
+    RBF SVM best params: C=1.0, gamma=1.0
+    → AUC: 0.9324, Acc: 0.9070, F1: 0.9429
+
+--- Fold 2: Classical XGBoost (Tuned) ---
+    XGBoost best: depth=3, n_est=50, lr=0.2, mcw=1
+    → AUC: 0.9640, Acc: 0.9535, F1: 0.9730
+
+--- Fold 2: Classical Logistic Regression (L1) ---
+    LR-L1 best C=0.1 → AUC: 0.9324, Acc: 0.6744, F1: 0.7667
+
+######################################################################
+# FOLD 3/5
+######################################################################
+
+
+--- Fold 3: Quantum VQC (Data Reuploading) ---
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.0152, Val AUC: 0.8102 (best: 0.8333)
+    Epoch 30/80 — Loss: 0.0007, Val AUC: 0.7708 (best: 0.8333)
+    Epoch 45/80 — Loss: 0.0004, Val AUC: 0.7731 (best: 0.8333)
+    Early stopping at epoch 57
+    [training log] best val AUC 0.8333 at epoch 12; last epoch run 57; init_seed=4026
+    → AUC: 0.7662, Acc: 0.8095, F1: 0.8857
+
+--- Fold 3: Quantum Kernel SVM ---
+    Computing quantum kernel (170×170 train)...
+      Kernel computation: 3400/28900 (11.8%)
+      Kernel computation: 6800/28900 (23.5%)
+      Kernel computation: 10200/28900 (35.3%)
+      Kernel computation: 13600/28900 (47.1%)
+      Kernel computation: 17000/28900 (58.8%)
+      Kernel computation: 20400/28900 (70.6%)
+      Kernel computation: 23800/28900 (82.4%)
+      Kernel computation: 27200/28900 (94.1%)
+    Computing test kernel (42×170)...
+      Kernel computation: 3400/7140 (47.6%)
+      Kernel computation: 6800/7140 (95.2%)
+    → AUC: 0.8009, Acc: 0.8571, F1: 0.9231
+
+--- Fold 3: Classical MLP (Parameter-Matched) ---
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.2648, Val AUC: 0.8148 (best: 0.8981)
+    Epoch 30/80 — Loss: 0.1402, Val AUC: 0.8009 (best: 0.8981)
+    Epoch 45/80 — Loss: 0.0938, Val AUC: 0.8333 (best: 0.8981)
+    Early stopping at epoch 48
+    [training log] best val AUC 0.8981 at epoch 3; last epoch run 48; init_seed=4026
+    → AUC: 0.8333, Acc: 0.8571, F1: 0.9167
+
+--- Fold 3: Classical RBF SVM ---
+    RBF SVM best params: C=0.1, gamma=0.1
+    → AUC: 0.8889, Acc: 0.7619, F1: 0.8438
+
+--- Fold 3: Classical XGBoost (Tuned) ---
+    XGBoost best: depth=2, n_est=50, lr=0.1, mcw=1
+    → AUC: 0.9120, Acc: 0.9048, F1: 0.9429
+
+--- Fold 3: Classical Logistic Regression (L1) ---
+    LR-L1 best C=0.1 → AUC: 0.8981, Acc: 0.6667, F1: 0.7667
+
+######################################################################
+# FOLD 4/5
+######################################################################
+
+
+--- Fold 4: Quantum VQC (Data Reuploading) ---
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.0026, Val AUC: 0.8843 (best: 0.9583)
+    Epoch 30/80 — Loss: 0.0003, Val AUC: 0.8843 (best: 0.9583)
+    Epoch 45/80 — Loss: 0.0002, Val AUC: 0.8704 (best: 0.9583)
+    Early stopping at epoch 48
+    [training log] best val AUC 0.9583 at epoch 3; last epoch run 48; init_seed=5026
+    → AUC: 0.8750, Acc: 0.8571, F1: 0.9189
+
+--- Fold 4: Quantum Kernel SVM ---
+    Computing quantum kernel (170×170 train)...
+      Kernel computation: 3400/28900 (11.8%)
+      Kernel computation: 6800/28900 (23.5%)
+      Kernel computation: 10200/28900 (35.3%)
+      Kernel computation: 13600/28900 (47.1%)
+      Kernel computation: 17000/28900 (58.8%)
+      Kernel computation: 20400/28900 (70.6%)
+      Kernel computation: 23800/28900 (82.4%)
+      Kernel computation: 27200/28900 (94.1%)
+    Computing test kernel (42×170)...
+      Kernel computation: 3400/7140 (47.6%)
+      Kernel computation: 6800/7140 (95.2%)
+    → AUC: 0.5093, Acc: 0.8333, F1: 0.9091
+
+--- Fold 4: Classical MLP (Parameter-Matched) ---
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.1447, Val AUC: 0.9306 (best: 0.9491)
+    Epoch 30/80 — Loss: 0.0672, Val AUC: 0.9352 (best: 0.9630)
+    Epoch 45/80 — Loss: 0.0218, Val AUC: 0.9352 (best: 0.9722)
+    Epoch 60/80 — Loss: 0.0160, Val AUC: 0.9306 (best: 0.9722)
+    Epoch 75/80 — Loss: 0.0211, Val AUC: 0.9306 (best: 0.9722)
+    Early stopping at epoch 78
+    [training log] best val AUC 0.9722 at epoch 33; last epoch run 78; init_seed=5026
+    → AUC: 0.9306, Acc: 0.8810, F1: 0.9315
+
+--- Fold 4: Classical RBF SVM ---
+    RBF SVM best params: C=1.0, gamma=scale
+    → AUC: 0.8750, Acc: 0.8095, F1: 0.8824
+
+--- Fold 4: Classical XGBoost (Tuned) ---
+    XGBoost best: depth=2, n_est=150, lr=0.1, mcw=1
+    → AUC: 0.9815, Acc: 0.9286, F1: 0.9577
+
+--- Fold 4: Classical Logistic Regression (L1) ---
+    LR-L1 best C=1.0 → AUC: 0.9167, Acc: 0.8810, F1: 0.9275
+
+######################################################################
+# FOLD 5/5
+######################################################################
+
+
+--- Fold 5: Quantum VQC (Data Reuploading) ---
+    VQC parameters: 1473
+    Epoch 15/80 — Loss: 0.0032, Val AUC: 0.7917 (best: 0.8287)
+    Epoch 30/80 — Loss: 0.0003, Val AUC: 0.7685 (best: 0.8287)
+    Epoch 45/80 — Loss: 0.0002, Val AUC: 0.7685 (best: 0.8287)
+    Early stopping at epoch 51
+    [training log] best val AUC 0.8287 at epoch 6; last epoch run 51; init_seed=6026
+    → AUC: 0.7685, Acc: 0.8095, F1: 0.8857
+
+--- Fold 5: Quantum Kernel SVM ---
+    Computing quantum kernel (170×170 train)...
+      Kernel computation: 3400/28900 (11.8%)
+      Kernel computation: 6800/28900 (23.5%)
+      Kernel computation: 10200/28900 (35.3%)
+      Kernel computation: 13600/28900 (47.1%)
+      Kernel computation: 17000/28900 (58.8%)
+      Kernel computation: 20400/28900 (70.6%)
+      Kernel computation: 23800/28900 (82.4%)
+      Kernel computation: 27200/28900 (94.1%)
+    Computing test kernel (42×170)...
+      Kernel computation: 3400/7140 (47.6%)
+      Kernel computation: 6800/7140 (95.2%)
+    → AUC: 0.4769, Acc: 0.8095, F1: 0.8947
+
+--- Fold 5: Classical MLP (Parameter-Matched) ---
+    MLP parameters: 1617
+    Epoch 15/80 — Loss: 0.1134, Val AUC: 0.7176 (best: 0.7593)
+    Epoch 30/80 — Loss: 0.0507, Val AUC: 0.7315 (best: 0.7593)
+    Epoch 45/80 — Loss: 0.0219, Val AUC: 0.6829 (best: 0.7593)
+    Early stopping at epoch 54
+    [training log] best val AUC 0.7593 at epoch 9; last epoch run 54; init_seed=6026
+    → AUC: 0.6829, Acc: 0.7857, F1: 0.8732
+
+--- Fold 5: Classical RBF SVM ---
+    RBF SVM best params: C=1.0, gamma=0.1
+    → AUC: 0.6343, Acc: 0.5952, F1: 0.7213
+
+--- Fold 5: Classical XGBoost (Tuned) ---
+    XGBoost best: depth=3, n_est=50, lr=0.2, mcw=1
+    → AUC: 0.7199, Acc: 0.7619, F1: 0.8571
+
+--- Fold 5: Classical Logistic Regression (L1) ---
+    LR-L1 best C=0.1 → AUC: 0.6389, Acc: 0.5714, F1: 0.7000
+
+[5/5] STATISTICAL ANALYSIS
+
+======================================================================
+STATISTICAL SIGNIFICANCE TESTS
+======================================================================
+
+  VQC vs Matched-MLP (same params):
+    paired t:   t=0.155, p=0.8843
+    Wilcoxon:   W=7.000, p=1.0000
+    NB-corr-t:  t=0.103, p=0.9226  (k-fold CV-aware)
+    Cohen's d=0.063 (negligible effect)
+    Mean diff: 0.0048
+
+  VQC vs Tuned-XGBoost:
+    paired t:   t=-2.476, p=0.0685
+    Wilcoxon:   W=1.000, p=0.1250
+    NB-corr-t:  t=-1.651, p=0.1741  (k-fold CV-aware)
+    Cohen's d=-1.115 (large effect)
+    Mean diff: -0.0894
+
+  VQC vs RBF-SVM:
+    paired t:   t=-0.188, p=0.8598
+    Wilcoxon:   W=5.000, p=1.0000
+    NB-corr-t:  t=-0.126, p=0.9061  (k-fold CV-aware)
+    Cohen's d=-0.100 (negligible effect)
+    Mean diff: -0.0094
+
+  VQC vs LR-L1:
+    paired t:   t=-0.619, p=0.5695
+    Wilcoxon:   W=5.000, p=0.6250
+    NB-corr-t:  t=-0.413, p=0.7011  (k-fold CV-aware)
+    Cohen's d=-0.315 (small effect)
+    Mean diff: -0.0295
+
+  Q-Kernel vs RBF-SVM (same data):
+    paired t:   t=-4.688, p=0.0094
+    Wilcoxon:   W=0.000, p=0.0625
+    NB-corr-t:  t=-3.125, p=0.0353  (k-fold CV-aware)
+    Cohen's d=-1.791 (large effect)
+    Mean diff: -0.2420
+
+  Q-Kernel vs Tuned-XGBoost:
+    paired t:   t=-4.880, p=0.0082
+    Wilcoxon:   W=0.000, p=0.0625
+    NB-corr-t:  t=-3.253, p=0.0313  (k-fold CV-aware)
+    Cohen's d=-2.560 (large effect)
+    Mean diff: -0.3220
+
+  Q-Kernel vs LR-L1:
+    paired t:   t=-4.578, p=0.0102
+    Wilcoxon:   W=0.000, p=0.0625
+    NB-corr-t:  t=-3.052, p=0.0380  (k-fold CV-aware)
+    Cohen's d=-1.944 (large effect)
+    Mean diff: -0.2622
+
+  VQC vs Q-Kernel:
+    paired t:   t=3.197, p=0.0330
+    Wilcoxon:   W=1.000, p=0.1250
+    NB-corr-t:  t=2.131, p=0.1001  (k-fold CV-aware)
+    Cohen's d=2.177 (large effect)
+    Mean diff: 0.2326
+
+  Holm-Bonferroni adjusted p-values (over paired-t):
+    VQC vs Matched-MLP (same params): p_adj=1.0000
+    VQC vs Tuned-XGBoost: p_adj=0.2739
+    VQC vs RBF-SVM: p_adj=1.0000
+    VQC vs LR-L1: p_adj=1.0000
+    Q-Kernel vs RBF-SVM (same data): p_adj=0.0657
+    Q-Kernel vs Tuned-XGBoost: p_adj=0.0653
+    Q-Kernel vs LR-L1: p_adj=0.0657
+    VQC vs Q-Kernel: p_adj=0.1650
+
+======================================================================
+McNEMAR'S TESTS (Holdout predictions)
+======================================================================
+
+  VQC vs Matched-MLP: p=0.4531 
+  VQC vs Tuned-XGBoost: p=0.3438 
+  Q-Kernel vs RBF-SVM: p=1.0000 
+
+======================================================================
+FINAL SUMMARY
+======================================================================
+
+5-Fold Cross-Validation AUC:
+Model                     Mean AUC     Std        Min      Max     
+---------------------------------------------------------------
+Classical Xgb             0.8921      ±0.0930    0.7199  0.9815
+Classical Logreg          0.8322      ±0.1115    0.6389  0.9324
+Classical Svm             0.8121      ±0.1120    0.6343  0.9324
+Quantum Vqc               0.8027      ±0.0402    0.7662  0.8750
+Classical Mlp             0.7979      ±0.0869    0.6829  0.9306
+Quantum Kernel            0.5700      ±0.1291    0.4459  0.8009
+
+Holdout Results:
+Model                     AUC        Acc        F1         Time (s)  
+-----------------------------------------------------------------
+Classical Xgb             0.9375    0.9074    0.9462    0.8
+Classical Mlp             0.8967    0.8889    0.9362    1.4
+Classical Svm             0.8723    0.8333    0.8941    23.2
+Quantum Vqc               0.8505    0.8333    0.9011    1071.3
+Classical Logreg          0.8043    0.6481    0.7595    0.1
+Quantum Kernel            0.7065    0.8333    0.9072    3287.5
+
+Total runtime: 267.7 minutes
+
+Results saved to: c:\dev\UTH\GeoMLMaster\GSE76809Examples\v06\results\seeded_20261117\v06_comparison_results__holdout-cv.json

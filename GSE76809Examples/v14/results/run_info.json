@@ -1,0 +1,21 @@
+{
+ "started": "2026-11-22T21:40:53",
+ "workers": 26,
+ "smoke": false,
+ "python": "C:\\Users\\georg\\anaconda3\\envs\\jup\\python.exe",
+ "command": "launch.py --out results --workers 26",
+ "git_head": "37a6efbe3f68487b835b468eee4549962806e013",
+ "git_status_of_examples": [
+  " M GSE76809Examples/v13/README.md",
+  " M GSE76809Examples/v13/cost.py",
+  " M GSE76809Examples/v13/results/SUMMARY.md",
+  " M GSE76809Examples/v13/results/code_snapshot/summarise.py",
+  " M GSE76809Examples/v13/results/v13_results.json",
+  " M GSE76809Examples/v13/summarise.py",
+  "?? GSE76809Examples/v14/"
+ ],
+ "finished": "2026-11-23T05:19:02",
+ "tasks": 620,
+ "tasks_run": 620,
+ "failed": []
+}

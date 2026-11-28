@@ -1,0 +1,171 @@
+15:02:59 START readout
+15:03:07 DONE readout (0.1 min)
+15:03:07 START cost:kernel
+15:03:33 DONE cost:kernel (0.4 min)
+15:03:33 START cost:vqc
+15:04:04 DONE cost:vqc (0.5 min)
+15:04:04 START nest:holdout:classical
+15:04:04 START nest:holdout:qk
+15:04:04 START nest:r0:k0:other
+15:04:04 START nest:r0:k0:qk
+15:04:04 START nest:r0:k1:other
+15:04:04 START nest:r0:k1:qk
+15:04:04 START nest:r0:k2:other
+15:04:04 START nest:r0:k2:qk
+15:04:04 START nest:r0:k3:other15:04:04 START nest:r0:k3:qk
+
+15:04:04 START nest:r0:k4:other
+15:04:04 START nest:r0:k4:qk
+15:04:04 START nest:r1:k0:other
+15:04:04 START nest:r1:k0:qk
+15:04:04 START nest:r1:k1:other
+15:04:04 START nest:r1:k1:qk
+15:04:04 START nest:r1:k2:other
+15:04:04 START nest:r1:k2:qk
+15:04:04 START nest:r1:k3:other
+15:04:04 START nest:r1:k3:qk
+15:04:04 START nest:r1:k4:other
+15:04:04 START nest:r1:k4:qk
+15:04:04 START nest:r2:k0:other
+15:04:04 START nest:r2:k0:qk
+15:04:04 START nest:r2:k1:qk
+15:04:04 START nest:r2:k1:other
+15:04:52 DONE nest:holdout:classical (0.8 min)
+15:04:52 START nest:r2:k2:other
+15:04:52 DONE nest:r0:k3:other (0.8 min)
+15:04:52 START nest:r2:k2:qk
+15:04:53 DONE nest:r1:k3:other (0.8 min)
+15:04:53 START nest:r2:k3:other
+15:04:53 DONE nest:r0:k4:other (0.8 min)
+15:04:53 START nest:r2:k3:qk
+15:04:53 DONE nest:r2:k1:other (0.8 min)
+15:04:53 START nest:r2:k4:other
+15:04:53 DONE nest:r0:k2:other (0.8 min)
+15:04:53 START nest:r2:k4:qk
+15:04:53 DONE nest:r0:k0:other (0.8 min)
+15:04:53 START nest:r3:k0:other
+15:04:53 DONE nest:r1:k2:other (0.8 min)
+15:04:53 START nest:r3:k0:qk
+15:04:54 DONE nest:r1:k4:other (0.8 min)
+15:04:54 START nest:r3:k1:other
+15:04:54 DONE nest:r1:k1:other (0.8 min)
+15:04:54 START nest:r3:k1:qk
+15:04:54 DONE nest:r0:k1:other (0.8 min)
+15:04:54 START nest:r3:k2:other
+15:04:54 DONE nest:r1:k0:other (0.8 min)
+15:04:54 START nest:r3:k2:qk
+15:04:54 DONE nest:r2:k0:other (0.8 min)
+15:04:54 START nest:r3:k3:other
+15:05:27 DONE nest:r0:k0:qk (1.4 min)
+15:05:27 START nest:r3:k3:qk
+15:05:27 DONE nest:r2:k0:qk (1.4 min)
+15:05:27 START nest:r3:k4:other
+15:05:27 DONE nest:r1:k0:qk (1.4 min)
+15:05:27 START nest:r3:k4:qk
+15:05:27 DONE nest:r0:k1:qk (1.4 min)
+15:05:27 START nest:r4:k0:other
+15:05:27 DONE nest:r1:k3:qk (1.4 min)
+15:05:27 START nest:r4:k0:qk
+15:05:27 DONE nest:r1:k1:qk (1.4 min)
+15:05:27 START nest:r4:k1:other
+15:05:27 DONE nest:r1:k2:qk (1.4 min)
+15:05:27 START nest:r4:k1:qk
+15:05:27 DONE nest:r0:k3:qk (1.4 min)
+15:05:27 START nest:r4:k2:other
+15:05:27 DONE nest:r0:k4:qk (1.4 min)
+15:05:27 START nest:r4:k2:qk
+15:05:28 DONE nest:r2:k1:qk (1.4 min)
+15:05:28 START nest:r4:k3:other
+15:05:28 DONE nest:r1:k4:qk (1.4 min)
+15:05:28 START nest:r4:k3:qk
+15:05:28 DONE nest:r0:k2:qk (1.4 min)
+15:05:28 START nest:r4:k4:other
+15:05:39 DONE nest:r2:k2:other (0.8 min)
+15:05:39 START nest:r4:k4:qk
+15:05:39 DONE nest:r2:k4:other (0.8 min)
+15:05:39 START nest:holdout:neural:s0
+15:05:40 DONE nest:r2:k3:other (0.8 min)
+15:05:40 START nest:holdout:neural:s1
+15:05:40 DONE nest:r3:k0:other (0.8 min)
+15:05:40 START nest:holdout:neural:s2
+15:05:40 DONE nest:r3:k3:other (0.8 min)
+15:05:40 START nest:holdout:neural:s3
+15:05:41 DONE nest:r3:k2:other (0.8 min)
+15:05:41 START nest:holdout:neural:s4
+15:05:41 DONE nest:r3:k1:other (0.8 min)
+15:05:41 START nest:r0:k0:vqc
+15:05:43 DONE nest:holdout:qk (1.6 min)
+15:05:43 START nest:r0:k1:vqc
+15:06:15 DONE nest:r2:k2:qk (1.4 min)
+15:06:15 START nest:r0:k2:vqc
+15:06:16 DONE nest:r2:k3:qk (1.4 min)
+15:06:16 START nest:r0:k3:vqc
+15:06:16 DONE nest:r2:k4:qk (1.4 min)
+15:06:16 START nest:r0:k4:vqc
+15:06:16 DONE nest:r3:k0:qk (1.4 min)
+15:06:16 START nest:r1:k0:vqc
+15:06:17 DONE nest:r3:k1:qk (1.4 min)
+15:06:17 START nest:r1:k1:vqc
+15:06:17 DONE nest:r3:k2:qk (1.4 min)
+15:06:17 START nest:r1:k2:vqc
+15:06:17 DONE nest:r4:k3:other (0.8 min)
+15:06:17 START nest:r1:k3:vqc
+15:06:18 DONE nest:r4:k1:other (0.8 min)
+15:06:18 START nest:r1:k4:vqc
+15:06:18 DONE nest:r4:k0:other (0.8 min)
+15:06:18 START nest:r2:k0:vqc
+15:06:18 DONE nest:r4:k2:other (0.8 min)
+15:06:18 START nest:r2:k1:vqc
+15:06:19 DONE nest:r3:k4:other (0.9 min)
+15:06:19 START nest:r2:k2:vqc
+15:06:19 DONE nest:r4:k4:other (0.8 min)
+15:06:19 START nest:r2:k3:vqc
+15:06:52 DONE nest:r3:k3:qk (1.4 min)
+15:06:52 START nest:r2:k4:vqc
+15:06:53 DONE nest:r4:k0:qk (1.4 min)
+15:06:53 START nest:r3:k0:vqc
+15:06:53 DONE nest:r4:k2:qk (1.4 min)
+15:06:53 START nest:r3:k1:vqc
+15:06:53 DONE nest:r4:k3:qk (1.4 min)
+15:06:53 START nest:r3:k2:vqc
+15:06:53 DONE nest:r3:k4:qk (1.4 min)
+15:06:53 START nest:r3:k3:vqc
+15:06:54 DONE nest:r4:k1:qk (1.4 min)
+15:06:54 START nest:r3:k4:vqc
+15:07:03 DONE nest:r4:k4:qk (1.4 min)
+15:07:03 START nest:r4:k0:vqc
+15:30:17 DONE nest:r2:k1:vqc (24.0 min)
+15:30:17 START nest:r4:k1:vqc
+15:30:38 DONE nest:r3:k3:vqc (23.7 min)
+15:30:38 START nest:r4:k2:vqc
+15:31:00 DONE nest:r2:k4:vqc (24.1 min)
+15:31:00 START nest:r4:k3:vqc
+15:31:20 DONE nest:r1:k2:vqc (25.0 min)
+15:31:20 START nest:r4:k4:vqc
+15:31:26 DONE nest:r1:k0:vqc (25.2 min)
+15:31:32 DONE nest:r1:k4:vqc (25.2 min)
+15:31:32 DONE nest:r0:k4:vqc (25.3 min)
+15:31:35 DONE nest:r0:k3:vqc (25.3 min)
+15:31:47 DONE nest:r2:k3:vqc (25.5 min)
+15:32:36 DONE nest:r2:k0:vqc (26.3 min)
+15:32:45 DONE nest:r0:k2:vqc (26.5 min)
+15:32:49 DONE nest:r1:k1:vqc (26.5 min)
+15:33:14 DONE nest:r3:k2:vqc (26.4 min)
+15:33:37 DONE nest:r4:k0:vqc (26.6 min)
+15:34:00 DONE nest:r2:k2:vqc (27.7 min)
+15:34:37 DONE nest:holdout:neural:s0 (29.0 min)
+15:34:42 DONE nest:holdout:neural:s4 (29.0 min)
+15:35:39 DONE nest:r3:k4:vqc (28.8 min)
+15:36:03 DONE nest:holdout:neural:s1 (30.4 min)
+15:36:44 DONE nest:r0:k1:vqc (31.0 min)
+15:36:56 DONE nest:r1:k3:vqc (30.6 min)
+15:37:01 DONE nest:holdout:neural:s2 (31.3 min)
+15:39:21 DONE nest:r3:k1:vqc (32.5 min)
+15:40:32 DONE nest:holdout:neural:s3 (34.9 min)
+15:40:40 DONE nest:r0:k0:vqc (35.0 min)
+15:41:23 DONE nest:r3:k0:vqc (34.5 min)
+15:44:08 DONE nest:r4:k3:vqc (13.1 min)
+15:44:28 DONE nest:r4:k1:vqc (14.2 min)
+15:45:08 DONE nest:r4:k4:vqc (13.8 min)
+15:45:47 DONE nest:r4:k2:vqc (15.1 min)
+15:45:47 ALL FINISHED: 85 tasks, 0 failed []

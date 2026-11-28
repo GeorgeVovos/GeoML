@@ -8,6 +8,7 @@ how the input is loaded into the quantum register, selected by the
 
 from __future__ import annotations
 
+import copy
 import sys
 from pathlib import Path
 
@@ -21,7 +22,9 @@ _THIS = Path(__file__).resolve().parent
 sys.path.insert(0, str(_THIS.parent / "v06"))
 from preprocess_gse76809 import apply_smote_to_fold  # noqa: E402
 
-from quantum_encodings import ENCODINGS, N_QUBITS  # noqa: E402
+from quantum_encodings import (  # noqa: E402
+	ENCODINGS, FROZEN_ENCODINGS, N_QUBITS, ONCE_PROJECTIONS,
+)
 
 N_LAYERS = 8
 N_FEATURES = 16
@@ -65,8 +68,13 @@ class EncodingVQC(nn.Module):
 		self.needs_enc = needs_enc
 		self.circuit = _build_qnode(encoding_fn, needs_enc)
 
-		# Encoding weights only used by data_reuploading
-		if needs_enc:
+		# Encoding weights only used by data_reuploading (and the v10 variants)
+		if needs_enc and encoding in FROZEN_ENCODINGS:
+			# Same random draw as the learned projection, but not trained.
+			self.register_buffer(
+				"weights_enc",
+				torch.randn(N_LAYERS, N_QUBITS, N_FEATURES) * 0.1)
+		elif needs_enc:
 			self.weights_enc = nn.Parameter(
 				torch.randn(N_LAYERS, N_QUBITS, N_FEATURES) * 0.1)
 		else:
@@ -94,14 +102,30 @@ class EncodingVQC(nn.Module):
 		return self.post_net(torch.stack(outs).float()).squeeze(-1)
 
 	def count_parameters(self):
-		return sum(p.numel() for p in self.parameters() if p.requires_grad)
+		n = sum(p.numel() for p in self.parameters() if p.requires_grad)
+		if self.encoding_name in ONCE_PROJECTIONS and self.encoding_name not in FROZEN_ENCODINGS:
+			# Only weights_enc[0] enters the circuit; the other layers' slices
+			# get zero gradient and never move.
+			n -= (N_LAYERS - 1) * N_QUBITS * N_FEATURES
+		return n
 
 
 def train_quantum_vqc(fold_data, encoding: str = "data_reuploading",
 					   epochs: int = 80, batch_size: int = 24, lr: float = 0.005,
 					   patience: int = 15, use_smote: bool = True,
-					   random_state: int = 2026, init_seed=None):
-	"""Same training procedure as v06 — only the encoding changes."""
+					   random_state: int = 2026, init_seed=None,
+					   bound_inputs: bool = True, stop_data=None,
+					   restore_best: bool = False, early_stopping: bool = True):
+	"""Same training procedure as v06 — only the encoding changes.
+
+	bound_inputs=False switches off the tanh bounding of the angle, dense_angle
+	and iqp inputs. It exists only for the control run that measures the effect
+	of the bounding; every other run uses the default.
+
+	stop_data, restore_best and early_stopping (added for v10) have the same
+	meaning as in v06's train_quantum_vqc; the defaults reproduce the earlier
+	code, including defects D13 and D14.
+	"""
 	X_train = fold_data["X_train"]
 	X_val = fold_data["X_val"]
 	y_train = fold_data["y_train"]
@@ -110,24 +134,34 @@ def train_quantum_vqc(fold_data, encoding: str = "data_reuploading",
 	if use_smote:
 		X_train, y_train = apply_smote_to_fold(X_train, y_train, random_state=random_state)
 
-	# amplitude encoding needs unit-norm inputs
-	if encoding == "amplitude":
-		X_train = X_train / (np.linalg.norm(X_train, axis=1, keepdims=True) + 1e-10)
-		X_val_use = X_val / (np.linalg.norm(X_val, axis=1, keepdims=True) + 1e-10)
-	elif encoding in ("angle", "dense_angle", "iqp"):
-		# Bound the StandardScaler z-scores to (-1, 1) before they become
-		# rotation angles. Without this, |z| > 1 makes RY(x*pi) wrap past +/-pi
-		# around the Bloch circle, confounding the "single-shot encodings
-		# underperform" result with a scaling artefact. data_reuploading is
-		# exempt: its learned encoding weights already rescale the inputs.
-		X_train = np.tanh(X_train)
-		X_val_use = np.tanh(X_val)
-	else:
-		X_val_use = X_val
+	def _prepare(X):
+		# amplitude encoding needs unit-norm inputs
+		if encoding == "amplitude":
+			return X / (np.linalg.norm(X, axis=1, keepdims=True) + 1e-10)
+		if encoding in ("angle", "dense_angle", "iqp") and bound_inputs:
+			# Bound the StandardScaler z-scores to (-1, 1) before they become
+			# rotation angles. Without this, |z| > 1 makes RY(x*pi) wrap past
+			# +/-pi around the Bloch circle, confounding the "single-shot
+			# encodings underperform" result with a scaling artefact.
+			# data_reuploading (and the projections of v10) are exempt: their
+			# encoding weights already rescale the inputs.
+			return np.tanh(X)
+		return X
+
+	X_train = _prepare(X_train)
+	X_val_use = _prepare(X_val)
 
 	X_train_t = torch.FloatTensor(X_train)
 	y_train_t = torch.FloatTensor(y_train)
 	X_val_t = torch.FloatTensor(X_val_use)
+
+	# The set the stopping rule monitors: the scored set (default) or a
+	# separate early-stopping set (v10).
+	if stop_data is not None:
+		X_stop_t = torch.FloatTensor(_prepare(stop_data[0]))
+		y_stop = np.asarray(stop_data[1])
+	else:
+		X_stop_t, y_stop = X_val_t, y_val
 
 	if init_seed is not None:
 		torch.manual_seed(int(init_seed))
@@ -139,7 +173,9 @@ def train_quantum_vqc(fold_data, encoding: str = "data_reuploading",
 	sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
 
 	best_auc, best_state, bad = 0.0, None, 0
+	best_epoch = last_epoch = 0   # bookkeeping only
 	for epoch in range(epochs):
+		last_epoch = epoch + 1
 		model.train()
 		perm = torch.randperm(len(X_train_t))
 		Xs, ys = X_train_t[perm], y_train_t[perm]
@@ -152,16 +188,19 @@ def train_quantum_vqc(fold_data, encoding: str = "data_reuploading",
 			torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
 			opt.step()
 		sched.step()
-		if (epoch + 1) % 3 == 0 or epoch == epochs - 1:
+		if early_stopping and ((epoch + 1) % 3 == 0 or epoch == epochs - 1):
 			model.eval()
 			with torch.no_grad():
-				vp = model(X_val_t).numpy()
+				vp = model(X_stop_t).numpy()
 			try:
-				vauc = roc_auc_score(y_val, vp)
+				vauc = roc_auc_score(y_stop, vp)
 			except ValueError:
 				vauc = 0.5
 			if vauc > best_auc:
-				best_auc, best_state, bad = vauc, model.state_dict().copy(), 0
+				best_auc, bad = vauc, 0
+				best_state = (copy.deepcopy(model.state_dict()) if restore_best
+							  else model.state_dict().copy())
+				best_epoch = epoch + 1
 			else:
 				bad += 1
 			if bad >= patience:
@@ -178,12 +217,23 @@ def train_quantum_vqc(fold_data, encoding: str = "data_reuploading",
 		auc = roc_auc_score(y_val, probs)
 	except ValueError:
 		auc = 0.5
+	acc = accuracy_score(y_val, preds)
+	f1 = f1_score(y_val, preds, zero_division=0)
+	# Bookkeeping lines (do not change any result).
+	print(f"    [{encoding}] [training log] best val AUC {best_auc:.4f} at epoch {best_epoch}; "
+		  f"last epoch run {last_epoch}; init_seed={init_seed}")
+	print(f"    [{encoding}] -> AUC: {auc:.4f}, Acc: {acc:.4f}, F1: {f1:.4f}")
 	return {
 		"encoding": encoding,
 		"auc_roc": auc,
-		"accuracy": accuracy_score(y_val, preds),
-		"f1_score": f1_score(y_val, preds, zero_division=0),
+		"accuracy": acc,
+		"f1_score": f1,
 		"predictions": probs,
 		"pred_binary": preds,
 		"y_true": y_val,
+		"best_val_auc": best_auc,
+		"best_epoch": best_epoch,
+		"last_epoch": last_epoch,
+		"init_seed": init_seed,
+		"restored_best": bool(restore_best and best_state is not None),
 	}

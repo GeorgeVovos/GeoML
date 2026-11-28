@@ -1,8 +1,16 @@
 # GSE76809 Classification: Quantum vs Classical Neural Networks (v01 — Baseline)
 
+> **Status (28 November 2026).** First exploration version, kept as it was
+> run; the dissertation does not use it. Two defects found later apply to
+> it: the label rules miss 14 healthy controls (all 12 from blood and 2 from
+> skin), and the split is per sample although most patients contribute
+> several samples, so samples of one patient are on both sides. The
+> corrected experiment is [v11](../v11/README.md); the
+> [main README](../../README.md) describes every version.
+
 ## What This Project Does
 
-This project answers a simple question: **can a quantum computer help diagnose disease from blood samples?**
+This project answers a simple question: **can a quantum computer help diagnose disease from gene-expression samples?**
 
 We take gene expression data from real patients — some with **Systemic Sclerosis (SSc)**, an autoimmune disease that hardens skin and organs, and some **Healthy** — and build two machine learning models to classify them:
 
@@ -85,7 +93,7 @@ Samples were labeled using metadata fields (`title`, `disease state`, `sample ty
 
 - **SSc (label=1):** Titles containing `dSSc`, `lSSc`, `RIT`, `NONRIT`, `Morph`; disease states with "sclerosis"/"scleroderma"; case/control = "case"
 - **Healthy (label=0):** Titles starting with `Nor`, `NL`; disease states containing "normal"; sample type "Normal Control"; case/control = "control"
-- **Excluded (label=-1):** Other diseases (IPAH, IPF, GERD, PPH) — 43 samples excluded to keep the task as pure SSc vs Healthy
+- **Excluded (label=-1):** samples that match no rule — 43 over all seven platforms. 29 of them are on platforms that are not used here and are other diseases (such as IPAH and IPF). On GPL6480, the platform used, 14 samples are excluded, and all 14 are healthy controls whose titles the rules miss (12 blood samples `Normal_NoPAH_…` and 2 skin samples `MH_Norm_…`), so the 42 blood cases face no blood control. The 13 oesophagus controls, who are reflux patients, are labelled Healthy. v11 corrects the rules (280 samples, 52 controls)
 
 ### Train/Test Split
 
@@ -510,7 +518,7 @@ The problems identified here are systematically fixed:
 
 ## References
 
-- **Dataset:** Milano et al. — GSE76809, a compendium of systemic sclerosis gene expression studies
+- **Dataset:** GSE76809, a SuperSeries of systemic sclerosis gene expression studies; its main publication is Taroni et al., "A novel multi-network approach reveals tissue-specific cellular modulators of fibrosis in systemic sclerosis", Genome Medicine (2017). (Milano et al., 2008, is the paper of its sub-series GSE9285.)
 - **PennyLane:** Bergholm et al., "PennyLane: Automatic differentiation of hybrid quantum-classical computations" (2018)
 - **VQC for classification:** Schuld et al., "Circuit-centric quantum classifiers" (2020)
 - **Barren plateaus:** McClean et al., "Barren plateaus in quantum neural network training landscapes" (2018)

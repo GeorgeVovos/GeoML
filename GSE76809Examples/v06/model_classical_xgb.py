@@ -17,16 +17,20 @@ This also fixes the 25%-data catastrophic failure by:
 
 import numpy as np
 from xgboost import XGBClassifier
-from sklearn.model_selection import GridSearchCV
+from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
 from sklearn.metrics import roc_auc_score, accuracy_score, f1_score
 
 
-def train_classical_xgb(fold_data, random_state=2026):
+def train_classical_xgb(fold_data, random_state=2026, groups=None):
     """
     Train tuned XGBoost on a single fold.
-    
+
     No SMOTE — XGBoost handles imbalance via scale_pos_weight.
     Hyperparameters selected via inner 3-fold CV.
+
+    ``groups`` (added for v10): patient of each training row; when given, the
+    inner tuning folds are split by patient. The default reproduces the
+    earlier code.
     """
     X_train = fold_data["X_train"]
     X_val = fold_data["X_val"]
@@ -55,15 +59,25 @@ def train_classical_xgb(fold_data, random_state=2026):
         random_state=random_state,
         eval_metric='logloss',
         verbosity=0,
+        # One thread per fit. With subsample / colsample_bytree < 1 the trees
+        # XGBoost builds depend on the number of threads, so without this the
+        # result changes with the core count of the machine (measured in
+        # November 2026: predictions differ by up to 0.03 between 1 and 28
+        # threads on the same data and seed). The grid search below still
+        # runs its fits in parallel processes.
+        n_jobs=1,
     )
 
     # Inner CV for hyperparameter selection
+    inner_cv = (3 if groups is None
+                else StratifiedGroupKFold(n_splits=3, shuffle=True,
+                                          random_state=random_state))
     grid = GridSearchCV(
         xgb_base, param_grid,
-        cv=3, scoring='roc_auc',
+        cv=inner_cv, scoring='roc_auc',
         n_jobs=-1, refit=True
     )
-    grid.fit(X_train, y_train)
+    grid.fit(X_train, y_train, groups=groups)
 
     best_xgb = grid.best_estimator_
     print(f"    XGBoost best: depth={grid.best_params_['max_depth']}, "
@@ -92,4 +106,5 @@ def train_classical_xgb(fold_data, random_state=2026):
         "predictions": val_probs,
         "pred_binary": val_preds,
         "y_true": y_val,
+        "best_params": dict(grid.best_params_),
     }

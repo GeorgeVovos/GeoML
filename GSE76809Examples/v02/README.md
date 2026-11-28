@@ -1,5 +1,13 @@
 # GSE76809 v02 — Improved Quantum vs Classical Classification
 
+> **Status (28 November 2026).** Exploration version, kept as it was run;
+> the dissertation does not use it. Its scores are optimistic, for reasons
+> found later: early stopping picks the epoch on the data that is then
+> scored, the label rules miss 14 healthy controls (all 12 from blood and 2
+> from skin), and the split is per sample although most patients contribute
+> several samples. The corrected experiment is [v11](../v11/README.md); the
+> [main README](../../README.md) describes every version.
+
 ## Overview
 
 This is **version 2** of our SSc (systemic sclerosis) vs Healthy classification experiment. In v01, both models struggled — especially the quantum model, which was barely better than random guessing (AUC = 0.57). Here we fix the major problems and see dramatic improvement.
@@ -130,14 +138,14 @@ Input → [Layer] → Output + Input (skip connection)
 |--------|-------------------|---------------------|
 | AUC-ROC | 0.57 → **0.88** (+31 points!) | 0.84 → **0.94** (+10 points) |
 | Accuracy | 83.3% → **87.0%** (+3.7%) | 85.2% → 77.8% (−7.4%) |
-| F1 (Healthy) | 0.00% → **63.2%** (from nothing!) | 40.0% → 50.0% (+10%) |
+| F1 (Healthy) | 18.2% → **63.2%** (+45.0%) | 33.3% → 50.0% (+16.7%) |
 
 ### Key Takeaways
 
 1. **Quantum AUC jumped 31 points** (0.57 → 0.88) — SMOTE + class weighting completely fixed the minority-class collapse from v01
 2. **Quantum wins on accuracy and both F1 scores** — it's now better at actually classifying patients correctly
 3. **Classical still has higher AUC** (0.94 vs 0.88) — it's better at *ranking* patients by risk, even if its hard predictions (above/below threshold) are less accurate
-4. **Healthy F1 went from 0% to 63%** — the quantum model can now actually detect healthy patients! (v01 couldn't detect ANY)
+4. **Healthy F1 went from 18% to 63%** — the quantum model now detects healthy patients far more often (v01 found one of the eight)
 5. **Classical accuracy dropped** — a surprise, but makes sense: with SMOTE and class weights, the model now "tries harder" on Healthy patients, sometimes incorrectly flipping SSc predictions to Healthy
 
 ---

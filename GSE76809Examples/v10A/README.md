@@ -1,5 +1,14 @@
 # v10A — Noisy Simulation of the v08 Sample-Efficiency Sweep
 
+> **Status (28 November 2026).** This experiment was never run: the
+> repository holds its code and no result. Its default grid cannot run as
+> written. The training pool has 30 samples of the smaller class and the
+> driver skips a size above that, so N = 50 per class, the "large N" of the
+> question below, is not available (v08 met the same limit).
+> [v14](../v14/README.md) simulates gate noise, readout errors and shots for
+> the experiment that the dissertation reports. The
+> [main README](../../README.md) describes every version.
+
 ## Goal
 
 Every v01–v09 result is on a **noiseless** statevector simulator. The

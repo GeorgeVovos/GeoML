@@ -1,5 +1,12 @@
 # v09C — Per-Layer Encoding + Learned Reuploading
 
+> **Status (28 November 2026).** Run on the original protocol, and before
+> the input bounding that v09 added on 17 November 2026. The control run of
+> v09 showed that the missing bounding alone costs the angle, dense-angle
+> and IQP encodings 0.12 to 0.25 AUC, which confirms item 3 of the problems
+> listed below. v09C was not run again. The [main README](../../README.md)
+> describes every version.
+
 ## Goal
 
 v09C combines a learned per-layer data-reuploading module with four upstream

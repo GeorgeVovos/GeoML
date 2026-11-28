@@ -1,0 +1,55 @@
+Loading GSE76809 dataset...
+Label distribution (all): {1: 458, 0: 76, -1: 43}
+Platform GPL6480: 266 labeled samples
+Samples with expression data: 266
+Genes after NaN removal: 9043
+Genes after variance filter (top 50%): 4521
+
+Holdout split: Train=212, Test=54
+  Train: SSc=182, Healthy=30
+  Test:  SSc=46, Healthy=8
+Selecting top 16 features by ANOVA F-test...
+PCA (6 comps) explained variance: 0.9136
+NO SMOTE applied — will be applied per-fold during training
+Train: 212 (SSc=182, Healthy=30)
+Test: 54 (SSc=46, Healthy=8)
+
+Generating 5-fold CV splits (per-fold feature engineering)...
+  Fold 1: train=169 (SSc=145, H=24), val=43
+  Fold 2: train=169 (SSc=145, H=24), val=43
+  Fold 3: train=170 (SSc=146, H=24), val=42
+  Fold 4: train=170 (SSc=146, H=24), val=42
+  Fold 5: train=170 (SSc=146, H=24), val=42
+
+--- Fold 1/5 ---
+    [iqp] params=961
+    [iqp] early stop epoch 54
+    [iqp] [training log] best val AUC 0.7027 at epoch 9; last epoch run 54; init_seed=2030
+    [iqp] -> AUC: 0.7027, Acc: 0.6977, F1: 0.8060
+
+--- Fold 2/5 ---
+    [iqp] params=961
+    [iqp] [training log] best val AUC 0.9775 at epoch 54; last epoch run 80; init_seed=3030
+    [iqp] -> AUC: 0.9505, Acc: 0.8605, F1: 0.9143
+
+--- Fold 3/5 ---
+    [iqp] params=961
+    [iqp] early stop epoch 48
+    [iqp] [training log] best val AUC 0.8565 at epoch 3; last epoch run 48; init_seed=4030
+    [iqp] -> AUC: 0.7222, Acc: 0.6905, F1: 0.8000
+
+--- Fold 4/5 ---
+    [iqp] params=961
+    [iqp] early stop epoch 48
+    [iqp] [training log] best val AUC 0.8796 at epoch 3; last epoch run 48; init_seed=5030
+    [iqp] -> AUC: 0.7454, Acc: 0.7381, F1: 0.8358
+
+--- Fold 5/5 ---
+    [iqp] params=961
+    [iqp] [training log] best val AUC 0.8194 at epoch 45; last epoch run 80; init_seed=6030
+    [iqp] -> AUC: 0.8148, Acc: 0.8095, F1: 0.8824
+
+Per-encoding 5-fold AUC:
+  iqp                   mean=0.7871  +/- 0.0900
+
+Saved c:\dev\UTH\GeoMLMaster\GSE76809Examples\v09\results\seeded_20261117\part_iqp\v09_encoding_ablation.json (runtime 109.0 min)

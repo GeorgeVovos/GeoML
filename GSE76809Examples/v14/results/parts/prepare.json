@@ -1,0 +1,1 @@
+{"task": "prepare", "smoke": false, "runtime_s": 0.28655052185058594, "versions": {"python": "3.12.15", "numpy": "2.5.3", "torch": "2.14.1", "pennylane": "0.45.1", "scikit-learn": "1.9.1", "xgboost": "3.4.2"}, "threads": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "LOKY_MAX_CPU_COUNT": "1"}, "stages": null, "result": {"samples": 280, "probes_with_a_value": 37381}}

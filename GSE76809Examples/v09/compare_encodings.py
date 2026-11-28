@@ -30,10 +30,11 @@ from shared.stats_utils import (  # noqa: E402
 	cohens_d, effect_size_label, wilcoxon_signed_rank,
 	corrected_resampled_ttest, holm_bonferroni,
 )
+from shared.seed_utils import ENCODING_ARMS, fold_init_seed  # noqa: E402
 
 from preprocess_gse76809 import preprocess  # noqa: E402
 from model_quantum_vqc import train_quantum_vqc  # noqa: E402
-from quantum_encodings import ENCODINGS  # noqa: E402
+from quantum_encodings import ENCODINGS, ORIGINAL_ENCODINGS  # noqa: E402
 
 
 class NumpyEncoder(json.JSONEncoder):
@@ -73,7 +74,15 @@ def seed_everything(seed: int = SEED) -> None:
 
 def main():
 	ap = argparse.ArgumentParser()
-	ap.add_argument("--encodings", nargs="+", default=list(ENCODINGS.keys()))
+	# The 2x2 variants added for v10 are not part of this driver's ablation
+	# (they have no arm index in shared/seed_utils.py); see v10/.
+	ap.add_argument("--encodings", nargs="+", default=list(ORIGINAL_ENCODINGS))
+	ap.add_argument("--out-dir", default=None,
+					help="folder for the checkpoint and the results JSON "
+						 "(default: results/ next to this script)")
+	ap.add_argument("--no-tanh", action="store_true",
+					help="control run: do not bound the angle, dense_angle and iqp "
+						 "inputs with tanh (the code before 9 June 2026)")
 	args = ap.parse_args()
 	bad = [e for e in args.encodings if e not in ENCODINGS]
 	if bad:
@@ -84,8 +93,8 @@ def main():
 	seed_everything(SEED)
 	data = preprocess()
 
-	out_dir = _THIS / "results"
-	out_dir.mkdir(exist_ok=True)
+	out_dir = Path(args.out_dir) if args.out_dir else _THIS / "results"
+	out_dir.mkdir(parents=True, exist_ok=True)
 	checkpoint_path = out_dir / "v09_encoding_ablation_partial.json"
 
 	# Try to load checkpoint
@@ -107,9 +116,13 @@ def main():
 			if len(cv[enc]["aucs"]) > fold_idx:
 				print(f"  [resume] Skipping {enc} fold {fold_idx+1}")
 				continue
-			enc_idx = args.encodings.index(enc)
-			init_seed = SEED + 1000 * fold_idx + enc_idx
-			res = train_quantum_vqc(fold_data=fold, encoding=enc, init_seed=init_seed)
+			# The seed depends on the fold and on the encoding itself, not on
+			# the position of the encoding in --encodings, so a run restricted
+			# to some encodings reproduces the full run. The reference encoding
+			# is arm 0: the same seed as the VQC of v06 and v07 on this fold.
+			init_seed = fold_init_seed(fold_idx, arm=ENCODING_ARMS[enc])
+			res = train_quantum_vqc(fold_data=fold, encoding=enc, init_seed=init_seed,
+									bound_inputs=not args.no_tanh)
 			cv[enc]["aucs"].append(res["auc_roc"])
 			cv[enc]["accs"].append(res["accuracy"])
 			cv[enc]["f1s"].append(res["f1_score"])
@@ -160,6 +173,14 @@ def main():
 		"metadata": {
 			"version": "v09", "purpose": "encoding ablation on frozen v06 pipeline",
 			"encodings": args.encodings, "seed": 2026,
+			"seeding": {
+				"base_seed": SEED,
+				"torch_seeded": True,
+				"cv_fold_init_seed": "SEED + 1000*fold_idx + arm",
+				"arms": {e: ENCODING_ARMS[e] for e in args.encodings},
+			},
+			"input_bounding": ("none (control run, --no-tanh)" if args.no_tanh
+							   else "tanh for angle, dense_angle and iqp"),
 			"runtime_minutes": elapsed_min,
 		},
 		"cv": {enc: {
@@ -169,8 +190,6 @@ def main():
 		} for enc, r in cv.items()},
 		"paired_stats_vs_data_reuploading": stats_rows,
 	}
-	out_dir = _THIS / "results"
-	out_dir.mkdir(exist_ok=True)
 	out_path = out_dir / "v09_encoding_ablation.json"
 	with open(out_path, "w") as f:
 		json.dump(out, f, indent=2, cls=NumpyEncoder)

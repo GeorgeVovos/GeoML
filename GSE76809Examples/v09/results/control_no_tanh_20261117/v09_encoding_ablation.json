@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "version": "v09",
+    "purpose": "encoding ablation on frozen v06 pipeline",
+    "encodings": [
+      "angle",
+      "dense_angle",
+      "amplitude",
+      "iqp",
+      "data_reuploading"
+    ],
+    "seed": 2026,
+    "seeding": {
+      "base_seed": 2026,
+      "torch_seeded": true,
+      "cv_fold_init_seed": "SEED + 1000*fold_idx + arm",
+      "arms": {
+        "angle": 1,
+        "dense_angle": 2,
+        "amplitude": 3,
+        "iqp": 4,
+        "data_reuploading": 0
+      }
+    },
+    "input_bounding": "none (control run, --no-tanh)",
+    "runtime_minutes": 0.16205132404963177,
+    "note": "Control run of 17 November 2026: angle, dense_angle and iqp trained with --no-tanh (parts in part_<encoding>/); data_reuploading and amplitude, which the bounding does not affect, copied from the seeded run in ../. Same code, environment, folds and seeds as that run apart from the switch.",
+    "part_runtime_minutes": {
+      "angle": 53.948434710502625,
+      "dense_angle": 57.3785502076149,
+      "iqp": 57.071305803457896
+    }
+  },
+  "cv": {
+    "angle": {
+      "aucs": [
+        0.5360360360360361,
+        0.6711711711711712,
+        0.36111111111111105,
+        0.4953703703703704,
+        0.699074074074074
+      ],
+      "mean_auc": 0.5525525525525525,
+      "std_auc": 0.123070187884885
+    },
+    "dense_angle": {
+      "aucs": [
+        0.41891891891891897,
+        0.686936936936937,
+        0.47685185185185186,
+        0.26157407407407407,
+        0.6851851851851852
+      ],
+      "mean_auc": 0.5058933933933935,
+      "std_auc": 0.16310868241794477
+    },
+    "amplitude": {
+      "aucs": [
+        0.46846846846846846,
+        0.6666666666666667,
+        0.5138888888888888,
+        0.4722222222222222,
+        0.44907407407407407
+      ],
+      "mean_auc": 0.514064064064064,
+      "std_auc": 0.07917194183896677
+    },
+    "iqp": {
+      "aucs": [
+        0.6711711711711712,
+        0.6846846846846847,
+        0.5231481481481481,
+        0.6458333333333334,
+        0.8055555555555556
+      ],
+      "mean_auc": 0.6660785785785786,
+      "std_auc": 0.09018306569245715
+    },
+    "data_reuploading": {
+      "aucs": [
+        0.7882882882882882,
+        0.8153153153153153,
+        0.7662037037037037,
+        0.875,
+        0.7685185185185186
+      ],
+      "mean_auc": 0.8026651651651651,
+      "std_auc": 0.0402355088628282
+    }
+  },
+  "paired_stats_vs_data_reuploading": [
+    {
+      "encoding": "angle",
+      "vs": "data_reuploading",
+      "mean_diff": -0.25011261261261253,
+      "wilcoxon_p": 0.0625,
+      "nb_corrected_p": 0.06218041261140228,
+      "cohens_d": -2.443383507002606,
+      "effect_size": "large",
+      "holm_adjusted_p": 0.18654123783420684,
+      "holm_significant": false
+    },
+    {
+      "encoding": "dense_angle",
+      "vs": "data_reuploading",
+      "mean_diff": -0.2967717717717716,
+      "wilcoxon_p": 0.0625,
+      "nb_corrected_p": 0.1046178470855319,
+      "cohens_d": -2.2344898637111004,
+      "effect_size": "large",
+      "holm_adjusted_p": 0.2092356941710638,
+      "holm_significant": false
+    },
+    {
+      "encoding": "amplitude",
+      "vs": "data_reuploading",
+      "mean_diff": -0.28860110110110104,
+      "wilcoxon_p": 0.0625,
+      "nb_corrected_p": 0.010410467185467898,
+      "cohens_d": -4.110545942807738,
+      "effect_size": "large",
+      "holm_adjusted_p": 0.04164186874187159,
+      "holm_significant": true
+    },
+    {
+      "encoding": "iqp",
+      "vs": "data_reuploading",
+      "mean_diff": -0.1365865865865865,
+      "wilcoxon_p": 0.125,
+      "nb_corrected_p": 0.14359168467306271,
+      "cohens_d": -1.7495398345515385,
+      "effect_size": "large",
+      "holm_adjusted_p": 0.2092356941710638,
+      "holm_significant": false
+    }
+  ]
+}
